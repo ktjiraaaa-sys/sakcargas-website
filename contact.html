@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/css/styles.css?v=26" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=27" />
 </head>
 <body>
   <div id="site-header-root"></div>
@@ -53,12 +53,12 @@
           <article class="process-step">
             <span class="process-num">STEP 01</span>
             <h3>เลือกรุ่นรถ &amp; ปรึกษาช่าง</h3>
-            <p>เช็กสเปกเบื้องต้นในหน้าเช็กชุดแก๊ส แล้วกดส่งเข้า LINE <strong>@scg11</strong> หรือโทรปรึกษาอาการกับช่างศักดิ์</p>
+            <p>เช็กสเปกเบื้องต้นในหน้าเช็กชุดแก๊ส แล้วกดส่งเข้า LINE <strong>@scg11</strong> หรือโทรปรึกษาอาการกับช่าง</p>
           </article>
           <article class="process-step">
             <span class="process-num">STEP 02</span>
-            <h3>เลือกวันและเวลาที่สะดวก</h3>
-            <p>กดปุ่มจองคิวผ่าน Google Calendar ด้านล่าง หรือแจ้งวัน–เวลานัดหมายทางแชตเพื่อให้ช่างเตรียมอะไหล่ไว้รอ</p>
+            <h3>เลือกวัน-เวลาและยืนยันใน LINE</h3>
+            <p>เลือกวัน–เวลาว่างในปฏิทินด้านล่างแล้วกดตกลง ระบบจะพาเข้าแชต LINE <strong>@scg11</strong> เพื่อกดส่งยืนยันภายใน 30 นาที</p>
           </article>
           <article class="process-step">
             <span class="process-num">STEP 03</span>
@@ -67,20 +67,20 @@
           </article>
         </div>
 
+        <div id="sakcargas-booking-app" class="booking-studio">
+          <div class="booking-loading">
+            <div class="booking-spinner" aria-hidden="true"></div>
+            <p>กำลังโหลดตารางคิวว่างจาก Google Calendar ของอู่...</p>
+          </div>
+        </div>
+
         <div class="booking-cta-bar">
           <div>
-            <h3>เปิดปฏิทินนัดคิวออนไลน์ของอู่ศักดิ์คาร์แก๊ส</h3>
-            <p>เลือกวันและช่วงเวลาที่สะดวกได้ทันทีผ่าน Google Calendar Appointments (ไม่มีค่าจองล่วงหน้า)</p>
+            <h3>ต้องการปรึกษาอาการด่วน หรือจองคิวนอกเหนือจากตาราง?</h3>
+            <p>โทร 082-538-9389 หรือทัก LINE @scg11 คุยกับช่างโดยตรงได้เลย</p>
           </div>
           <div class="cta-band-actions">
-            <a
-              href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07y7356thbDjMZmYa9SqUbQ8E2RHYZIiICg_HfR4z7u6CV0_CIAGEfPw-iyhO_3MY3G19Auuvt"
-              target="_blank"
-              rel="noopener"
-              class="btn btn-crimson"
-            >
-              จองคิวออนไลน์ Google Calendar
-            </a>
+            <a href="tel:0825389389" class="btn btn-crimson">โทร 082-538-9389</a>
             <a href="https://line.me/R/ti/p/@scg11" target="_blank" rel="noopener" class="btn btn-white">ทักแชต LINE @scg11</a>
           </div>
         </div>
@@ -170,7 +170,7 @@
             </div>
             <p class="reputation-count">85 รีวิวจากลูกค้าจริงบน Google Maps</p>
             <p class="reputation-desc">
-              “ช่างศักดิ์ให้คำปรึกษาตรงไปตรงมา วิเคราะห์ปัญหาจบจริง ไม่ยัดเยียดเปลี่ยนอะไหล่ ราคาเป็นธรรม งานเดินสายแก๊สเรียบร้อยสะอาดตา”
+              “ช่างให้คำปรึกษาตรงไปตรงมา วิเคราะห์ปัญหาจบจริง ไม่ยัดเยียดเปลี่ยนอะไหล่ ราคาเป็นธรรม งานเดินสายแก๊สเรียบร้อยสะอาดตา”
             </p>
             <div class="hero-actions">
               <a
@@ -286,5 +286,6 @@
     window.renderSiteFooter();
   </script>
   <script src="assets/js/app.js?v=27"></script>
+  <script src="assets/js/booking.js?v=1"></script>
 </body>
 </html>
