@@ -465,14 +465,14 @@
       const brandChoices = hasAeb
         ? [
             { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME + AEB)" },
-            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS (ประกัน 2 ปี)" },
-            { id: "KME", label: "เฉพาะ KME NEVO-SKY (ประกัน 1 ปี)" },
+            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS" },
+            { id: "KME", label: "เฉพาะ KME NEVO-SKY" },
             { id: "AEB", label: "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" }
           ]
         : [
             { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME)" },
-            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS (ประกัน 2 ปี)" },
-            { id: "KME", label: "เฉพาะ KME NEVO-SKY (ประกัน 1 ปี)" }
+            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS" },
+            { id: "KME", label: "เฉพาะ KME NEVO-SKY" }
           ];
 
       tiers.forEach((tier, tIdx) => {
