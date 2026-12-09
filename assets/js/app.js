@@ -1,0 +1,747 @@
+/* ==========================================================================
+   Sakcargas Autoservice — Frontend Application Logic
+   1. Live Bangkok Open/Closed Status Pill
+   2. Instant Car Search (Thai & English aliases) + 346-Car LPG Kit Finder
+   3. Interactive LPG Fuel Savings Estimator
+   4. Portfolio Gallery Category Filter & Prev/Next Lightbox Modal
+   5. Mobile Menu & Scroll-Spy Active Nav Highlighting
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const CFG = window.SAKCARGAS_CONFIG || {};
+  const ALL_CARS = window.SAKCARGAS_CARS || {};
+  const $ = (id) => document.getElementById(id);
+
+  function createEl(tag, props, ...children) {
+    const node = document.createElement(tag);
+    if (props) {
+      Object.entries(props).forEach(([k, v]) => {
+        if (k === "className") node.className = v;
+        else if (k === "textContent") node.textContent = v;
+        else if (k.startsWith("on") && typeof v === "function") {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, v);
+        }
+      });
+    }
+    children.forEach((child) => {
+      if (child == null) return;
+      if (typeof child === "string") node.appendChild(document.createTextNode(child));
+      else node.appendChild(child);
+    });
+    return node;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Live Open/Closed Shop Status (Asia/Bangkok: Mon–Sat 08:00–17:00)
+     ------------------------------------------------------------------------ */
+  function updateShopStatus() {
+    const pill = $("shop-status");
+    const text = $("shop-status-text");
+    if (!pill || !text) return;
+
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Bangkok",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+
+      const map = {};
+      parts.forEach((p) => { map[p.type] = p.value; });
+      const isSunday = map.weekday === "Sun";
+      const mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+      const isOpen = !isSunday && mins >= 8 * 60 && mins < 17 * 60;
+
+      if (isOpen) {
+        pill.classList.remove("closed");
+        text.textContent = "กำลังเปิดให้บริการ · ปิด 17:00 น.";
+      } else {
+        pill.classList.add("closed");
+        text.textContent = "นอกเวลาทำการ · ทัก LINE ทิ้งไว้ได้";
+      }
+    } catch (_) {
+      text.textContent = "จ.–ส. 08:00–17:00 น.";
+    }
+  }
+  updateShopStatus();
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Menu Toggle & Scroll-Spy Nav
+     ------------------------------------------------------------------------ */
+  const menuBtn = $("menu-toggle");
+  const drawer = $("mobile-drawer");
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", () => {
+      const open = drawer.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  if ("IntersectionObserver" in window && navAnchors.length) {
+    const secMap = new Map();
+    navAnchors.forEach((a) => {
+      const sec = document.querySelector(a.getAttribute("href"));
+      if (sec) secMap.set(sec, a);
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navAnchors.forEach((a) => a.classList.remove("active"));
+            const link = secMap.get(entry.target);
+            if (link) link.classList.add("active");
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    secMap.forEach((_, sec) => observer.observe(sec));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Interactive Car LPG Kit Finder (346 Models + Thai/English Quick Search)
+     ------------------------------------------------------------------------ */
+  const brandSel = $("car-brand");
+  const modelSel = $("car-model");
+  const engineSel = $("car-engine");
+  const resultBox = $("finder-result");
+  const searchInput = $("car-quick-search");
+  const suggestBox = $("search-suggestions");
+
+  // Thai phonetic aliases so Thai typing finds English model names effortlessly
+  const THAI_ALIASES = {
+    "Toyota": "โตโยต้า",
+    "Corolla Altis": "อัลติส โคโรลล่า",
+    "Camry": "แคมรี่ คัมรี่",
+    "Vios": "วีออส",
+    "Yaris": "ยาริส",
+    "Yaris Ativ": "เอทีฟ ยาริสเอทีฟ",
+    "Hilux Vigo": "วีโก้ ไฮลักซ์",
+    "Hilux Revo": "รีโว่ ไฮลักซ์",
+    "Hilux Champ": "แชมป์ กระบะแชมป์",
+    "Fortuner": "ฟอร์จูนเนอร์",
+    "Innova": "อินโนว่า",
+    "Avanza": "อแวนซ่า",
+    "Veloz": "เวลอซ",
+    "Sienta": "เซียนต้า",
+    "Commuter": "คอมมิวเตอร์ รถตู้",
+    "Wish": "วิช",
+    "Alphard / Vellfire": "อัลฟาร์ด เวลไฟร์",
+    "Honda": "ฮอนด้า",
+    "City": "ซิตี้",
+    "Jazz": "แจ๊ส แจ๊ซ",
+    "Civic": "ซีวิค",
+    "Accord": "แอคคอร์ด",
+    "CR-V": "ซีอาร์วี crv",
+    "HR-V": "เอชอาร์วี hrv",
+    "BR-V": "บีอาร์วี brv",
+    "Brio / Brio Amaze": "บริโอ้ อเมซ",
+    "Freed": "ฟรีด",
+    "Mazda": "มาสด้า",
+    "Mazda2": "มาสด้า2 มาสด้า 2",
+    "Mazda3": "มาสด้า3 มาสด้า 3",
+    "Mitsubishi": "มิตซูบิชิ มิตซู",
+    "Lancer": "แลนเซอร์",
+    "Lancer EX": "แลนเซอร์ อีเอ็กซ์",
+    "Mirage": "มิราจ",
+    "Attrage": "แอททราจ",
+    "Xpander / Xpander Cross": "เอ็กซ์แพนเดอร์ xpander",
+    "Pajero Sport": "ปาเจโร่",
+    "Triton": "ไทรทัน",
+    "Nissan": "นิสสัน",
+    "Almera": "อัลเมร่า",
+    "March": "มาร์ช",
+    "Sylphy": "ซิลฟี่",
+    "Teana": "เทียน่า",
+    "Tiida": "ทีด้า",
+    "X-Trail": "เอ็กซ์เทรล xtrail",
+    "Suzuki": "ซูซูกิ",
+    "Swift": "สวิฟท์",
+    "Ciaz": "เซียส",
+    "Ertiga": "เออร์ติก้า",
+    "Celerio": "เซเลริโอ้",
+    "Carry": "แครี่",
+    "Subaru": "ซูบารุ",
+    "Forester": "ฟอเรสเตอร์",
+    "Chevrolet": "เชฟโรเลต เชฟ",
+    "Cruze": "ครูซ",
+    "Optra": "ออพตร้า",
+    "Aveo": "อาวีโอ้",
+    "Captiva": "แคปติว่า",
+    "Ford": "ฟอร์ด",
+    "Fiesta": "เฟียสต้า",
+    "Focus": "โฟกัส",
+    "EcoSport": "เอคโคสปอร์ต",
+    "Escape": "เอสเคป",
+    "MG": "เอ็มจี",
+    "Tata": "ทาทา",
+    "Mercedes-Benz": "เบนซ์ เมอร์เซเดส",
+    "BMW": "บีเอ็ม บีเอ็มดับเบิลยู"
+  };
+
+  // Build flat search index across all 346 entries
+  const flatCarIndex = [];
+  Object.entries(ALL_CARS).forEach(([brand, list]) => {
+    list.forEach((car, idx) => {
+      const [model, engine, years, , code] = car;
+      const alias = (THAI_ALIASES[brand] || "") + " " + (THAI_ALIASES[model] || "");
+      const searchStr = `${brand} ${model} ${engine} ${years} ${code} ${alias}`.toLowerCase();
+      flatCarIndex.push({
+        brand,
+        model,
+        engine,
+        years,
+        code,
+        idx,
+        searchStr
+      });
+    });
+  });
+
+  function resetSelect(sel, placeholder) {
+    sel.replaceChildren(new Option(placeholder, ""));
+    sel.disabled = true;
+  }
+
+  function selectCarProgrammatically(brand, model, carIdx) {
+    if (!ALL_CARS[brand]) return;
+    brandSel.value = brand;
+    brandSel.dispatchEvent(new Event("change"));
+
+    modelSel.value = model;
+    modelSel.dispatchEvent(new Event("change"));
+
+    if (carIdx != null) {
+      engineSel.value = String(carIdx);
+      renderCarResult();
+    } else if (engineSel.options.length > 1 && engineSel.value === "") {
+      const list = ALL_CARS[brand] || [];
+      let bestOptIdx = engineSel.options.length - 1;
+      for (let i = engineSel.options.length - 1; i >= 1; i--) {
+        const entry = list[Number(engineSel.options[i].value)];
+        if (entry && entry[3] !== "?") {
+          bestOptIdx = i;
+          break;
+        }
+      }
+      engineSel.selectedIndex = bestOptIdx;
+      renderCarResult();
+    }
+  }
+
+  if (brandSel && modelSel && engineSel && resultBox) {
+    Object.keys(ALL_CARS).forEach((brand) => {
+      brandSel.add(new Option(brand, brand));
+    });
+
+    function getBrandCars() {
+      return ALL_CARS[brandSel.value] || [];
+    }
+
+    brandSel.addEventListener("change", () => {
+      resetSelect(modelSel, "— เลือกรุ่นรถ —");
+      resetSelect(engineSel, "— เลือกเครื่องยนต์ —");
+      renderEmptyFinder();
+
+      const list = getBrandCars();
+      if (!list.length) return;
+
+      const uniqueModels = [...new Set(list.map((c) => c[0]))].sort((a, b) =>
+        a.localeCompare(b, "th")
+      );
+      uniqueModels.forEach((m) => modelSel.add(new Option(m, m)));
+      modelSel.disabled = false;
+    });
+
+    modelSel.addEventListener("change", () => {
+      resetSelect(engineSel, "— เลือกเครื่องยนต์ —");
+      renderEmptyFinder();
+
+      const model = modelSel.value;
+      if (!model) return;
+
+      getBrandCars().forEach((c, index) => {
+        if (c[0] === model) {
+          engineSel.add(new Option(`${c[1]} · รหัส ${c[4]} · ปี ${c[2]}`, String(index)));
+        }
+      });
+      engineSel.disabled = false;
+
+      if (engineSel.options.length === 2) {
+        engineSel.selectedIndex = 1;
+        renderCarResult();
+      }
+    });
+
+    engineSel.addEventListener("change", renderCarResult);
+
+    // Quick popular car buttons
+    document.querySelectorAll("[data-quick-brand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-quick-brand]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (searchInput) searchInput.value = "";
+        if (suggestBox) suggestBox.classList.remove("open");
+
+        selectCarProgrammatically(
+          btn.getAttribute("data-quick-brand"),
+          btn.getAttribute("data-quick-model"),
+          null
+        );
+      });
+    });
+
+    // Instant Search Input
+    if (searchInput && suggestBox) {
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        suggestBox.replaceChildren();
+        if (!q) {
+          suggestBox.classList.remove("open");
+          return;
+        }
+
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const matches = flatCarIndex
+          .filter((item) => tokens.every((tk) => item.searchStr.includes(tk)))
+          .slice(0, 12);
+
+        if (!matches.length) {
+          suggestBox.appendChild(
+            createEl(
+              "div",
+              { className: "suggestion-item", style: "cursor:default" },
+              createEl("span", { textContent: "ไม่พบรุ่นที่พิมพ์ — ทัก LINE @scg11 ให้ช่างเช็กได้ครับ" })
+            )
+          );
+          suggestBox.classList.add("open");
+          return;
+        }
+
+        matches.forEach((m) => {
+          const btn = createEl(
+            "button",
+            {
+              type: "button",
+              className: "suggestion-item",
+              onClick: () => {
+                document.querySelectorAll("[data-quick-brand]").forEach((b) => b.classList.remove("active"));
+                searchInput.value = `${m.brand} ${m.model} ${m.engine} (${m.years})`;
+                suggestBox.classList.remove("open");
+                selectCarProgrammatically(m.brand, m.model, m.idx);
+              }
+            },
+            createEl("strong", { textContent: `${m.brand} ${m.model} · ${m.engine}` }),
+            createEl("small", { textContent: `ปี ${m.years} · ${m.code}` })
+          );
+          suggestBox.appendChild(btn);
+        });
+        suggestBox.classList.add("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".finder-search-bar")) {
+          suggestBox.classList.remove("open");
+        }
+      });
+    }
+  }
+
+  function renderEmptyFinder() {
+    if (!resultBox) return;
+    resultBox.replaceChildren(
+      createEl(
+        "div",
+        { className: "finder-empty" },
+        "เลือกรุ่นรถและเครื่องยนต์ให้ครบทั้ง 3 ช่อง หรือพิมพ์ค้นหาชื่อรุ่นรถด้านบน เพื่อดูชุดแก๊สที่รองรับครับ"
+      )
+    );
+  }
+
+  function formatKitPrice(code) {
+    if (CFG.showPrices && CFG.pricesByCode && CFG.pricesByCode[code]) {
+      return CFG.pricesByCode[code].toLocaleString("th-TH") + " บาท";
+    }
+    return "ทักเช็กราคา";
+  }
+
+  function renderCarResult() {
+    if (!resultBox) return;
+    resultBox.replaceChildren();
+    if (engineSel.value === "") {
+      renderEmptyFinder();
+      return;
+    }
+
+    const car = (ALL_CARS[brandSel.value] || [])[Number(engineSel.value)];
+    if (!car) return;
+
+    const [model, engine, years, group, engineCode, hp, flags] = car;
+    const brand = brandSel.value;
+    const carLabel = `${brand} ${model} ${engine} (ปี ${years})`;
+
+    // 1. Summary Header
+    const groupLabels = {
+      M4: "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ 3 ชุด",
+      M4H: "เครื่อง 4 สูบกำลังสูง · แนะนำหม้อต้มแรงม้าสูง",
+      M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · แนะนำชุด OBD",
+      M6: "เครื่องยนต์ 6 สูบ · รองรับชุด EG Avance 48",
+      M8: "เครื่องยนต์ 8 สูบ · รองรับชุด EG Avance 48",
+      DI4: "เครื่องฉีดตรง GDI · รองรับชุด EG Injecto 48",
+      DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับชุด EG Injecto Duo",
+      DI6: "เครื่องฉีดตรง 6 สูบ · รองรับชุด EG Injecto 6–8 สูบ",
+      "?": "ส่งรหัสเครื่องให้ช่างเช็กก่อน"
+    };
+
+    const summary = createEl(
+      "div",
+      { className: "car-summary-bar" },
+      createEl(
+        "div",
+        null,
+        createEl("h3", { textContent: `${brand} ${model} · เครื่อง ${engine}` }),
+        createEl("p", {
+          textContent: `โฉมปี ${years} · รหัสเครื่องยนต์ ${engineCode}${hp ? ` · ${hp} แรงม้า` : ""}`
+        })
+      ),
+      createEl(
+        "span",
+        { className: "tier-badge" },
+        groupLabels[group] || "มีชุดแก๊สรองรับ"
+      )
+    );
+    resultBox.appendChild(summary);
+
+    // 2. Engineering Notes
+    const notes = [];
+    if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุด Injecto Duo ได้เฉพาะรุ่นฝาครอบเครื่องสีขาว ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถก่อนรับงาน");
+    if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่องคู่ EG Injecto Duo 4 + EG Injecto MPI 4 ทำงานร่วมกัน");
+    if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด EG Injecto จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
+    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบ Dualjet (มีหัวฉีดน้ำมัน 2 หัวต่อสูบ รวม 8 หัวที่ท่อไอดี) ติดชุด 4 สูบของ EuropeGAS ได้โดยใช้อุปกรณ์ตัดสัญญาณหัวฉีดรองเสริม");
+    if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เทอร์โบรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐานของ EuropeGAS แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
+    if (flags.includes("v")) notes.push("เครื่องยนต์รุ่นนี้แนะนำให้เช็กระยะวาล์วตามรอบการใช้งานเมื่อติดแก๊ส");
+    if (flags.includes("c")) notes.push("ช่างจะตรวจเทียบรหัสเครื่องยนต์จริงที่ตัวรถอีกครั้งก่อนยืนยันชุดอุปกรณ์");
+    if (flags.includes("t")) notes.push("เครื่องยนต์มีเทอร์โบ ช่างต้องตรวจความสมบูรณ์ของระบบบูสต์และวิ่งปรับจูนละเอียดหลังติดตั้ง");
+    if (flags.includes("f")) notes.push("เครื่องยนต์สูบนอน (Boxer) ช่างต้องตรวจพื้นที่จัดวางอุปกรณ์ในห้องเครื่องก่อนติดตั้ง");
+    if (flags.includes("n")) notes.push("รถติด CNG จากโรงงาน เปลี่ยนเป็น LPG ต้องถอดชุดถังและอุปกรณ์ CNG เดิมออก พร้อมแจ้งแก้เล่มทะเบียน ช่างดูรถจริงก่อนประเมิน");
+    if (flags.includes("h")) notes.push("รถยนต์ระบบไฮบริด แนะนำส่งรุ่นรถและปีรถให้ช่างตรวจสอบระบบและความคุ้มค่าก่อนตัดสินใจครับ");
+    if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
+    if (group !== "?") {
+      notes.push("ข้อมูลจับคู่ตามสเปกชุด EuropeGas Thailand ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน");
+    }
+
+    const notesEl = createEl(
+      "div",
+      { className: "car-notes" },
+      ...notes.map((n) => createEl("div", { textContent: "• " + n }))
+    );
+    resultBox.appendChild(notesEl);
+
+    // State for selected kit & tank
+    let selectedKitLabel = "";
+    const tanks = CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" }];
+    let selectedTankLabel = tanks[0].label;
+
+    const msgStrong = createEl("strong");
+    const lineBtn = createEl("a", {
+      className: "btn btn-line btn-sm",
+      target: "_blank",
+      rel: "noopener",
+      textContent: "ส่งเช็กราคาทาง LINE"
+    });
+
+    function refreshLineMessage() {
+      const actionText = flags.includes("n") ? "สนใจเปลี่ยน CNG เป็น LPG" : "สนใจเช็กราคาติดแก๊ส LPG";
+      const kitPart = selectedKitLabel ? ` · ชุด ${selectedKitLabel}` : "";
+      const tankPart = selectedTankLabel ? ` · ${selectedTankLabel}` : "";
+      const fullMsg = `${actionText} รถ ${carLabel} [รหัสเครื่อง ${engineCode}]${kitPart}${tankPart}`;
+      msgStrong.textContent = fullMsg;
+      lineBtn.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(fullMsg);
+      return fullMsg;
+    }
+
+    // 3. Kit Tiers Grid
+    if (group !== "?" && typeof window.buildCarKitTiers === "function") {
+      const tiers = window.buildCarKitTiers(group, hp);
+      const tierGrid = createEl("div", { className: "tier-grid" });
+
+      tiers.forEach((tier, tIdx) => {
+        const listWrap = createEl("div", { className: "kit-list" });
+
+        tier.list.forEach((kit, kIdx) => {
+          const isDefault = tIdx === 0 && kIdx === 0;
+          const kitName = `${tier.name} (หม้อต้ม ${kit.reducer} + หัวฉีด ${kit.injector})`;
+          if (isDefault) selectedKitLabel = kitName;
+
+          const radio = createEl("input", {
+            type: "radio",
+            name: "selected-lpg-kit"
+          });
+          if (isDefault) radio.checked = true;
+
+          const optionLabel = createEl(
+            "label",
+            { className: "kit-option" + (isDefault ? " selected" : "") },
+            radio,
+            createEl(
+              "span",
+              { className: "kit-meta" },
+              createEl("strong", { textContent: `หม้อต้ม ${kit.reducer}` }),
+              createEl("small", { textContent: `หัวฉีด ${kit.injector} · รหัส ${kit.code}` })
+            ),
+            createEl("span", { className: "kit-price-tag", textContent: formatKitPrice(kit.code) })
+          );
+
+          radio.addEventListener("change", () => {
+            tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
+            optionLabel.classList.add("selected");
+            selectedKitLabel = kitName;
+            refreshLineMessage();
+          });
+
+          listWrap.appendChild(optionLabel);
+        });
+
+        const titleChildren = [];
+        if (tier.img) {
+          titleChildren.push(
+            createEl("img", {
+              className: "tier-ecu-thumb",
+              src: tier.img,
+              alt: tier.name,
+              loading: "lazy"
+            })
+          );
+        }
+        titleChildren.push(createEl("strong", { textContent: tier.name }));
+
+        const tierBox = createEl(
+          "div",
+          { className: "tier-box" },
+          createEl(
+            "div",
+            { className: "tier-head" },
+            createEl("div", { className: "tier-title-wrap" }, ...titleChildren),
+            createEl("span", { className: "tier-badge", textContent: tier.badge })
+          ),
+          createEl("span", { className: "tier-sub", textContent: tier.sub }),
+          listWrap
+        );
+        tierGrid.appendChild(tierBox);
+      });
+
+      resultBox.appendChild(tierGrid);
+
+      // 4. Tank Choice Pills
+      const tankPillsWrap = createEl("div", { className: "tank-pills" });
+      tanks.forEach((t, idx) => {
+        const btn = createEl("button", {
+          type: "button",
+          className: "chip-btn" + (idx === 0 ? " active" : ""),
+          textContent: t.label,
+          onClick: () => {
+            tankPillsWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedTankLabel = t.label;
+            refreshLineMessage();
+          }
+        });
+        tankPillsWrap.appendChild(btn);
+      });
+
+      resultBox.appendChild(
+        createEl(
+          "div",
+          { className: "tank-selector" },
+          createEl("span", {
+            className: "tank-selector-label",
+            textContent: "เลือกรูปแบบถังแก๊สที่ต้องการ (ทุกชุดรวมใบวิศวกรรับรอง ไม่รวมค่าแก้เล่มทะเบียน):"
+          }),
+          tankPillsWrap
+        )
+      );
+    } else {
+      selectedTankLabel = "";
+    }
+
+    // 5. Send to LINE / Call / Copy Box
+    const copyBtn = createEl("button", {
+      type: "button",
+      className: "btn btn-outline btn-sm",
+      textContent: "คัดลอกข้อความ",
+      onClick: async () => {
+        const msg = refreshLineMessage();
+        try {
+          await navigator.clipboard.writeText(msg);
+          copyBtn.textContent = "คัดลอกเรียบร้อย!";
+        } catch (_) {
+          copyBtn.textContent = "คัดลอกไม่สำเร็จ";
+        }
+        setTimeout(() => { copyBtn.textContent = "คัดลอกข้อความ"; }, 2400);
+      }
+    });
+
+    refreshLineMessage();
+
+    const sendBox = createEl(
+      "div",
+      { className: "finder-send-box" },
+      createEl(
+        "div",
+        { className: "msg-preview" },
+        createEl("small", { textContent: "ข้อความที่จะส่งให้ร้านประเมินราคา:" }),
+        msgStrong
+      ),
+      createEl(
+        "div",
+        { className: "send-actions" },
+        lineBtn,
+        createEl("a", {
+          className: "btn btn-yellow btn-sm",
+          href: "tel:0825389389",
+          textContent: "โทร 082-538-9389"
+        }),
+        copyBtn
+      )
+    );
+
+    resultBox.appendChild(sendBox);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Interactive LPG Fuel Savings Calculator
+     ------------------------------------------------------------------------ */
+  const dailyKmInput = $("daily-km");
+  const dailyKmVal = $("daily-km-val");
+  const monthlySavingEl = $("monthly-saving");
+  const yearlySavingEl = $("yearly-saving");
+  const petrolCostEl = $("petrol-cost");
+  const lpgCostEl = $("lpg-cost");
+  let currentKml = 12;
+
+  function updateSavingsCalc() {
+    if (!dailyKmInput || !monthlySavingEl) return;
+    const dailyKm = Number(dailyKmInput.value) || 60;
+    const monthlyKm = dailyKm * 30;
+
+    // Estimated reference prices: Gasohol ~36 THB/L, LPG ~16 THB/L (LPG volume ~1.12x petrol)
+    const petrolPrice = 36;
+    const lpgPrice = 16;
+    const petrolMonthly = Math.round((monthlyKm / currentKml) * petrolPrice);
+    const lpgMonthly = Math.round(((monthlyKm / currentKml) * 1.12) * lpgPrice);
+    const savingMonthly = Math.max(0, petrolMonthly - lpgMonthly);
+    const savingYearly = savingMonthly * 12;
+
+    dailyKmVal.textContent = `${dailyKm} กม./วัน (~${monthlyKm.toLocaleString("th-TH")} กม./เดือน)`;
+    monthlySavingEl.textContent = `฿${savingMonthly.toLocaleString("th-TH")} / เดือน`;
+    yearlySavingEl.textContent = `คิดเป็นส่วนต่างราว ฿${savingYearly.toLocaleString("th-TH")} ต่อปี`;
+    petrolCostEl.textContent = `~฿${petrolMonthly.toLocaleString("th-TH")}/เดือน`;
+    lpgCostEl.textContent = `~฿${lpgMonthly.toLocaleString("th-TH")}/เดือน`;
+  }
+
+  if (dailyKmInput) {
+    dailyKmInput.addEventListener("input", updateSavingsCalc);
+    document.querySelectorAll("#car-size-pills [data-kml]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#car-size-pills [data-kml]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentKml = Number(btn.getAttribute("data-kml")) || 12;
+        updateSavingsCalc();
+      });
+    });
+    updateSavingsCalc();
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Gallery Filter & Lightbox Modal (with Prev/Next Navigation)
+     ------------------------------------------------------------------------ */
+  const filterBtns = document.querySelectorAll("#gallery-filters [data-filter]");
+  const galleryItems = Array.from(document.querySelectorAll("#gallery-grid .gallery-item"));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.getAttribute("data-filter");
+      galleryItems.forEach((item) => {
+        const match = filter === "all" || item.getAttribute("data-cat") === filter;
+        item.hidden = !match;
+      });
+    });
+  });
+
+  const lightbox = $("lightbox");
+  const lbImg = $("lightbox-img");
+  const lbTitle = $("lightbox-title");
+  const lbDesc = $("lightbox-desc");
+  const lbClose = $("lightbox-close");
+  const lbPrev = $("lb-prev");
+  const lbNext = $("lb-next");
+  let activeLbIndex = 0;
+
+  function getVisibleGalleryItems() {
+    return galleryItems.filter((item) => !item.hidden);
+  }
+
+  function showLightboxAt(index) {
+    const visible = getVisibleGalleryItems();
+    if (!visible.length || !lightbox || !lbImg) return;
+    activeLbIndex = (index + visible.length) % visible.length;
+    const item = visible[activeLbIndex];
+    const img = item.querySelector("img");
+    const title = item.querySelector("strong");
+    const desc = item.querySelector("p");
+    lbImg.src = img ? img.src : "";
+    lbImg.alt = img ? img.alt : "";
+    lbTitle.textContent = title ? title.textContent : "";
+    lbDesc.textContent = desc ? desc.textContent : "";
+    lightbox.classList.add("open");
+  }
+
+  function closeLightbox() {
+    if (lightbox) lightbox.classList.remove("open");
+  }
+
+  galleryItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      const visible = getVisibleGalleryItems();
+      showLightboxAt(Math.max(0, visible.indexOf(item)));
+    });
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const visible = getVisibleGalleryItems();
+        showLightboxAt(Math.max(0, visible.indexOf(item)));
+      }
+    });
+  });
+
+  if (lbPrev) lbPrev.addEventListener("click", () => showLightboxAt(activeLbIndex - 1));
+  if (lbNext) lbNext.addEventListener("click", () => showLightboxAt(activeLbIndex + 1));
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox || !lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showLightboxAt(activeLbIndex - 1);
+    if (e.key === "ArrowRight") showLightboxAt(activeLbIndex + 1);
+  });
+})();
