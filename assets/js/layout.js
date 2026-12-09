@@ -20,7 +20,7 @@
     mapsHref: "https://maps.google.com/?cid=15156846580306405450",
     reviewHref: "https://search.google.com/local/writereview?placeid=ChIJGfjl3sqA4jARSuhBDqnvV9I",
     facebookHref: "https://www.facebook.com/sakcargas",
-    address: "6 ซอยเทศบาล 2 ต.บางเตย อ.สามโคก จ.ปทุมธานี 12160",
+    address: "6 ซอยเทศบาล 2 ต.สามโคก อ.สามโคก จ.ปทุมธานี 12160",
     hours: "เปิด จ.–ส. 08:00–17:00 น. (หยุดอาทิตย์)",
     nav: [
       { href: "index.html", label: "หน้าแรก" },
@@ -54,7 +54,7 @@
               <span class="status-dot"></span>
               <span id="shop-status-text">กำลังตรวจสอบเวลาเปิดร้าน...</span>
             </span>
-            <span class="top-strip-addr">ต.บางเตย อ.สามโคก จ.ปทุมธานี · ประสบการณ์กว่า 20 ปี</span>
+            <span class="top-strip-addr">ต.สามโคก อ.สามโคก จ.ปทุมธานี · ประสบการณ์กว่า 20 ปี</span>
           </div>
           <div class="top-strip-right">
             <span>${SITE.hours}</span>
