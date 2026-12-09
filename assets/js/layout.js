@@ -130,7 +130,7 @@
                 </div>
               </div>
               <p class="footer-desc">
-                ศูนย์ติดตั้งแก๊ส LPG มาตรฐาน (EuropeGAS &amp; KME NEVO-SKY) และอู่ซ่อมบำรุงรถยนต์ครบวงจร
+                ศูนย์ติดตั้งแก๊ส LPG มาตรฐาน (EuropeGAS, KME NEVO-SKY &amp; AEB MP48) และอู่ซ่อมบำรุงรถยนต์ครบวงจร
                 ซื่อสัตย์ อะไหล่แท้ ตรงปก จบทุกอาการ
               </p>
             </div>
@@ -139,14 +139,14 @@
               <h4>บริการและระบบแก๊ส</h4>
               <a href="picker.html">เช็กรุ่นรถ &amp; จัดสเปกแก๊ส (349 รุ่น)</a>
               <a href="picker.html#calculator">คำนวณความคุ้มค่าติดแก๊ส LPG</a>
-              <a href="lpg.html">ชุดอุปกรณ์ EuropeGAS &amp; KME</a>
+              <a href="lpg.html">ชุดอุปกรณ์ EuropeGAS, KME &amp; AEB</a>
               <a href="repair.html">บริการซ่อมเครื่อง–เกียร์–ช่วงล่าง</a>
             </div>
 
             <div class="footer-col">
               <h4>ข้อมูลสำหรับลูกค้า</h4>
               <a href="gallery.html">รวมภาพผลงานจริงจากหน้าอู่</a>
-              <a href="lpg.html#compare">ตารางเทียบ EuropeGAS กับ KME</a>
+              <a href="lpg.html#compare">ตารางเทียบ 3 แบรนด์แก๊ส (EG / KME / AEB)</a>
               <a href="contact.html#faq">คำถามที่พบบ่อย &amp; รีวิว Google 4.7 ★</a>
               <a href="contact.html#booking">จองคิวออนไลน์ Google Calendar</a>
             </div>

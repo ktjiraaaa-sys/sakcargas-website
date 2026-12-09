@@ -332,9 +332,12 @@
     );
   }
 
-  function formatKitPrice(code) {
+  function formatKitPrice(code, priceTag) {
     if (CFG.showPrices && CFG.pricesByCode && CFG.pricesByCode[code]) {
       return CFG.pricesByCode[code].toLocaleString("th-TH") + " บาท";
+    }
+    if (priceTag) {
+      return priceTag;
     }
     return "ทักเช็กราคา";
   }
@@ -353,10 +356,13 @@
     const [model, engine, years, group, engineCode, hp, flags] = car;
     const brand = brandSel.value;
     const carLabel = `${brand} ${model} ${engine} (ปี ${years})`;
+    const isAebEligible = group === "M4" && !flags.includes("j") && !flags.includes("f");
 
     // 1. Summary Header
     const groupLabels = {
-      M4: "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ EuropeGAS & KME",
+      M4: isAebEligible
+        ? "เครื่องหัวฉีดธรรมดา 3–4 สูบ · รองรับ EuropeGAS, KME & AEB"
+        : "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ EuropeGAS & KME",
       M4H: "เครื่อง 4 สูบกำลังสูง · รองรับ EuropeGAS & KME",
       M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME",
       M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS & KME",
@@ -391,17 +397,32 @@
     if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุด Injecto Duo ได้เฉพาะรุ่นฝาครอบเครื่องสีขาว ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถก่อนรับงาน");
     if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่องคู่ EG Injecto Duo 4 + EG Injecto MPI 4 ทำงานร่วมกัน");
     if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด EG Injecto จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
-    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบ Dualjet (มีหัวฉีดน้ำมัน 2 หัวต่อสูบ รวม 8 หัวที่ท่อไอดี) ติดชุด 4 สูบของ EuropeGAS ได้โดยใช้อุปกรณ์ตัดสัญญาณหัวฉีดรองเสริม");
+    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบ Dualjet (มีหัวฉีดน้ำมัน 2 หัวต่อสูบ รวม 8 หัวที่ท่อไอดี) ติดชุด 4 สูบของ EuropeGAS ได้โดยใช้อุปกรณ์ตัดสัญญาณหัวฉีดรองเสริม (ไม่เหมาะกับชุดประหยัด AEB MP48)");
     if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เทอร์โบรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐานของ EuropeGAS แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
     if (flags.includes("v")) notes.push("เครื่องยนต์รุ่นนี้แนะนำให้เช็กระยะวาล์วตามรอบการใช้งานเมื่อติดแก๊ส");
     if (flags.includes("c")) notes.push("ช่างจะตรวจเทียบรหัสเครื่องยนต์จริงที่ตัวรถอีกครั้งก่อนยืนยันชุดอุปกรณ์");
     if (flags.includes("t")) notes.push("เครื่องยนต์มีเทอร์โบ ช่างต้องตรวจความสมบูรณ์ของระบบบูสต์และวิ่งปรับจูนละเอียดหลังติดตั้ง");
-    if (flags.includes("f")) notes.push("เครื่องยนต์สูบนอน (Boxer) ช่างต้องตรวจพื้นที่จัดวางอุปกรณ์ในห้องเครื่องก่อนติดตั้ง");
+    if (flags.includes("f")) {
+      const boxerExtra = group === "M4"
+        ? " (เครื่องสูบนอนแยก 2 ฝั่ง ไม่เหมาะกับรางหัวฉีด 4 สูบชุดเดียวของชุดเริ่มต้น AEB MP48 แนะนำ EuropeGAS หรือ KME)"
+        : "";
+      notes.push("เครื่องยนต์สูบนอน (Boxer) ช่างต้องตรวจพื้นที่จัดวางอุปกรณ์ในห้องเครื่องก่อนติดตั้ง" + boxerExtra);
+    }
     if (flags.includes("n")) notes.push("รถติด CNG จากโรงงาน เปลี่ยนเป็น LPG ต้องถอดชุดถังและอุปกรณ์ CNG เดิมออก พร้อมแจ้งแก้เล่มทะเบียน ช่างดูรถจริงก่อนประเมิน");
     if (flags.includes("h")) notes.push("รถยนต์ระบบไฮบริด แนะนำส่งรุ่นรถและปีรถให้ช่างตรวจสอบระบบและความคุ้มค่าก่อนตัดสินใจครับ");
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
+    if (isAebEligible) {
+      notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · เปลี่ยนขนาดถังหรือติดถังใต้ท้อง +2,000 บาท สอบถามช่างได้ครับ)");
+      if (/2\.[2-9]|2\.4|2\.7/.test(engine) || hp >= 150) {
+        notes.push("เครื่องยนต์ 2.2–2.7 ลิตร (ใกล้เพดานหม้อต้ม AT09 NORDIC 170 แรงม้า) ชุดเริ่มต้น AEB MP48 ใช้ขับใช้งานทั่วไปได้ หากบรรทุกหนักหรือวิ่งทางไกลความเร็วสูง แนะนำเลือก EuropeGAS หรือ KME เพื่อจ่ายแก๊สเผื่อรอบสูงครับ");
+      }
+    }
     if (group !== "?") {
-      notes.push("ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน");
+      notes.push(
+        isAebEligible
+          ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+          : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+      );
     }
 
     const notesEl = createEl(
@@ -436,15 +457,23 @@
 
     // 3. Kit Tiers Grid + Brand Filter Bar
     if (group !== "?" && typeof window.buildCarKitTiers === "function") {
-      const tiers = window.buildCarKitTiers(group, hp);
+      const tiers = window.buildCarKitTiers(group, hp, flags);
       const tierGrid = createEl("div", { className: "tier-grid" });
 
+      const hasAeb = tiers.some((t) => t.brand === "AEB");
       const brandBar = createEl("div", { className: "brand-filter-bar", role: "group", "aria-label": "กรองตามยี่ห้ออุปกรณ์แก๊ส" });
-      const brandChoices = [
-        { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME)" },
-        { id: "EuropeGAS", label: "เฉพาะ EuropeGAS (ประกัน 2 ปี)" },
-        { id: "KME", label: "เฉพาะ KME NEVO-SKY (ประกัน 1 ปี)" }
-      ];
+      const brandChoices = hasAeb
+        ? [
+            { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME + AEB)" },
+            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS (ประกัน 2 ปี)" },
+            { id: "KME", label: "เฉพาะ KME NEVO-SKY (ประกัน 1 ปี)" },
+            { id: "AEB", label: "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" }
+          ]
+        : [
+            { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME)" },
+            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS (ประกัน 2 ปี)" },
+            { id: "KME", label: "เฉพาะ KME NEVO-SKY (ประกัน 1 ปี)" }
+          ];
 
       tiers.forEach((tier, tIdx) => {
         const listWrap = createEl("div", { className: "kit-list" });
@@ -471,7 +500,7 @@
               createEl("strong", { textContent: `หม้อต้ม ${kit.reducer}` }),
               createEl("small", { textContent: `หัวฉีด ${kit.injector} · รหัส ${kit.code}` })
             ),
-            createEl("span", { className: "kit-price-tag", textContent: formatKitPrice(kit.code) })
+            createEl("span", { className: "kit-price-tag", textContent: formatKitPrice(kit.code, kit.priceTag) })
           );
 
           radio.addEventListener("change", () => {
@@ -499,7 +528,7 @@
 
         const tierBox = createEl(
           "div",
-          { className: "tier-box", "data-brand": tierBrand },
+          { className: "tier-box" + (tierBrand === "AEB" ? " tier-box-promo" : ""), "data-brand": tierBrand },
           createEl(
             "div",
             { className: "tier-head" },

@@ -2344,7 +2344,7 @@ input[type="range"] {
 .compare-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 620px;
+  min-width: 760px;
   font-size: 0.92rem;
 }
 
@@ -2377,7 +2377,177 @@ input[type="range"] {
 .compare-table td:first-child {
   font-weight: 600;
   color: var(--ink);
-  width: 24%;
+  width: 20%;
+}
+
+/* AEB MP48 Budget Showcase & Promo Poster Sections */
+.brand-band-head.aeb-band {
+  margin-top: 44px;
+  border-bottom-color: #d97706;
+}
+
+.aeb-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.promo-poster-card {
+  background: var(--black);
+  color: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid #f59e0b;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-poster-media {
+  background: #0b0d11;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+}
+
+.promo-poster-media img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+}
+
+.promo-poster-foot {
+  padding: 18px 20px;
+  background: #14171f;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.promo-poster-foot strong {
+  display: block;
+  color: #fbbf24;
+  font-size: 0.96rem;
+}
+
+.promo-poster-foot span {
+  display: block;
+  color: #d1d5db;
+  font-size: 0.83rem;
+}
+
+.promo-poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.promo-poster-actions .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: transparent;
+}
+
+.promo-poster-actions .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.promo-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: clamp(24px, 3.8vw, 44px);
+  align-items: center;
+  background: var(--bg-silver);
+  border: 1px solid var(--border);
+  border-left: 4px solid #f59e0b;
+  border-radius: var(--radius-md);
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.promo-spotlight-poster {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0b0d11;
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-spotlight-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.promo-spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.promo-spotlight-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius);
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.promo-spotlight-body h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.25;
+}
+
+.promo-spotlight-lead {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.96rem;
+}
+
+.promo-price-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--black);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  align-self: flex-start;
+}
+
+.promo-price-pill strong {
+  font-family: var(--font-en);
+  font-size: 1.5rem;
+  color: #fbbf24;
+}
+
+.promo-price-pill span {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+}
+
+.tier-box.tier-box-promo {
+  border-color: #fcd34d;
+  border-top: 3px solid #d97706;
+}
+
+.tier-box.tier-box-promo .tier-badge {
+  background: #d97706;
 }
 
 /* Photo-Illustrated Repair Showcase */
@@ -2539,7 +2709,9 @@ input[type="range"] {
 
 @media (max-width: 960px) {
   .pillar-grid,
-  .repair-parts-grid {
+  .repair-parts-grid,
+  .aeb-showcase-grid,
+  .promo-spotlight {
     grid-template-columns: minmax(0, 1fr);
   }
   .repair-showcase-grid {

@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS & KME NEVO-SKY Database (349 Models)
-   จับคู่ตามสเปก EuropeGas Thailand (2025–2026) และ KME NEVO-SKY (ศูนย์ DTC)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (349 Models)
+   จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
-   - แสดงครบทั้ง 2 ยี่ห้อหลักของร้าน: EuropeGAS และ KME NEVO-SKY
+   - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
    - ตัดรุ่น EG Basico 24 ออก
+   - AEB คงเฉพาะรุ่นมาตรฐาน AEB MP48 ชุดเริ่มต้นราคาประหยัดสำหรับเบนซิน 3–4 สูบ MPI <=170 แรงม้า (ไม่ใส่ OBD / MP6C / Boxer / Dualjet)
    - รุ่น EG Superior 48 แสดงเฉพาะเครื่องยนต์ไม่เกิน 4 สูบเท่านั้น (ไม่ใส่ใน 6–8 สูบ)
-   - ยังไม่แสดงตัวเลขราคาชุดติดตั้ง (เปลี่ยน showPrices เป็น true เมื่อพร้อมแสดงราคา)
+   - EuropeGAS & KME ยังไม่แสดงตัวเลขราคาชุดติดตั้ง (ยกเว้นโปรเริ่มต้น AEB MP48 19,000.-)
    ========================================================================== */
 
 window.SAKCARGAS_CONFIG = {
@@ -3216,10 +3217,11 @@ const OTHER_CARS = {
 
 window.SAKCARGAS_CARS = Object.assign({ "Toyota": TOYOTA_CARS }, OTHER_CARS);
 
-window.buildCarKitTiers = function (group) {
+window.buildCarKitTiers = function (group, hp, flags) {
+  const f = flags || "";
   switch (group) {
-    case "M4":
-      return [
+    case "M4": {
+      const tiers = [
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 32",
@@ -3306,6 +3308,25 @@ window.buildCarKitTiers = function (group) {
           ]
         }
       ];
+      if (!f.includes("j") && !f.includes("f")) {
+        tiers.push({
+          brand: "AEB",
+          name: "AEB MP48 (ชุดเริ่มต้นราคาประหยัด · 3–4 สูบ)",
+          badge: "โปร 19,000.- · ประกันกล่อง 2 ปี",
+          img: "assets/img/aeb-ecu-mp48.png?v=19",
+          sub: "กล่องแท้ AEB อิตาลี 48 พิน ตัวเริ่มต้นสำหรับเครื่องหัวฉีดท่อไอดี 3–4 สูบ ไม่เกิน 170 แรงม้า จับคู่อุปกรณ์ตัวเริ่มต้นเน้นคุ้มค่าดูแลง่าย",
+          list: [
+            {
+              code: "AEB-MP48-STD",
+              priceTag: "โปรเริ่มต้น 19,000.-",
+              reducer: "Tomasetto AT09 NORDIC (อิตาลี · รองรับ 170 แรงม้า)",
+              injector: "รางหัวฉีด Rail IG1 (3–4 สูบ มาตรฐานอิตาลี ดูแลง่าย)"
+            }
+          ]
+        });
+      }
+      return tiers;
+    }
 
     case "M4H":
       return [
