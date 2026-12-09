@@ -315,7 +315,7 @@ h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
 }
 
 .brand {
@@ -359,7 +359,7 @@ h4 {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 15px;
   flex-shrink: 0;
 }
 
@@ -367,7 +367,7 @@ h4 {
   position: relative;
   padding: 8px 0;
   font-family: var(--font-thai);
-  font-size: 0.91rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--slate);
   white-space: nowrap;
@@ -2856,8 +2856,207 @@ input[type="range"] {
   color: #9ca3af;
 }
 
+/* About Us Page (about.html) */
+.about-founder-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.about-photo-frame {
+  margin: 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-photo-frame img {
+  width: 100%;
+  flex: 1;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.about-photo-cap {
+  padding: 13px 18px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--slate);
+  background: var(--bg-silver);
+  border-top: 1px solid var(--border);
+}
+
+.founder-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius-md);
+  padding: clamp(22px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.founder-role {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius);
+  background: var(--red-tint);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+
+.founder-name {
+  font-size: clamp(1.32rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+}
+
+.founder-bio {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--slate);
+  line-height: 1.65;
+}
+
+.founder-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.founder-stat {
+  padding: 12px 14px;
+  background: var(--bg-silver);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.founder-stat strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.founder-stat span {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.value-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.value-card h3 {
+  font-size: 1.06rem;
+  margin: 0;
+}
+
+.value-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--slate);
+}
+
+.about-info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.about-info-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: clamp(22px, 3vw, 30px);
+}
+
+.about-info-card h2 {
+  font-size: 1.45rem;
+  margin-bottom: 16px;
+}
+
+.about-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.about-info-list li {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.91rem;
+}
+
+.about-info-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.about-info-list strong {
+  color: var(--ink);
+}
+
+.about-info-list span,
+.about-info-list a {
+  color: var(--slate);
+}
+
+.about-info-list a:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.about-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-collage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: block;
+}
+
 @media (max-width: 1120px) {
-  .lineup-grid-4 {
+  .lineup-grid-4,
+  .about-values-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .footer-grid {
@@ -2870,7 +3069,9 @@ input[type="range"] {
   .repair-parts-grid,
   .aeb-showcase-grid,
   .promo-spotlight,
-  .fb-page-banner {
+  .fb-page-banner,
+  .about-founder-split,
+  .about-info-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .repair-showcase-grid {
@@ -2888,8 +3089,13 @@ input[type="range"] {
   }
   .lineup-grid-4,
   .repair-showcase-grid,
-  .footer-grid {
+  .footer-grid,
+  .about-values-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .about-info-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
   }
   .gallery-count {
     margin-left: 0;

@@ -1,6 +1,6 @@
 /**
  * Shared Site Layout (Top Status Strip, Header, Mobile Drawer, Footer, Mobile Dock)
- * Single source of truth across all 6 pages of Sakcargas Autoservice.
+ * Single source of truth across all 7 pages of Sakcargas Autoservice.
  */
 (function () {
   "use strict";
@@ -28,6 +28,7 @@
       { href: "lpg.html", label: "ชุดอุปกรณ์แก๊ส" },
       { href: "repair.html", label: "บริการซ่อมรถ" },
       { href: "gallery.html", label: "ผลงานจริง" },
+      { href: "about.html", label: "เกี่ยวกับเรา" },
       { href: "contact.html", label: "นัดคิว & ติดต่อ" }
     ]
   };
@@ -145,6 +146,7 @@
 
             <div class="footer-col">
               <h4>ข้อมูลสำหรับลูกค้า</h4>
+              <a href="about.html">เกี่ยวกับเรา &amp; ผู้ก่อตั้งอู่</a>
               <a href="gallery.html">รวมภาพผลงานจริงจากหน้าอู่</a>
               <a href="lpg.html#compare">ตารางเทียบ 3 แบรนด์แก๊ส (EG / KME / AEB)</a>
               <a href="contact.html#faq">คำถามที่พบบ่อย &amp; รีวิว Google 4.7 ★</a>
