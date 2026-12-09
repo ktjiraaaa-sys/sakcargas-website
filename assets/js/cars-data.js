@@ -4,7 +4,7 @@
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
    - ตัดรุ่น EG Basico 24 ออก
-   - AEB คงเฉพาะรุ่นมาตรฐาน AEB MP48 ชุดเริ่มต้นราคาประหยัดสำหรับเบนซิน 3–4 สูบ MPI <=170 แรงม้า (ไม่ใส่ OBD / MP6C / Boxer / Dualjet)
+   - AEB คงเฉพาะรุ่นมาตรฐาน AEB MP48 ชุดเริ่มต้นราคาประหยัดสำหรับเบนซิน 3–4 สูบ MPI <=170 แรงม้า รถปีไม่เกิน 2015 (ไม่ใส่ OBD / MP6C / Boxer / Dualjet)
    - รุ่น EG Superior 48 แสดงเฉพาะเครื่องยนต์ไม่เกิน 4 สูบเท่านั้น (ไม่ใส่ใน 6–8 สูบ)
    - EuropeGAS & KME ยังไม่แสดงตัวเลขราคาชุดติดตั้ง (ยกเว้นโปรเริ่มต้น AEB MP48 19,000.-)
    ========================================================================== */
@@ -3217,8 +3217,33 @@ const OTHER_CARS = {
 
 window.SAKCARGAS_CARS = Object.assign({ "Toyota": TOYOTA_CARS }, OTHER_CARS);
 
-window.buildCarKitTiers = function (group, hp, flags) {
+window.parseCarYearRange = function (yearsStr) {
+  const s = String(yearsStr || "");
+  const nums = s.match(/\d{4}/g);
+  const start = nums && nums.length ? Number(nums[0]) : 0;
+  let end = nums && nums.length > 1 ? Number(nums[1]) : start;
+  if (/ปัจจุบัน/.test(s)) end = 9999;
+  return { start, end };
+};
+
+window.getAebEligibility = function (group, flags, yearsStr) {
   const f = flags || "";
+  if (group !== "M4" || f.includes("j") || f.includes("f")) {
+    return { eligible: false, reason: "spec", spanning: false };
+  }
+  const { start, end } = window.parseCarYearRange(yearsStr);
+  if (start > 2015) {
+    return { eligible: false, reason: "year_gt_2015", spanning: false };
+  }
+  return {
+    eligible: true,
+    reason: end > 2015 ? "spanning_2015" : "le_2015",
+    spanning: end > 2015
+  };
+};
+
+window.buildCarKitTiers = function (group, hp, flags, years) {
+  const aeb = window.getAebEligibility(group, flags, years);
   switch (group) {
     case "M4": {
       const tiers = [
@@ -3308,13 +3333,15 @@ window.buildCarKitTiers = function (group, hp, flags) {
           ]
         }
       ];
-      if (!f.includes("j") && !f.includes("f")) {
+      if (aeb.eligible) {
         tiers.push({
           brand: "AEB",
           name: "AEB MP48 (ชุดเริ่มต้นราคาประหยัด · 3–4 สูบ)",
-          badge: "โปร 19,000.- · ประกันกล่อง 2 ปี",
+          badge: aeb.spanning
+            ? "เฉพาะรถปีไม่เกิน 2015 · โปร 19,000.-"
+            : "รถปีไม่เกิน 2015 · โปร 19,000.-",
           img: "assets/img/aeb-ecu-mp48.png?v=19",
-          sub: "กล่องแท้ AEB อิตาลี 48 พิน ตัวเริ่มต้นสำหรับเครื่องหัวฉีดท่อไอดี 3–4 สูบ ไม่เกิน 170 แรงม้า จับคู่อุปกรณ์ตัวเริ่มต้นเน้นคุ้มค่าดูแลง่าย",
+          sub: "กล่องแท้ AEB อิตาลี 48 พิน ตัวเริ่มต้นสำหรับรถปีไม่เกิน 2015 เครื่องหัวฉีดท่อไอดี 3–4 สูบ ไม่เกิน 170 แรงม้า จับคู่อุปกรณ์ตัวเริ่มต้นเน้นคุ้มค่าดูแลง่าย",
           list: [
             {
               code: "AEB-MP48-STD",

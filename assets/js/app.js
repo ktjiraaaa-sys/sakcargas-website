@@ -356,7 +356,10 @@
     const [model, engine, years, group, engineCode, hp, flags] = car;
     const brand = brandSel.value;
     const carLabel = `${brand} ${model} ${engine} (ปี ${years})`;
-    const isAebEligible = group === "M4" && !flags.includes("j") && !flags.includes("f");
+    const aebInfo = typeof window.getAebEligibility === "function"
+      ? window.getAebEligibility(group, flags, years)
+      : { eligible: false, reason: "spec", spanning: false };
+    const isAebEligible = aebInfo.eligible;
 
     // 1. Summary Header
     const groupLabels = {
@@ -412,10 +415,15 @@
     if (flags.includes("h")) notes.push("รถยนต์ระบบไฮบริด แนะนำส่งรุ่นรถและปีรถให้ช่างตรวจสอบระบบและความคุ้มค่าก่อนตัดสินใจครับ");
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
     if (isAebEligible) {
-      notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · เปลี่ยนขนาดถังหรือติดถังใต้ท้อง +2,000 บาท สอบถามช่างได้ครับ)");
+      notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- สำหรับรถปีไม่เกิน 2015 (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · เปลี่ยนขนาดถังหรือติดถังใต้ท้อง +2,000 บาท สอบถามช่างได้ครับ)");
+      if (aebInfo.spanning) {
+        notes.push("โฉมนี้มีทั้งรถปี 2015 ลงไปและปี 2016 ขึ้นไป — ชุดเริ่มต้น AEB MP48 (19,000.-) รับเฉพาะรถปีไม่เกิน 2015 เท่านั้น หากรถของท่านเป็นปี 2016 ขึ้นไป แนะนำเลือกชุด EuropeGAS หรือ KME ครับ");
+      }
       if (/2\.[2-9]|2\.4|2\.7/.test(engine) || hp >= 150) {
         notes.push("เครื่องยนต์ 2.2–2.7 ลิตร (ใกล้เพดานหม้อต้ม AT09 NORDIC 170 แรงม้า) ชุดเริ่มต้น AEB MP48 ใช้ขับใช้งานทั่วไปได้ หากบรรทุกหนักหรือวิ่งทางไกลความเร็วสูง แนะนำเลือก EuropeGAS หรือ KME เพื่อจ่ายแก๊สเผื่อรอบสูงครับ");
       }
+    } else if (aebInfo.reason === "year_gt_2015") {
+      notes.push("รถรุ่นปี 2016 ขึ้นไป ทางอู่แนะนำชุด EuropeGAS หรือ KME NEVO-SKY (ชุดเริ่มต้นประหยัด AEB MP48 จำกัดเฉพาะรถปีไม่เกิน 2015 ครับ)");
     }
     if (group !== "?") {
       notes.push(
@@ -457,7 +465,7 @@
 
     // 3. Kit Tiers Grid + Brand Filter Bar
     if (group !== "?" && typeof window.buildCarKitTiers === "function") {
-      const tiers = window.buildCarKitTiers(group, hp, flags);
+      const tiers = window.buildCarKitTiers(group, hp, flags, years);
       const tierGrid = createEl("div", { className: "tier-grid" });
 
       const hasAeb = tiers.some((t) => t.brand === "AEB");
