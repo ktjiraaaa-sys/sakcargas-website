@@ -3,9 +3,10 @@
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
-   - ตัดรุ่น EG Basico 24 ออก
+   - ตัดรุ่น EG Basico 24 และกลุ่มฉีดตรง EG INJECTO ออก (EuropeGAS เฉพาะเครื่องหัวฉีดท่อไอดี MPI)
    - AEB คงเฉพาะรุ่นมาตรฐาน AEB MP48 ชุดเริ่มต้นราคาประหยัดสำหรับเบนซิน 3–4 สูบ MPI <=170 แรงม้า รถปีไม่เกิน 2015 (ไม่ใส่ OBD / MP6C / Boxer / Dualjet)
    - รุ่น EG Superior 48 แสดงเฉพาะเครื่องยนต์ไม่เกิน 4 สูบเท่านั้น (ไม่ใส่ใน 6–8 สูบ)
+   - เครื่องฉีดตรง GDI / หัวฉีดคู่ D-4S ใช้ชุด KME NEVO-SKY DIRECT / DUAL เท่านั้น
    - EuropeGAS & KME ยังไม่แสดงตัวเลขราคาชุดติดตั้ง (ยกเว้นโปรเริ่มต้น AEB MP48 19,000.-)
    ========================================================================== */
 
@@ -31,9 +32,9 @@ window.SAKCARGAS_CONFIG = {
 //   M4T = เบนซินหัวฉีดท่อไอดี (MPI) 3–4 สูบ เทอร์โบ -> EG Avance 48 (4 สูบ) / EG Superior 48 (4 สูบ)
 //   M6  = เบนซินหัวฉีดท่อไอดี (MPI) 6 สูบ -> EG Avance 48 (รุ่น 6 สูบ) เท่านั้น (ไม่ใส่ Superior 48)
 //   M8  = เบนซินหัวฉีดท่อไอดี (MPI) 8 สูบ -> EG Avance 48 (รุ่น 8 สูบ) เท่านั้น (ไม่ใส่ Superior 48)
-//   DI4 = เบนซินฉีดตรง (GDI) 3–4 สูบ ที่รหัสเครื่องอยู่ในตารางรองรับ -> EG Injecto 48 (4 สูบ)
-//   DUO = เบนซินหัวฉีดคู่ 8 หัวฉีด (D-4S) 4 สูบ -> EG Injecto Duo (8 หัวฉีด D4S)
-//   DI6 = เบนซินฉีดตรง (GDI) 6–8 สูบ ที่รหัสเครื่องอยู่ในตารางรองรับ -> EG Injecto 6–8 สูบ
+//   DI4 = เบนซินฉีดตรง (GDI) 3–4 สูบ -> KME NEVO-SKY DIRECT (4 สูบ ฉีดตรง)
+//   DUO = เบนซินหัวฉีดคู่ 8 หัวฉีด (D-4S) 4 สูบ -> KME NEVO-SKY DUAL (หัวฉีดคู่ D-4S)
+//   DI6 = เบนซินฉีดตรง (GDI) 6–8 สูบ -> KME NEVO-SKY DIRECT (6–8 สูบ ฉีดตรง)
 //   ?   = ไฮบริด / รถ CNG โรงงาน / รหัสเครื่องฉีดตรงที่ไม่อยู่ในตารางมาตรฐาน -> ส่งรหัสเครื่องให้ช่างเช็กก่อน
 // ธงหมายเหตุ:
 //   v=เช็กวาล์วตามระยะ h=ไฮบริด d=หัวฉีดคู่ D-4S 6=Camry 2.0 D4S เฉพาะฝาขาว y=ดูปีจากเล่ม
@@ -3552,20 +3553,6 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
     case "DI4":
       return [
         {
-          brand: "EuropeGAS",
-          name: "EuropeGAS INJECTO 48 (4 สูบ ฉีดตรง)",
-          badge: "ชุดเครื่องฉีดตรง GDI · ประกัน 2 ปี",
-          img: "assets/img/eg-ecu-injecto-clean.png?v=15",
-          sub: "กล่องอะลูมิเนียม EG Injecto 48.4 สำหรับรหัสเครื่องฉีดตรงที่รองรับ จ่ายแก๊สหลักควบคู่น้ำมันเลี้ยงหัวฉีด ~5–10%",
-          list: [
-            {
-              code: "EG-INJ48-4",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "หัวฉีดเดี่ยวความแม่นยำสูง EG 2000 (4 หัว)"
-            }
-          ]
-        },
-        {
           brand: "KME",
           name: "KME NEVO-SKY DIRECT (4 สูบ ฉีดตรง)",
           badge: "ฉีดตรง GDI · เช็กศูนย์ DTC",
@@ -3584,20 +3571,6 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
     case "DUO":
       return [
         {
-          brand: "EuropeGAS",
-          name: "EuropeGAS INJECTO DUO (8 หัวฉีด D-4S)",
-          badge: "ชุดหัวฉีดคู่ D-4S · ประกัน 2 ปี",
-          img: "assets/img/eg-ecu-injecto-clean.png?v=15",
-          sub: "ใช้ชุดกล่องคู่ EG Injecto Duo 4 + กล่องเสริม EG Injecto MPI 4 ควบคุมทั้งหัวฉีดตรงและหัวฉีดท่อไอดีรวม 8 หัว",
-          list: [
-            {
-              code: "EG-INJ-DUO",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "หัวฉีดเดี่ยวความแม่นยำสูง EG 2000"
-            }
-          ]
-        },
-        {
           brand: "KME",
           name: "KME NEVO-SKY DUAL (หัวฉีดคู่ D-4S)",
           badge: "ระบบหัวฉีดคู่ · เช็กศูนย์ DTC",
@@ -3615,20 +3588,6 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
 
     case "DI6":
       return [
-        {
-          brand: "EuropeGAS",
-          name: "EuropeGAS INJECTO 6–8 สูบ (ฉีดตรงเครื่องใหญ่)",
-          badge: "ฉีดตรง 6–8 สูบ · ประกัน 2 ปี",
-          img: "assets/img/eg-ecu-injecto-clean.png?v=15",
-          sub: "ชุดกล่องอะลูมิเนียม EG Injecto 48 พ่วงคู่ 2 ใบ พร้อมกรองไอแก๊สคู่ สำหรับเครื่องยนต์ฉีดตรง 6–8 สูบ",
-          list: [
-            {
-              code: "EG-INJ-68",
-              reducer: "Magic III Compact Gold (จ่ายแก๊สกำลังสูง)",
-              injector: "หัวฉีดเดี่ยวความแม่นยำสูง EG 2000 (6–8 หัว)"
-            }
-          ]
-        },
         {
           brand: "KME",
           name: "KME NEVO-SKY DIRECT (6–8 สูบ ฉีดตรง)",

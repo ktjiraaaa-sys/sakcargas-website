@@ -370,9 +370,9 @@
       M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME",
       M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS & KME",
       M8: "เครื่องยนต์ 8 สูบ · รองรับ EuropeGAS & KME",
-      DI4: "เครื่องฉีดตรง GDI · รองรับ EuropeGAS & KME",
-      DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับ EuropeGAS & KME",
-      DI6: "เครื่องฉีดตรง 6–8 สูบ · รองรับ EuropeGAS & KME",
+      DI4: "เครื่องฉีดตรง GDI · รองรับ KME NEVO-SKY DIRECT",
+      DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับ KME NEVO-SKY DUAL",
+      DI6: "เครื่องฉีดตรง 6–8 สูบ · รองรับ KME NEVO-SKY DIRECT",
       "?": "ส่งรหัสเครื่องให้ช่างเช็กก่อน"
     };
 
@@ -397,11 +397,11 @@
 
     // 2. Engineering Notes
     const notes = [];
-    if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุด Injecto Duo ได้เฉพาะรุ่นฝาครอบเครื่องสีขาว ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถก่อนรับงาน");
-    if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่องคู่ EG Injecto Duo 4 + EG Injecto MPI 4 ทำงานร่วมกัน");
-    if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด EG Injecto จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
+    if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุดหัวฉีดคู่ KME NEVO-SKY DUAL ได้เฉพาะรุ่นที่รหัสเครื่องตรงตาราง ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถกับศูนย์ DTC ก่อนรับงาน");
+    if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่อง KME NEVO-SKY DUAL ควบคุมทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน");
+    if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด KME NEVO-SKY DIRECT จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
     if (flags.includes("j")) notes.push("เครื่องยนต์ระบบ Dualjet (มีหัวฉีดน้ำมัน 2 หัวต่อสูบ รวม 8 หัวที่ท่อไอดี) ติดชุด 4 สูบของ EuropeGAS ได้โดยใช้อุปกรณ์ตัดสัญญาณหัวฉีดรองเสริม (ไม่เหมาะกับชุดประหยัด AEB MP48)");
-    if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เทอร์โบรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐานของ EuropeGAS แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
+    if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เทอร์โบรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐาน แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
     if (flags.includes("v")) notes.push("เครื่องยนต์รุ่นนี้แนะนำให้เช็กระยะวาล์วตามรอบการใช้งานเมื่อติดแก๊ส");
     if (flags.includes("c")) notes.push("ช่างจะตรวจเทียบรหัสเครื่องยนต์จริงที่ตัวรถอีกครั้งก่อนยืนยันชุดอุปกรณ์");
     if (flags.includes("t")) notes.push("เครื่องยนต์มีเทอร์โบ ช่างต้องตรวจความสมบูรณ์ของระบบบูสต์และวิ่งปรับจูนละเอียดหลังติดตั้ง");
@@ -426,10 +426,13 @@
       notes.push("รถรุ่นปี 2016 ขึ้นไป ทางอู่แนะนำชุด EuropeGAS หรือ KME NEVO-SKY (ชุดเริ่มต้นประหยัด AEB MP48 จำกัดเฉพาะรถปีไม่เกิน 2015 ครับ)");
     }
     if (group !== "?") {
+      const isDirectGroup = group === "DI4" || group === "DUO" || group === "DI6";
       notes.push(
-        isAebEligible
-          ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
-          : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+        isDirectGroup
+          ? "ข้อมูลจับคู่ตามสเปกชุด KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถและรหัสเครื่องจริงก่อนเริ่มงานทุกคัน"
+          : isAebEligible
+            ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+            : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
       );
     }
 
@@ -468,20 +471,22 @@
       const tiers = window.buildCarKitTiers(group, hp, flags, years);
       const tierGrid = createEl("div", { className: "tier-grid" });
 
+      const hasEg = tiers.some((t) => t.brand === "EuropeGAS");
+      const hasKme = tiers.some((t) => t.brand === "KME");
       const hasAeb = tiers.some((t) => t.brand === "AEB");
+      const activeBrands = [
+        hasEg ? "EuropeGAS" : null,
+        hasKme ? "KME" : null,
+        hasAeb ? "AEB" : null
+      ].filter(Boolean);
+
       const brandBar = createEl("div", { className: "brand-filter-bar", role: "group", "aria-label": "กรองตามยี่ห้ออุปกรณ์แก๊ส" });
-      const brandChoices = hasAeb
-        ? [
-            { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME + AEB)" },
-            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS" },
-            { id: "KME", label: "เฉพาะ KME NEVO-SKY" },
-            { id: "AEB", label: "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" }
-          ]
-        : [
-            { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME)" },
-            { id: "EuropeGAS", label: "เฉพาะ EuropeGAS" },
-            { id: "KME", label: "เฉพาะ KME NEVO-SKY" }
-          ];
+      const brandChoices = [
+        { id: "all", label: `ทุกยี่ห้อ (${activeBrands.join(" + ")})` }
+      ];
+      if (hasEg) brandChoices.push({ id: "EuropeGAS", label: "เฉพาะ EuropeGAS" });
+      if (hasKme) brandChoices.push({ id: "KME", label: "เฉพาะ KME NEVO-SKY" });
+      if (hasAeb) brandChoices.push({ id: "AEB", label: "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" });
 
       tiers.forEach((tier, tIdx) => {
         const listWrap = createEl("div", { className: "kit-list" });
@@ -577,7 +582,9 @@
         brandBar.appendChild(bBtn);
       });
 
-      resultBox.appendChild(brandBar);
+      if (activeBrands.length > 1) {
+        resultBox.appendChild(brandBar);
+      }
       resultBox.appendChild(tierGrid);
 
       // 4. Tank Choice Pills
