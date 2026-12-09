@@ -2703,9 +2703,102 @@ input[type="range"] {
 
 .fb-page-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
   gap: 28px;
+  align-items: start;
+}
+
+.fb-page-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  gap: 22px;
+  align-items: start;
+}
+
+.fb-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fb-embed-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid #1877f2;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.fb-embed-head {
+  padding: 14px 18px;
+  background: var(--bg-silver);
+  border-bottom: 1px solid var(--border);
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fb-embed-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fb-embed-title svg {
+  width: 18px;
+  height: 18px;
+  color: #1877f2;
+  flex-shrink: 0;
+}
+
+.fb-embed-badge {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.fb-embed-frame {
+  padding: 12px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.fb-embed-frame iframe {
+  border: 0;
+  overflow: hidden;
+  width: 100%;
+  max-width: 500px;
+  height: 680px;
+  background: #ffffff;
+  display: block;
+}
+
+.fb-embed-foot {
+  padding: 13px 18px;
+  background: var(--bg-silver);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fb-embed-foot span {
+  font-size: 0.8rem;
+  color: var(--slate);
 }
 
 /* Photo-Illustrated Repair Showcase */
@@ -3062,6 +3155,10 @@ input[type="range"] {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .fb-page-showcase,
+  .fb-page-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 960px) {
@@ -3069,7 +3166,6 @@ input[type="range"] {
   .repair-parts-grid,
   .aeb-showcase-grid,
   .promo-spotlight,
-  .fb-page-banner,
   .about-founder-split,
   .about-info-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3090,8 +3186,12 @@ input[type="range"] {
   .lineup-grid-4,
   .repair-showcase-grid,
   .footer-grid,
-  .about-values-grid {
+  .about-values-grid,
+  .fb-work-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .fb-embed-frame iframe {
+    height: 560px;
   }
   .about-info-list li {
     grid-template-columns: minmax(0, 1fr);
