@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car & EuropeGAS Equipment Database (349 Models, 15 Brands)
-   จับคู่ตามแคตตาล็อก EuropeGas Thailand (2025–2026) + ตารางรหัสเครื่องโรงงาน EuropeGAS
+   Sakcargas Autoservice — Car, EuropeGAS & KME NEVO-SKY Database (349 Models)
+   จับคู่ตามสเปก EuropeGas Thailand (2025–2026) และ KME NEVO-SKY (ศูนย์ DTC)
    เงื่อนไขที่เจ้าของกำหนด:
+   - แสดงครบทั้ง 2 ยี่ห้อหลักของร้าน: EuropeGAS และ KME NEVO-SKY
    - ตัดรุ่น EG Basico 24 ออก
    - รุ่น EG Superior 48 แสดงเฉพาะเครื่องยนต์ไม่เกิน 4 สูบเท่านั้น (ไม่ใส่ใน 6–8 สูบ)
-   - แสดงเฉพาะชุดอุปกรณ์ EuropeGAS (ซ่อนชุด KME ไว้ก่อน)
-   - ยังไม่แสดงตัวเลขราคา (เปลี่ยน showPrices เป็น true เมื่อพร้อมแสดงราคา)
+   - ยังไม่แสดงตัวเลขราคาชุดติดตั้ง (เปลี่ยน showPrices เป็น true เมื่อพร้อมแสดงราคา)
    ========================================================================== */
 
 window.SAKCARGAS_CONFIG = {
@@ -3221,9 +3221,10 @@ window.buildCarKitTiers = function (group) {
     case "M4":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 32",
-          badge: "ชุดยอดนิยม 4 สูบ",
-          img: "assets/img/eg-ecu-avance32.png",
+          badge: "ชุดยอดนิยม 4 สูบ · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-avance32-clean.png?v=15",
           sub: "กล่อง 32 พิน คำนวณไว มีโหมดฉีดน้ำมันช่วยรอบสูง คุ้มค่าดูแลง่าย",
           list: [
             {
@@ -3239,9 +3240,10 @@ window.buildCarKitTiers = function (group) {
           ]
         },
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 (4 สูบ)",
-          badge: "มี OBD จูนอัตโนมัติ",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "มี OBD จูนอัตโนมัติ · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม 48 พิน กันความชื้น ชิป 128 MHz เชื่อมต่อ OBD ปรับจูนเรียลไทม์",
           list: [
             {
@@ -3252,9 +3254,10 @@ window.buildCarKitTiers = function (group) {
           ]
         },
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 (4 สูบ)",
           badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
-          img: "assets/img/eg-ecu-superior48.png",
+          img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมรุ่นท็อป มี OBD พร้อมระบบปรับองศาไฟจุดระเบิด (TAP) ฝังในตัวกล่อง",
           list: [
             {
@@ -3263,15 +3266,54 @@ window.buildCarKitTiers = function (group) {
               injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET ECO",
+          badge: "ชุดคุ้มค่า 4 สูบ · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-eco.jpg",
+          sub: "กล่องแท้ KME โปแลนด์ (ศูนย์ DTC) ตั้งค่าอัตโนมัติแม่นยำ เหมาะกับรถบ้านและรถวิ่งประจำ",
+          list: [
+            {
+              code: "KME-ECO-AT09",
+              reducer: "Tomasetto AT09 NORDIC (170 แรงม้า)",
+              injector: "ราง Rail IG1 / Valtek Type 30 / หัวฉีด Dawon"
+            },
+            {
+              code: "KME-ECO-MU6",
+              reducer: "KME MUSTANG 6 / 8S (150–200 แรงม้า)",
+              injector: "หัวฉีดเดี่ยว Dawon ตามขนาดเครื่อง / Valtek Type 30"
+            }
+          ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET EXPERT (4 สูบ)",
+          badge: "จูนละเอียด + SKY Expert · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-expert.jpg",
+          sub: "กล่อง Dual-Core เกรดโปร พร้อมระบบช่วยวิเคราะห์งานจูน SKY Expert และแผนที่จูน 3 มิติ",
+          list: [
+            {
+              code: "KME-EXP4-AT09",
+              reducer: "Tomasetto AT09 NORDIC / NORDIC XP",
+              injector: "หัวฉีดเดี่ยว Dawon / ราง Valtek Type 30"
+            },
+            {
+              code: "KME-EXP4-S6",
+              reducer: "KME SILVER S6 / S8 (217–245 แรงม้า)",
+              injector: "หัวฉีดเดี่ยว Dawon / Valtek Type 30 BFC"
+            }
+          ]
         }
       ];
 
     case "M4H":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 (4 สูบ)",
-          badge: "แนะนำสำหรับเครื่องแรงม้าสูง",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "แนะนำเครื่องแรงม้าสูง · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมมี OBD จับคู่หม้อต้มทองแรงม้าสูง จ่ายแก๊สอิ่มไม่ตกตอนเร่งแซง",
           list: [
             {
@@ -3282,9 +3324,10 @@ window.buildCarKitTiers = function (group) {
           ]
         },
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 (4 สูบ)",
           badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
-          img: "assets/img/eg-ecu-superior48.png",
+          img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "มีทั้ง OBD และระบบปรับองศาไฟจุดระเบิด (TAP) ในตัว ออกตัวพุ่งและลดความร้อนบ่าวาล์ว",
           list: [
             {
@@ -3295,9 +3338,10 @@ window.buildCarKitTiers = function (group) {
           ]
         },
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 32 (ชุดอัปเกรดหม้อต้ม)",
           badge: "ทางเลือกคุ้มค่า 4 สูบ",
-          img: "assets/img/eg-ecu-avance32.png",
+          img: "assets/img/eg-ecu-avance32-clean.png?v=15",
           sub: "ใช้กล่อง Avance 32 คู่หม้อต้มรุ่นรองรับแรงม้าเกิน 170 ม้า เพื่อให้จ่ายแก๊สทันกำลังเครื่อง",
           list: [
             {
@@ -3306,15 +3350,49 @@ window.buildCarKitTiers = function (group) {
               injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET ECO (หม้อต้มใหญ่)",
+          badge: "4 สูบ 2.2–2.7 ลิตร · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-eco.jpg",
+          sub: "จับคู่หม้อต้มแรงดันสูง 217–245 แรงม้า รองรับรถเครื่องใหญ่หรือกระบะเบนซิน 2.7 ได้สบาย",
+          list: [
+            {
+              code: "KME-ECO-XP",
+              reducer: "Tomasetto AT09 NORDIC XP (245 แรงม้า)",
+              injector: "ราง Valtek Type 30 BFC / Dawon แดง–เขียว"
+            },
+            {
+              code: "KME-ECO-S8",
+              reducer: "KME SILVER S6 / S8 (217–245 แรงม้า)",
+              injector: "ราง Valtek Type 30 BFC / Dawon แดง–เขียว"
+            }
+          ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET EXPERT (หม้อต้มใหญ่)",
+          badge: "จูนละเอียด · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-expert.jpg",
+          sub: "กล่อง Dual-Core จูนละเอียดพร้อมระบบวิเคราะห์ SKY Expert คู่หม้อต้มรองรับแรงม้าสูง",
+          list: [
+            {
+              code: "KME-EXPH-S8",
+              reducer: "KME SILVER S8 (245 แรงม้า) / Tomasetto XP",
+              injector: "หัวฉีดเดี่ยว Dawon / Valtek Type 30 BFC"
+            }
+          ]
         }
       ];
 
     case "M4T":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 (4 สูบ)",
           badge: "มี OBD · รองรับเทอร์โบ",
-          img: "assets/img/eg-ecu-avance48.png",
+          img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมความเร็วสูง 128 MHz พร้อม OBD และหม้อต้มแรงดันนิ่งรองรับบูสต์เทอร์โบ",
           list: [
             {
@@ -3325,9 +3403,10 @@ window.buildCarKitTiers = function (group) {
           ]
         },
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 (4 สูบ)",
           badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
-          img: "assets/img/eg-ecu-superior48.png",
+          img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "เหมาะกับเครื่องเทอร์โบหัวฉีดท่อไอดี มี OBD + ปรับองศาไฟจุดระเบิด (TAP) และฉีดน้ำมันช่วยรอบสูง",
           list: [
             {
@@ -3336,15 +3415,30 @@ window.buildCarKitTiers = function (group) {
               injector: "รางหัวฉีดสีทอง EG 2000 (เปิด–ปิดไว)"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET EXPERT (4 สูบ เทอร์โบ)",
+          badge: "รองรับเทอร์โบ · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-expert.jpg",
+          sub: "กล่องประมวลผลความเร็วสูงพร้อมแผนที่ชดเชยแรงดันและบูสต์เทอร์โบ",
+          list: [
+            {
+              code: "KME-EXP4T",
+              reducer: "KME SILVER S8 (245 แรงม้า) / Tomasetto XP",
+              injector: "หัวฉีด Dawon / Valtek Type 30 BFC"
+            }
+          ]
         }
       ];
 
     case "M6":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 (รุ่น 6 สูบ)",
-          badge: "สำหรับเครื่อง 6 สูบ · มี OBD",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "สำหรับเครื่อง 6 สูบ · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Avance 48.6 รองรับเซนเซอร์ออกซิเจน 2 ฝั่งสูบวี พร้อม OBD ปรับจูนอัตโนมัติ",
           list: [
             {
@@ -3353,15 +3447,35 @@ window.buildCarKitTiers = function (group) {
               injector: "หัวฉีดสีทอง EG 2000 (ครบชุด 6 สูบ)"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET EXPERT (รุ่น 6 สูบ)",
+          badge: "สำหรับเครื่อง 6 สูบ · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-expert.jpg",
+          sub: "กล่อง KME รองรับสูงสุด 8 สูบ จับคู่หม้อต้ม 330–370 แรงม้า จ่ายแก๊สพอเพียงทั้ง 2 ฝั่งสูบ",
+          list: [
+            {
+              code: "KME-EXP6-GT",
+              reducer: "KME GOLD GT (330 แรงม้า) / HLpropan MAGIC 3 (350)",
+              injector: "ราง Valtek Type 30 BFC (2 ราง) / Dawon ตามขนาดเครื่อง"
+            },
+            {
+              code: "KME-EXP6-AT13",
+              reducer: "Tomasetto AT13 XP (370 แรงม้า ออก 2 ทาง)",
+              injector: "ราง Valtek Type 30 BFC (2 ราง) / Dawon ตามขนาดเครื่อง"
+            }
+          ]
         }
       ];
 
     case "M8":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 (รุ่น 8 สูบ)",
-          badge: "สำหรับเครื่อง V8 · มี OBD",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "สำหรับเครื่อง V8 · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Avance 48.8 รองรับเครื่องยนต์ 8 สูบ พร้อมระบบ OBD ปรับจูนอัตโนมัติ 2 ฝั่งสูบ",
           list: [
             {
@@ -3370,15 +3484,30 @@ window.buildCarKitTiers = function (group) {
               injector: "หัวฉีดสีทอง EG 2000 (ครบชุด 8 สูบ)"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY JET EXPERT (รุ่น 8 สูบ)",
+          badge: "สำหรับเครื่อง V8 · ประกัน 1 ปี",
+          img: "assets/img/kme-ecu-jet-expert.jpg",
+          sub: "กล่อง Dual-Core รองรับเครื่อง V8 เต็มระบบ พร้อมหม้อต้ม 370–408 แรงม้า",
+          list: [
+            {
+              code: "KME-EXP8-EXT",
+              reducer: "KME EXTREME (408 แรงม้า) / Tomasetto AT13 XP (370)",
+              injector: "ราง Valtek Type 30 BFC (2 ราง) / Dawon ตามขนาดเครื่อง"
+            }
+          ]
         }
       ];
 
     case "DI4":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS INJECTO 48 (4 สูบ ฉีดตรง)",
-          badge: "ชุดเครื่องยนต์ฉีดตรง GDI",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "ชุดเครื่องฉีดตรง GDI · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-injecto-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Injecto 48.4 สำหรับรหัสเครื่องฉีดตรงที่รองรับ จ่ายแก๊สหลักควบคู่น้ำมันเลี้ยงหัวฉีด ~5–10%",
           list: [
             {
@@ -3387,15 +3516,30 @@ window.buildCarKitTiers = function (group) {
               injector: "หัวฉีดเดี่ยวความแม่นยำสูง EG 2000 (4 หัว)"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY DIRECT (4 สูบ ฉีดตรง)",
+          badge: "ฉีดตรง GDI · เช็กศูนย์ DTC",
+          img: "assets/img/kme-ecu-direct.jpg",
+          sub: "กล่องเฉพาะทางสำหรับเครื่องเบนซินฉีดตรง (GDI) พร้อมจำลองสัญญาณแรงดันในตัว ช่างเช็กรหัสเครื่องกับศูนย์ DTC ก่อนรับงาน",
+          list: [
+            {
+              code: "KME-DIR4-XP",
+              reducer: "Tomasetto AT09 NORDIC XP (245 แรงม้า) / KME SILVER S8",
+              injector: "หัวฉีดเดี่ยว Dawon / ราง Valtek Type 30"
+            }
+          ]
         }
       ];
 
     case "DUO":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS INJECTO DUO (8 หัวฉีด D-4S)",
-          badge: "ชุดเครื่องหัวฉีดคู่ D-4S",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "ชุดหัวฉีดคู่ D-4S · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-injecto-clean.png?v=15",
           sub: "ใช้ชุดกล่องคู่ EG Injecto Duo 4 + กล่องเสริม EG Injecto MPI 4 ควบคุมทั้งหัวฉีดตรงและหัวฉีดท่อไอดีรวม 8 หัว",
           list: [
             {
@@ -3404,21 +3548,50 @@ window.buildCarKitTiers = function (group) {
               injector: "หัวฉีดเดี่ยวความแม่นยำสูง EG 2000"
             }
           ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY DUAL (หัวฉีดคู่ D-4S)",
+          badge: "ระบบหัวฉีดคู่ · เช็กศูนย์ DTC",
+          img: "assets/img/kme-ecu-dual.jpg",
+          sub: "กล่อง KME NEVO-SKY DUAL สำหรับเครื่องที่มีทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน ช่างเช็กรหัสเครื่องกับศูนย์ DTC ก่อนรับงาน",
+          list: [
+            {
+              code: "KME-DUAL-S8",
+              reducer: "Tomasetto AT09 NORDIC XP (245 แรงม้า) / KME SILVER S8",
+              injector: "หัวฉีดเดี่ยว Dawon / ราง Valtek Type 30"
+            }
+          ]
         }
       ];
 
     case "DI6":
       return [
         {
+          brand: "EuropeGAS",
           name: "EuropeGAS INJECTO 6–8 สูบ (ฉีดตรงเครื่องใหญ่)",
-          badge: "ชุดฉีดตรง 6–8 สูบ",
-          img: "assets/img/eg-ecu-avance48.png",
+          badge: "ฉีดตรง 6–8 สูบ · ประกัน 2 ปี",
+          img: "assets/img/eg-ecu-injecto-clean.png?v=15",
           sub: "ชุดกล่องอะลูมิเนียม EG Injecto 48 พ่วงคู่ 2 ใบ พร้อมกรองไอแก๊สคู่ สำหรับเครื่องยนต์ฉีดตรง 6–8 สูบ",
           list: [
             {
               code: "EG-INJ-68",
               reducer: "Magic III Compact Gold (จ่ายแก๊สกำลังสูง)",
               injector: "หัวฉีดเดี่ยวความแม่นยำสูง EG 2000 (6–8 หัว)"
+            }
+          ]
+        },
+        {
+          brand: "KME",
+          name: "KME NEVO-SKY DIRECT (6–8 สูบ ฉีดตรง)",
+          badge: "ฉีดตรงเครื่องใหญ่ · เช็กศูนย์ DTC",
+          img: "assets/img/kme-ecu-direct.jpg",
+          sub: "กล่อง KME NEVO-SKY DIRECT รุ่น 6–8 สูบ คู่หม้อต้มกำลังสูง ช่างเช็กรหัสเครื่องกับศูนย์ DTC ก่อนรับงาน",
+          list: [
+            {
+              code: "KME-DIR68",
+              reducer: "Tomasetto AT13 XP (370 แรงม้า) / KME GOLD GT (330)",
+              injector: "ราง Valtek Type 30 BFC (2 ราง) / หัวฉีด Dawon"
             }
           ]
         }

@@ -73,47 +73,7 @@
   updateShopStatus();
 
   /* ------------------------------------------------------------------------
-     2. Mobile Menu Toggle & Scroll-Spy Nav
-     ------------------------------------------------------------------------ */
-  const menuBtn = $("menu-toggle");
-  const drawer = $("mobile-drawer");
-  if (menuBtn && drawer) {
-    menuBtn.addEventListener("click", () => {
-      const open = drawer.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        drawer.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
-  if ("IntersectionObserver" in window && navAnchors.length) {
-    const secMap = new Map();
-    navAnchors.forEach((a) => {
-      const sec = document.querySelector(a.getAttribute("href"));
-      if (sec) secMap.set(sec, a);
-    });
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navAnchors.forEach((a) => a.classList.remove("active"));
-            const link = secMap.get(entry.target);
-            if (link) link.classList.add("active");
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    secMap.forEach((_, sec) => observer.observe(sec));
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Interactive Car LPG Kit Finder (346 Models + Thai/English Quick Search)
+     2. Interactive Car LPG Kit Finder (349 Models + Thai/English Quick Search)
      ------------------------------------------------------------------------ */
   const brandSel = $("car-brand");
   const modelSel = $("car-model");
@@ -396,14 +356,14 @@
 
     // 1. Summary Header
     const groupLabels = {
-      M4: "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ 3 ชุด",
-      M4H: "เครื่อง 4 สูบกำลังสูง · แนะนำหม้อต้มแรงม้าสูง",
-      M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · แนะนำชุด OBD",
-      M6: "เครื่องยนต์ 6 สูบ · รองรับชุด EG Avance 48",
-      M8: "เครื่องยนต์ 8 สูบ · รองรับชุด EG Avance 48",
-      DI4: "เครื่องฉีดตรง GDI · รองรับชุด EG Injecto 48",
-      DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับชุด EG Injecto Duo",
-      DI6: "เครื่องฉีดตรง 6 สูบ · รองรับชุด EG Injecto 6–8 สูบ",
+      M4: "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ EuropeGAS & KME",
+      M4H: "เครื่อง 4 สูบกำลังสูง · รองรับ EuropeGAS & KME",
+      M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME",
+      M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS & KME",
+      M8: "เครื่องยนต์ 8 สูบ · รองรับ EuropeGAS & KME",
+      DI4: "เครื่องฉีดตรง GDI · รองรับ EuropeGAS & KME",
+      DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับ EuropeGAS & KME",
+      DI6: "เครื่องฉีดตรง 6–8 สูบ · รองรับ EuropeGAS & KME",
       "?": "ส่งรหัสเครื่องให้ช่างเช็กก่อน"
     };
 
@@ -441,7 +401,7 @@
     if (flags.includes("h")) notes.push("รถยนต์ระบบไฮบริด แนะนำส่งรุ่นรถและปีรถให้ช่างตรวจสอบระบบและความคุ้มค่าก่อนตัดสินใจครับ");
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
     if (group !== "?") {
-      notes.push("ข้อมูลจับคู่ตามสเปกชุด EuropeGas Thailand ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน");
+      notes.push("ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน");
     }
 
     const notesEl = createEl(
@@ -474,13 +434,21 @@
       return fullMsg;
     }
 
-    // 3. Kit Tiers Grid
+    // 3. Kit Tiers Grid + Brand Filter Bar
     if (group !== "?" && typeof window.buildCarKitTiers === "function") {
       const tiers = window.buildCarKitTiers(group, hp);
       const tierGrid = createEl("div", { className: "tier-grid" });
 
+      const brandBar = createEl("div", { className: "brand-filter-bar", role: "group", "aria-label": "กรองตามยี่ห้ออุปกรณ์แก๊ส" });
+      const brandChoices = [
+        { id: "all", label: "ทุกยี่ห้อ (EuropeGAS + KME)" },
+        { id: "EuropeGAS", label: "เฉพาะ EuropeGAS (ประกัน 2 ปี)" },
+        { id: "KME", label: "เฉพาะ KME NEVO-SKY (ประกัน 1 ปี)" }
+      ];
+
       tiers.forEach((tier, tIdx) => {
         const listWrap = createEl("div", { className: "kit-list" });
+        const tierBrand = tier.brand || "EuropeGAS";
 
         tier.list.forEach((kit, kIdx) => {
           const isDefault = tIdx === 0 && kIdx === 0;
@@ -531,7 +499,7 @@
 
         const tierBox = createEl(
           "div",
-          { className: "tier-box" },
+          { className: "tier-box", "data-brand": tierBrand },
           createEl(
             "div",
             { className: "tier-head" },
@@ -544,6 +512,35 @@
         tierGrid.appendChild(tierBox);
       });
 
+      brandChoices.forEach((choice, bIdx) => {
+        const bBtn = createEl("button", {
+          type: "button",
+          className: "chip-btn" + (bIdx === 0 ? " active" : ""),
+          textContent: choice.label,
+          onClick: () => {
+            brandBar.querySelectorAll(".chip-btn").forEach((btn) => btn.classList.remove("active"));
+            bBtn.classList.add("active");
+
+            const boxes = Array.from(tierGrid.querySelectorAll(".tier-box"));
+            boxes.forEach((box) => {
+              const show = choice.id === "all" || box.getAttribute("data-brand") === choice.id;
+              box.hidden = !show;
+            });
+
+            const firstVisibleOpt = tierGrid.querySelector(".tier-box:not([hidden]) .kit-option");
+            if (firstVisibleOpt) {
+              const firstRadio = firstVisibleOpt.querySelector("input[type='radio']");
+              if (firstRadio) {
+                firstRadio.checked = true;
+                firstRadio.dispatchEvent(new Event("change"));
+              }
+            }
+          }
+        });
+        brandBar.appendChild(bBtn);
+      });
+
+      resultBox.appendChild(brandBar);
       resultBox.appendChild(tierGrid);
 
       // 4. Tank Choice Pills
@@ -671,6 +668,14 @@
      ------------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll("#gallery-filters [data-filter]");
   const galleryItems = Array.from(document.querySelectorAll("#gallery-grid .gallery-item"));
+  const galleryCountEl = $("gallery-visible-count");
+
+  function updateGalleryCount() {
+    if (!galleryCountEl) return;
+    const shown = galleryItems.filter((item) => !item.hidden).length;
+    galleryCountEl.textContent = `แสดง ${shown} จากทั้งหมด ${galleryItems.length} ผลงาน`;
+  }
+  updateGalleryCount();
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -681,6 +686,7 @@
         const match = filter === "all" || item.getAttribute("data-cat") === filter;
         item.hidden = !match;
       });
+      updateGalleryCount();
     });
   });
 

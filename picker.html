@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เช็กรุ่นรถ &amp; คำนวณความคุ้มค่า LPG | อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส</title>
+  <meta
+    name="description"
+    content="เครื่องมือเช็กรุ่นรถติดแก๊ส LPG 349 รุ่น จับคู่ชุดอุปกรณ์ EuropeGAS และ KME NEVO-SKY เลือกรูปแบบถัง (รวมถังโดนัทใต้ท้อง +2,000 บาท) พร้อมคำนวณเงินประหยัดต่อเดือน"
+  />
+  <meta name="theme-color" content="#0F1115" />
+  <link rel="icon" type="image/jpeg" href="assets/img/sakcargas-logo.jpg?v=15" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/styles.css?v=15" />
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="ตำแหน่งหน้า">
+          <a href="index.html">หน้าแรก</a>
+          <span>›</span>
+          <span>เช็กชุดแก๊ส &amp; คำนวณประหยัดน้ำมัน</span>
+        </nav>
+        <span class="section-eyebrow">Car Configurator · 349 รุ่นรถ</span>
+        <h1>เช็กรุ่นรถติดแก๊ส LPG และจัดสเปกตรงเครื่องยนต์</h1>
+        <p class="page-banner-lead">
+          พิมพ์ชื่อรถเป็นภาษาไทยหรืออังกฤษ (เช่น “ซิตี้”, “แจ๊ส”, “Fortuner”, “Camry”) หรือเลือกยี่ห้อทีละขั้น
+          ระบบจะจับคู่กล่อง ECU หม้อต้ม และรางหัวฉีดทั้งค่าย <strong>EuropeGAS</strong> และ <strong>KME NEVO-SKY</strong> พร้อมส่งข้อมูลเข้า LINE ช่างได้ทันที
+        </p>
+      </div>
+    </section>
+
+    <!-- 349-Car Configurator -->
+    <section class="section section-silver" id="finder">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-eyebrow">ขั้นตอนที่ 1–3 · จับคู่อุปกรณ์ตรงรหัสเครื่องยนต์</span>
+            <h2>ค้นหารุ่นรถของคุณจาก 349 รุ่น</h2>
+            <p>เลือกชุดอุปกรณ์ที่รองรับจริง ทั้ง EuropeGAS (ประกัน 2 ปี) และ KME NEVO-SKY (ประกันศูนย์ DTC 1 ปี)</p>
+          </div>
+          <a href="lpg.html" class="btn btn-outline">เปรียบเทียบ 2 แบรนด์</a>
+        </div>
+
+        <div class="finder-panel">
+          <div class="finder-search-bar">
+            <svg class="finder-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="car-quick-search"
+              class="finder-search-input"
+              autocomplete="off"
+              placeholder="พิมพ์ชื่อรุ่นรถได้เลย (ไทย/อังกฤษ) เช่น แคมรี่, วีออส, Yaris, MG, HRV..."
+              aria-label="ค้นหารุ่นรถ"
+            />
+            <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="ผลการค้นหารุ่นรถ"></div>
+          </div>
+
+          <div class="quick-cars" aria-label="รุ่นรถยอดนิยม">
+            <span class="quick-cars-label">รุ่นยอดนิยม:</span>
+            <button type="button" class="chip-btn" data-quick-brand="Honda" data-quick-model="City">Honda City</button>
+            <button type="button" class="chip-btn" data-quick-brand="Toyota" data-quick-model="Vios">Toyota Vios</button>
+            <button type="button" class="chip-btn" data-quick-brand="Toyota" data-quick-model="Altis">Toyota Altis</button>
+            <button type="button" class="chip-btn" data-quick-brand="Toyota" data-quick-model="Fortuner">Fortuner</button>
+            <button type="button" class="chip-btn" data-quick-brand="Honda" data-quick-model="CR-V">CR-V</button>
+            <button type="button" class="chip-btn" data-quick-brand="Nissan" data-quick-model="Almera">Almera</button>
+          </div>
+
+          <div class="finder-steps">
+            <div class="field-group">
+              <label for="car-brand"><span class="step-num">01</span> เลือกยี่ห้อรถ</label>
+              <select id="car-brand" class="select-control">
+                <option value="">— เลือกยี่ห้อรถ (23 ยี่ห้อ) —</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="car-model"><span class="step-num">02</span> เลือกรุ่นรถ</label>
+              <select id="car-model" class="select-control" disabled>
+                <option value="">— เลือกรุ่นรถ —</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="car-engine"><span class="step-num">03</span> เลือกขนาดเครื่องยนต์ / ปี</label>
+              <select id="car-engine" class="select-control" disabled>
+                <option value="">— เลือกเครื่องยนต์ —</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="finder-result" class="finder-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pitch-Black Fuel Savings Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="section-eyebrow">LPG Fuel Savings Estimator</span>
+            <h2>คำนวณเงินค่าน้ำมันที่ประหยัดได้ต่อเดือน</h2>
+            <p>อ้างอิงเบนซิน ~36 บ./ลิตร เทียบกับแก๊ส LPG ~15.5 บ./ลิตร ตามระยะทางวิ่งเฉลี่ยของรถคุณต่อวัน</p>
+          </div>
+          <a href="lpg.html" class="btn btn-outline">ดูรายละเอียดชุดแก๊สทั้งหมด →</a>
+        </div>
+
+        <div class="savings-studio">
+          <div class="savings-left">
+            <div>
+              <h3>ประเมินความคุ้มค่าก่อนตัดสินใจติดแก๊ส</h3>
+              <p>เลื่อนระยะทางวิ่งต่อวัน และเลือกกลุ่มขนาดเครื่องยนต์เพื่อดูค่าใช้จ่ายเปรียบเทียบทันที</p>
+            </div>
+
+            <div>
+              <div class="range-header">
+                <label for="daily-km">ระยะทางขับโดยเฉลี่ยต่อวัน</label>
+                <strong id="daily-km-val">80 กม./วัน</strong>
+              </div>
+              <input type="range" id="daily-km" min="20" max="250" step="10" value="80" />
+            </div>
+
+            <div>
+              <div class="quick-cars" id="car-size-pills" style="margin-bottom: 0;">
+                <span class="quick-cars-label" style="color: #9ca3af;">กลุ่มเครื่องยนต์:</span>
+                <button type="button" class="chip-btn" data-kml="14">Eco Car / 1.2–1.5 ลิตร</button>
+                <button type="button" class="chip-btn active" data-kml="11">เก๋งกลาง / 1.6–2.0 ลิตร</button>
+                <button type="button" class="chip-btn" data-kml="8">SUV / PPV / เบนซิน 2.4–2.7</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="savings-panel">
+            <span class="savings-caption">ประหยัดค่าน้ำมันได้ประมาณ</span>
+            <div class="savings-amount" id="monthly-saving">~3,857 บาท/เดือน</div>
+            <div class="savings-year">
+              ประหยัดต่อปี <strong id="yearly-saving">~46,286 บาท/ปี</strong>
+            </div>
+
+            <div class="savings-bars">
+              <div class="savings-stat-box">
+                <span>เติมน้ำมันล้วน</span>
+                <strong id="petrol-cost">7,855 บ./ด.</strong>
+              </div>
+              <div class="savings-stat-box lpg">
+                <span>ใช้แก๊ส LPG (รวมน้ำมันสตาร์ต)</span>
+                <strong id="lpg-cost">3,998 บ./ด.</strong>
+              </div>
+            </div>
+
+            <p class="savings-note">หมายเหตุ: ประเมินจากอัตราวิ่ง ~30 วัน/เดือน รวมค่าน้ำมันสตาร์ตและอุ่นเครื่องประมาณ 10%</p>
+          </div>
+        </div>
+
+        <div class="cta-band">
+          <div>
+            <h3>อยากดูรายละเอียดกล่อง ECU แต่ละรุ่นก่อนตัดสินใจ?</h3>
+            <p>เปิดเทียบคุณสมบัติของ EuropeGAS และ KME NEVO-SKY ครบทุกรุ่น หรือนัดคิวคุยกับช่างศักดิ์ได้เลย</p>
+          </div>
+          <div class="cta-band-actions">
+            <a href="lpg.html" class="btn btn-white">ดูชุดอุปกรณ์ EuropeGAS &amp; KME</a>
+            <a href="contact.html#booking" class="btn btn-crimson">จองคิวนัดติดตั้ง</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+
+  <script src="assets/js/layout.js?v=15"></script>
+  <script>
+    window.renderSiteHeader("picker.html");
+    window.renderSiteFooter();
+  </script>
+  <script src="assets/js/cars-data.js?v=15"></script>
+  <script src="assets/js/app.js?v=15"></script>
+</body>
+</html>
