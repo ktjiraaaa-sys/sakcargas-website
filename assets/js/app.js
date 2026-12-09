@@ -752,7 +752,8 @@
   }
 
   galleryItems.forEach((item) => {
-    item.addEventListener("click", () => {
+    item.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
       const visible = getVisibleGalleryItems();
       showLightboxAt(Math.max(0, visible.indexOf(item)));
     });

@@ -2550,6 +2550,142 @@ input[type="range"] {
   background: #d97706;
 }
 
+/* Facebook-Linked Latest Work & Official Live Timeline Embed */
+.btn-fb {
+  background: #ffffff;
+  color: #1877f2;
+  border: 1px solid #bfdbfe;
+}
+
+.btn-fb:hover {
+  background: #eff6ff;
+  border-color: #1877f2;
+  color: #1d4ed8;
+}
+
+.fb-showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 440px);
+  gap: 22px;
+  align-items: start;
+}
+
+.fb-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-date-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.fb-post-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1877f2;
+  text-decoration: none;
+}
+
+.fb-post-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.fb-live-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid #1877f2;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.fb-live-head {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-silver);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fb-live-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fb-live-title svg {
+  width: 18px;
+  height: 18px;
+  color: #1877f2;
+  flex-shrink: 0;
+}
+
+.fb-live-badge {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius);
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.fb-live-embed {
+  padding: 12px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.fb-live-embed iframe {
+  border: 0;
+  overflow: hidden;
+  width: 100%;
+  max-width: 440px;
+  height: 620px;
+  display: block;
+}
+
+.fb-live-foot {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-silver);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fb-live-foot span {
+  font-size: 0.8rem;
+  color: var(--slate);
+}
+
+.fb-gallery-feed-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 28px;
+  align-items: start;
+}
+
 /* Photo-Illustrated Repair Showcase */
 .repair-showcase-grid {
   display: grid;
@@ -2705,6 +2841,10 @@ input[type="range"] {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .fb-showcase-layout,
+  .fb-gallery-feed-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 960px) {
@@ -2729,8 +2869,12 @@ input[type="range"] {
   }
   .lineup-grid-4,
   .repair-showcase-grid,
-  .footer-grid {
+  .footer-grid,
+  .fb-work-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .fb-live-embed iframe {
+    height: 520px;
   }
   .gallery-count {
     margin-left: 0;
