@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส | สามโคก ปทุมธานี</title>
+  <meta name="description" content="อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส (Sakcargas Autoservice) สามโคก ปทุมธานี ติดตั้ง-ซ่อมแก๊ส LPG ระบบหัวฉีด เปลี่ยนถังครบ 10 ปี พร้อมใบวิศวกร และซ่อมรถยนต์ทั่วไป แจ้งราคาก่อนเริ่มงานทุกคัน โทร 082-538-9389 LINE @scg11">
+  <link rel="canonical" href="https://sakcargasautoservice.com/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f8;
+      --ink: #11151c;
+      --muted: #475467;
+      --border: #dfe5ef;
+      --yellow: #ffc400;
+      --yellow-soft: rgba(255, 196, 0, 0.16);
+      --line-green: #06c755;
+      --line-green-dark: #05a847;
+      --open: #0f9f58;
+      --closed: #d94826;
+      --font-display: "Chakra Petch", "IBM Plex Sans Thai", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topbar {
+      background: var(--ink);
+      color: #f3f5f8;
+      font-size: 0.875rem;
+      padding: 9px 16px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--yellow);
+      flex: none;
+    }
+    .status-pill.is-open .status-dot { background: #26d07c; }
+    .status-pill.is-closed .status-dot { background: #ff6b4a; }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(17, 21, 28, 0.06);
+      overflow: hidden;
+    }
+    .hero {
+      padding: clamp(24px, 4vw, 40px);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hex {
+      width: 44px;
+      height: 44px;
+      flex: none;
+    }
+    .notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow-soft);
+      border: 1px solid rgba(255, 196, 0, 0.55);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .rating-badge b { color: #d97706; }
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 44em;
+    }
+    .cta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-line { background: var(--line-green); color: #ffffff; }
+    .btn-dark { background: var(--ink); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--ink); border-color: var(--border); }
+    .body-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      padding: clamp(22px, 3.5vw, 36px);
+    }
+    .panel-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .services-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .services-list li {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dot-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      margin-top: 7px;
+      flex: none;
+    }
+    .info-box {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 5.5em minmax(0, 1fr);
+      gap: 8px;
+    }
+    .info-row b { color: var(--ink); }
+    .info-row span { color: var(--muted); }
+    .qr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .qr-card img {
+      width: 168px;
+      height: 168px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .qr-card strong { font-size: 1.05rem; }
+    .qr-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 20px;
+    }
+    @media (max-width: 780px) {
+      .body-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="status-pill" id="shop-status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="shop-status-text">เปิด จันทร์–เสาร์ 08:00–17:00 น.</span>
+      </div>
+      <div>6 ซอยเทศบาล 2 อ.สามโคก จ.ปทุมธานี · โทร <a href="tel:0825389389" style="color:#ffc400;font-weight:600;text-decoration:none">082-538-9389</a></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="hero">
+        <div class="brand-row">
+          <div class="brand">
+            <svg class="hex" viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#11151C" stroke="#FFC400" stroke-width="4"/>
+              <path d="M32 15c5 7 10 11 10 18a10 10 0 1 1-20 0c0-5 2.8-8.8 5.6-12.5 0 3.6 1.8 5.6 3.6 6.5-.8-4.5 0-8.2.8-12z" fill="#FF5A26"/>
+              <circle cx="32" cy="35" r="4.2" fill="#FFC400"/>
+            </svg>
+            <div>
+              <strong style="font-family:var(--font-display);font-size:1.15rem;display:block;line-height:1.15">อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส</strong>
+              <span style="font-size:0.88rem;color:var(--muted)">Sakcargas Autoservice · สามโคก ปทุมธานี</span>
+            </div>
+          </div>
+          <span class="notice-badge">กำลังปรับปรุงเว็บไซต์ใหม่ · อู่เปิดให้บริการตามปกติ</span>
+        </div>
+
+        <div class="rating-badge"><b>4.7 ★</b> จาก 85 รีวิวบน Google Maps</div>
+        <h1>อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส<br>ติดแก๊ส LPG และซ่อมรถยนต์ครบวงจร</h1>
+        <p class="lead">ขณะนี้กำลังเตรียมข้อมูลเว็บไซต์ฉบับเต็มให้ครบถ้วนและชัดเจนที่สุด ระหว่างนี้ลูกค้าสามารถโทรสอบถาม แอด LINE ร้าน นัดคิวล่วงหน้า หรือเปิดนำทางเข้ามาที่อู่ได้ตามปกติครับ</p>
+
+        <div class="cta-grid">
+          <a class="btn btn-yellow" href="tel:0825389389">โทร 082-538-9389</a>
+          <a class="btn btn-line" href="https://line.me/R/ti/p/@scg11" target="_blank" rel="noopener">แอด LINE @scg11</a>
+          <a class="btn btn-dark" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07y7356thbDjMZmYa9SqUbQ8E2RHYZIiICg_HfR4z7u6CV0_CIAGEfPw-iyhO_3MY3G19Auuvt" target="_blank" rel="noopener">นัดคิวเข้าอู่</a>
+          <a class="btn btn-outline" href="https://maps.google.com/?cid=15156846580306405450" target="_blank" rel="noopener">นำทาง Google Maps</a>
+          <a class="btn btn-outline" href="https://www.facebook.com/sakcargas" target="_blank" rel="noopener">เพจ Facebook</a>
+        </div>
+      </div>
+
+      <div class="body-grid">
+        <div>
+          <h2 class="panel-title">บริการหลักของอู่</h2>
+          <ul class="services-list">
+            <li><span class="dot-mark"></span><div><strong>ติดตั้ง-ซ่อมแก๊ส LPG ระบบหัวฉีด</strong><br><span style="color:var(--muted);font-size:0.93rem">และเปลี่ยนถังครบ 10 ปี พร้อมใบวิศวกรรับรอง</span></div></li>
+            <li><span class="dot-mark"></span><div><strong>ซ่อมรถยนต์ทั่วไปครบวงจร</strong><br><span style="color:var(--muted);font-size:0.93rem">สแกนหาอาการ ยกเครื่อง โอเวอร์ฮอลเกียร์ ช่วงล่าง แอร์ ระบบไฟ</span></div></li>
+            <li><span class="dot-mark"></span><div><strong>ตรวจเช็กและแจ้งราคาก่อนเริ่มงานทุกคัน</strong><br><span style="color:var(--muted);font-size:0.93rem">ประเมินอาการและยืนยันค่าใช้จ่ายกับลูกค้าก่อนลงมือซ่อมเสมอ</span></div></li>
+          </ul>
+
+          <div class="info-box">
+            <div class="info-row"><b>ที่อยู่</b><span>6 ซอยเทศบาล 2 อ.สามโคก จ.ปทุมธานี 12160</span></div>
+            <div class="info-row"><b>เวลาเปิด</b><span>จันทร์–เสาร์ 08:00–17:00 น. (หยุดวันอาทิตย์)</span></div>
+            <div class="info-row"><b>เบอร์หลัก</b><span><a href="tel:0825389389" style="font-weight:600;color:var(--ink)">082-538-9389</a></span></div>
+            <div class="info-row"><b>เบอร์สำรอง</b><span><a href="tel:0849903178">084-990-3178</a> · <a href="tel:0970716644">097-071-6644</a></span></div>
+          </div>
+        </div>
+
+        <aside class="qr-card">
+          <img src="assets/img/line-qr.png" alt="QR Code แอด LINE @scg11 อู่ศักดิ์คาร์แก๊ส" width="168" height="168">
+          <strong>สแกนแอด LINE ร้าน (@scg11)</strong>
+          <p>ส่งรุ่นรถ ปีรถ หรือรูปอาการเข้ามาสอบถามได้เลย คนในร้านตอบแชทเองทุกข้อความครับ</p>
+          <a class="btn btn-line" href="https://line.me/R/ti/p/@scg11" target="_blank" rel="noopener" style="width:100%">ทักแชท LINE @scg11</a>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส (Sakcargas Autoservice) · sakcargasautoservice.com
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var now = new Date();
+        var fmt = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Bangkok",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        });
+        var parts = fmt.formatToParts(now);
+        var map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        var day = map.weekday;
+        var mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+        var openDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        var isOpen = openDays.indexOf(day) !== -1 && mins >= 8 * 60 && mins < 17 * 60;
+        var pill = document.getElementById("shop-status");
+        var txt = document.getElementById("shop-status-text");
+        if (pill && txt) {
+          pill.classList.add(isOpen ? "is-open" : "is-closed");
+          txt.textContent = isOpen
+            ? "เปิดให้บริการอยู่ · วันนี้เปิดถึง 17:00 น."
+            : (day === "Sun"
+                ? "วันอาทิตย์หยุดทำการ · เปิดอีกทีจันทร์ 08:00 น."
+                : "นอกเวลาทำการ · เปิด จ.–ส. 08:00–17:00 น.");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
