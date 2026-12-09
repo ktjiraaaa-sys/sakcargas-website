@@ -7,7 +7,7 @@
 
   const SITE = {
     brandName: "อู่ศักดิ์คาร์แก๊ส",
-    brandSub: "ออโต้เซอร์วิส · สามโคก ปทุมธานี",
+    brandSub: "ออโต้เซอร์วิส · ปทุมธานี",
     logoSrc: "assets/img/sakcargas-logo.jpg?v=15",
     phoneDisplay: "082-538-9389",
     phoneHref: "tel:0825389389",
