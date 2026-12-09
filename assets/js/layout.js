@@ -157,7 +157,7 @@
               <h4>ติดต่อและนำทาง</h4>
               <a href="${SITE.phoneHref}">โทร ${SITE.phoneDisplay}</a>
               <a href="${SITE.lineHref}" target="_blank" rel="noopener">LINE Official: ${SITE.lineId}</a>
-              <a href="${SITE.mapsHref}" target="_blank" rel="noopener">นำทาง Google Maps (สามโคก)</a>
+              <a href="${SITE.mapsHref}" target="_blank" rel="noopener">นำทาง Google Map อู่ศักดิ์คาร์แก๊ส</a>
               <a href="${SITE.facebookHref}" target="_blank" rel="noopener">Facebook: อู่ศักดิ์คาร์แก๊ส</a>
             </div>
           </div>
