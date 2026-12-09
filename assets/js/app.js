@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sakcargas Autoservice — Frontend Application Logic
    1. Live Bangkok Open/Closed Status Pill
-   2. Instant Car Search (Thai & English aliases) + 346-Car LPG Kit Finder
+   2. Instant Car Search (Thai & English aliases) + 375-Car LPG Kit Finder
    3. Interactive LPG Fuel Savings Estimator
    4. Portfolio Gallery Category Filter & Prev/Next Lightbox Modal
    5. Mobile Menu & Scroll-Spy Active Nav Highlighting
@@ -73,7 +73,7 @@
   updateShopStatus();
 
   /* ------------------------------------------------------------------------
-     2. Interactive Car LPG Kit Finder (349 Models + Thai/English Quick Search)
+     2. Interactive Car LPG Kit Finder (375 Models + Thai/English Quick Search)
      ------------------------------------------------------------------------ */
   const brandSel = $("car-brand");
   const modelSel = $("car-model");
@@ -153,7 +153,7 @@
     "BMW": "บีเอ็ม บีเอ็มดับเบิลยู"
   };
 
-  // Build flat search index across all 346 entries
+  // Build flat search index across all 375 entries
   const flatCarIndex = [];
   Object.entries(ALL_CARS).forEach(([brand, list]) => {
     list.forEach((car, idx) => {
@@ -342,6 +342,111 @@
     return "ทักเช็กราคา";
   }
 
+  function buildBrandCompatibilityCards(group, flags, aebInfo, tiers) {
+    const f = flags || "";
+    const egTiers = tiers.filter((t) => t.brand === "EuropeGAS");
+    const kmeTiers = tiers.filter((t) => t.brand === "KME");
+    const aebTiers = tiers.filter((t) => t.brand === "AEB");
+
+    let egCard;
+    if (egTiers.length) {
+      const names = egTiers.map((t) => t.name.replace(/^EuropeGAS\s+/, "")).join(" · ");
+      egCard = { cls: "is-yes", brand: "EuropeGAS", badge: "✅ รองรับ", desc: names };
+    } else if (group === "?") {
+      const checkDesc = f.includes("r")
+        ? "เครื่องโรตารี่ไม่รองรับชุดมาตรฐาน"
+        : f.includes("n")
+          ? "เปลี่ยน CNG โรงงาน — นัดช่างประเมิน"
+          : f.includes("p")
+            ? "หัวฉีด Piezo — ส่งเลขตัวถังให้ช่างเช็ก"
+            : "ส่งรุ่น–รหัสเครื่องให้ช่างเช็กก่อน";
+      egCard = { cls: "is-check", brand: "EuropeGAS", badge: "⏳ เช็กหน้างาน", desc: checkDesc };
+    } else {
+      egCard = {
+        cls: "is-no",
+        brand: "EuropeGAS",
+        badge: "❌ ไม่รองรับ",
+        desc: group === "DUO"
+          ? "หัวฉีดคู่ D-4S — ใช้เฉพาะ KME DUAL"
+          : "เครื่องฉีดตรง GDI — ใช้เฉพาะ KME DIRECT"
+      };
+    }
+
+    let kmeCard;
+    if (kmeTiers.length) {
+      const names = kmeTiers.map((t) => t.name.replace(/^KME NEVO-SKY\s+/, "NEVO-SKY ")).join(" · ");
+      kmeCard = { cls: "is-yes", brand: "KME NEVO-SKY", badge: "✅ รองรับ", desc: names };
+    } else {
+      const kmeCheck = f.includes("r")
+        ? "เครื่องโรตารี่ไม่รองรับชุดมาตรฐาน"
+        : f.includes("p")
+          ? "หัวฉีด Piezo — ส่งเลขตัวถังเช็กศูนย์ DTC"
+          : f.includes("n")
+            ? "เปลี่ยน CNG โรงงาน — นัดช่างประเมิน"
+            : f.includes("h")
+              ? "ส่งรุ่น–ปีรถให้ช่างตรวจระบบไฮบริดก่อน"
+              : "ส่งรหัสเครื่องให้ช่างเช็กกับศูนย์ DTC";
+      kmeCard = { cls: "is-check", brand: "KME NEVO-SKY", badge: "⏳ เช็กหน้างาน", desc: kmeCheck };
+    }
+
+    let aebCard;
+    if (aebTiers.length) {
+      aebCard = {
+        cls: "is-yes",
+        brand: "AEB MP48 (ชุดเริ่มต้น)",
+        badge: "✅ รองรับ · 19,000.-",
+        desc: "ชุดเริ่มต้น MP48 + หม้อต้ม AT09 NORDIC + ราง IG1"
+      };
+    } else {
+      let badge = "❌ ไม่รองรับ";
+      let desc = "";
+      let cls = "is-no";
+      if (group === "DI4" || group === "DI6") {
+        desc = "เครื่องฉีดตรง GDI — ใช้ KME DIRECT เท่านั้น";
+      } else if (group === "DUO") {
+        desc = "หัวฉีดคู่ D-4S — ใช้ KME DUAL เท่านั้น";
+      } else if (group === "M4J" || f.includes("j")) {
+        desc = "หัวฉีดคู่ 8 หัวท่อไอดี — แนะนำ EG DUAL JET หรือ KME";
+      } else if (group === "M4T") {
+        desc = "เครื่องเทอร์โบ — แนะนำ EuropeGAS หรือ KME";
+      } else if (group === "M4HY") {
+        desc = "ระบบไฮบริด — แนะนำ EG 48 หรือ KME ไฮบริด";
+      } else if (group === "M6" || group === "M8") {
+        desc = "รองรับเฉพาะเบนซิน 3–4 สูบ ไม่เกิน 170 แรงม้า";
+      } else if (group === "M4H") {
+        desc = "เครื่องกำลังสูง — แนะนำ EuropeGAS หรือ KME";
+      } else if (f.includes("f")) {
+        desc = "เครื่องสูบนอน Boxer — แนะนำ EuropeGAS หรือ KME";
+      } else if (group === "?") {
+        cls = "is-check";
+        badge = "⏳ เช็กหน้างาน";
+        desc = "ส่งรุ่น–รหัสเครื่องให้ช่างประเมินก่อน";
+      } else {
+        badge = "แนะนำ EG / KME";
+        desc = "แนะนำชุด EuropeGAS หรือ KME NEVO-SKY";
+      }
+      aebCard = { cls, brand: "AEB MP48 (ชุดเริ่มต้น)", badge, desc };
+    }
+
+    return createEl(
+      "div",
+      { className: "brand-compat-grid", role: "region", "aria-label": "สรุปการรองรับ 3 ยี่ห้อแก๊ส" },
+      ...[egCard, kmeCard, aebCard].map((c) =>
+        createEl(
+          "div",
+          { className: `compat-card ${c.cls}` },
+          createEl(
+            "div",
+            { className: "compat-card-head" },
+            createEl("strong", { textContent: c.brand }),
+            createEl("span", { className: "compat-pill", textContent: c.badge })
+          ),
+          createEl("p", { textContent: c.desc })
+        )
+      )
+    );
+  }
+
   function renderCarResult() {
     if (!resultBox) return;
     resultBox.replaceChildren();
@@ -360,6 +465,9 @@
       ? window.getAebEligibility(group, flags, years)
       : { eligible: false, reason: "spec", spanning: false };
     const isAebEligible = aebInfo.eligible;
+    const tiers = (group !== "?" && typeof window.buildCarKitTiers === "function")
+      ? window.buildCarKitTiers(group, hp, flags, years)
+      : [];
 
     // 1. Summary Header
     const groupLabels = {
@@ -367,7 +475,9 @@
         ? "เครื่องหัวฉีดธรรมดา 3–4 สูบ · รองรับ EuropeGAS, KME & AEB"
         : "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ EuropeGAS & KME",
       M4H: "เครื่อง 4 สูบกำลังสูง · รองรับ EuropeGAS & KME",
+      M4J: "เครื่อง 4 สูบ หัวฉีดคู่ 8 หัวท่อไอดี (Dualjet) · รองรับ EuropeGAS & KME",
       M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME",
+      M4HY: "เครื่องไฮบริดหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME (โหมดไฮบริด)",
       M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS & KME",
       M8: "เครื่องยนต์ 8 สูบ · รองรับ EuropeGAS & KME",
       DI4: "เครื่องฉีดตรง GDI · รองรับ KME NEVO-SKY DIRECT",
@@ -394,14 +504,17 @@
       )
     );
     resultBox.appendChild(summary);
+    resultBox.appendChild(buildBrandCompatibilityCards(group, flags, aebInfo, tiers));
 
     // 2. Engineering Notes
     const notes = [];
     if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุดหัวฉีดคู่ KME NEVO-SKY DUAL ได้เฉพาะรุ่นที่รหัสเครื่องตรงตาราง ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถกับศูนย์ DTC ก่อนรับงาน");
     if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่อง KME NEVO-SKY DUAL ควบคุมทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน");
     if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด KME NEVO-SKY DIRECT จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
-    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบ Dualjet (มีหัวฉีดน้ำมัน 2 หัวต่อสูบ รวม 8 หัวที่ท่อไอดี) ติดชุด 4 สูบของ EuropeGAS ได้โดยใช้อุปกรณ์ตัดสัญญาณหัวฉีดรองเสริม (ไม่เหมาะกับชุดประหยัด AEB MP48)");
-    if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เทอร์โบรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐาน แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
+    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวที่ท่อไอดี (Dualjet / Dual Injector เช่น Nissan HR16DE หรือ Suzuki K12M) ต้องใช้ชุด EuropeGAS EG AVANCE 48 DUAL JET / EG SUPERIOR 48 คู่ชุดตัดหัวฉีดรอง หรือ KME NEVO-SKY JET EXPERT จึงจะคุมครบ 8 หัวฉีด");
+    if (flags.includes("p")) notes.push("เครื่องยนต์รุ่นนี้ใช้หัวฉีดฉีดตรงแบบ Piezo แรงดันสูง (ยังไม่รองรับกล่องฉีดตรงโซลีนอยด์มาตรฐาน) แนะนำส่งเลขตัวถัง/รหัสเครื่องให้ช่างตรวจเช็กก่อนครับ");
+    if (flags.includes("r")) notes.push("เครื่องยนต์สูบหมุน (Rotary 13B) ไม่รองรับการติดตั้งชุดแก๊สสำหรับเครื่องยนต์ลูกสูบมาตรฐาน");
+    if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เครื่องพิเศษรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐาน แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
     if (flags.includes("v")) notes.push("เครื่องยนต์รุ่นนี้แนะนำให้เช็กระยะวาล์วตามรอบการใช้งานเมื่อติดแก๊ส");
     if (flags.includes("c")) notes.push("ช่างจะตรวจเทียบรหัสเครื่องยนต์จริงที่ตัวรถอีกครั้งก่อนยืนยันชุดอุปกรณ์");
     if (flags.includes("t")) notes.push("เครื่องยนต์มีเทอร์โบ ช่างต้องตรวจความสมบูรณ์ของระบบบูสต์และวิ่งปรับจูนละเอียดหลังติดตั้ง");
@@ -412,7 +525,13 @@
       notes.push("เครื่องยนต์สูบนอน (Boxer) ช่างต้องตรวจพื้นที่จัดวางอุปกรณ์ในห้องเครื่องก่อนติดตั้ง" + boxerExtra);
     }
     if (flags.includes("n")) notes.push("รถติด CNG จากโรงงาน เปลี่ยนเป็น LPG ต้องถอดชุดถังและอุปกรณ์ CNG เดิมออก พร้อมแจ้งแก้เล่มทะเบียน ช่างดูรถจริงก่อนประเมิน");
-    if (flags.includes("h")) notes.push("รถยนต์ระบบไฮบริด แนะนำส่งรุ่นรถและปีรถให้ช่างตรวจสอบระบบและความคุ้มค่าก่อนตัดสินใจครับ");
+    if (flags.includes("h")) {
+      if (group === "M4HY" || group === "DUO") {
+        notes.push("รถยนต์ระบบไฮบริดรุ่นนี้สามารถติดตั้งแก๊ส LPG ด้วยชุดโหมดไฮบริด (ตัดต่อรอบเครื่องติด–ดับ Start-Stop) โดยช่างจะตรวจพื้นที่วางถังโดนัทหลุมยางอะไหล่และระบบระบายความร้อนก่อนติดตั้ง");
+      } else {
+        notes.push("รถยนต์ระบบไฮบริด / e:HEV / e-Power / PHEV แนะนำส่งรุ่นรถและปีรถให้ช่างตรวจสอบระบบ ความเหมาะสม และความคุ้มค่าก่อนตัดสินใจครับ");
+      }
+    }
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
     if (isAebEligible) {
       notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · เปลี่ยนขนาดถังหรือติดถังใต้ท้อง +2,000 บาท สอบถามช่างได้ครับ)");
@@ -424,7 +543,7 @@
       const isDirectGroup = group === "DI4" || group === "DUO" || group === "DI6";
       notes.push(
         isDirectGroup
-          ? "ข้อมูลจับคู่ตามสเปกชุด KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถและรหัสเครื่องจริงก่อนเริ่มงานทุกคัน"
+          ? "ข้อมูลจับคู่ตามสเปกชุด KME NEVO-SKY (ศูนย์ตัวแทน DTC + ฐานข้อมูล KME Poland) ช่างจะตรวจสภาพรถและรหัสเครื่องจริงก่อนเริ่มงานทุกคัน"
           : isAebEligible
             ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
             : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
@@ -462,8 +581,7 @@
     }
 
     // 3. Kit Tiers Grid + Brand Filter Bar
-    if (group !== "?" && typeof window.buildCarKitTiers === "function") {
-      const tiers = window.buildCarKitTiers(group, hp, flags, years);
+    if (tiers.length) {
       const tierGrid = createEl("div", { className: "tier-grid" });
 
       const hasEg = tiers.some((t) => t.brand === "EuropeGAS");
