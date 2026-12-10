@@ -3537,7 +3537,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           name: "KME NEVO-SKY JET ECO",
           badge: "ชุดคุ้มค่า 4 สูบ · ประกัน 1 ปี",
           img: "assets/img/kme-ecu-jet-eco.jpg",
-          sub: "กล่องแท้ KME โปแลนด์ (ศูนย์ DTC) ตั้งค่าอัตโนมัติแม่นยำ เหมาะกับรถบ้านและรถวิ่งประจำ",
+          sub: "กล่องแท้ KME โปแลนด์ ตั้งค่าอัตโนมัติแม่นยำ เหมาะกับรถบ้านและรถวิ่งประจำ",
           list: [
             {
               code: "KME-ECO-AT09",
@@ -3882,9 +3882,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY DIRECT (3–4 สูบ ฉีดตรง)",
-          badge: "ฉีดตรง GDI · เช็กศูนย์ DTC",
+          badge: "ฉีดตรง GDI · เช็กรหัสเครื่อง",
           img: "assets/img/kme-ecu-direct.jpg",
-          sub: "กล่องเฉพาะทางสำหรับเครื่องเบนซินฉีดตรง (GDI โซลีนอยด์) พร้อมจำลองสัญญาณแรงดันในตัว ช่างเช็กรหัสเครื่องกับศูนย์ DTC ก่อนรับงาน",
+          sub: "กล่องเฉพาะทางสำหรับเครื่องเบนซินฉีดตรง (GDI โซลีนอยด์) พร้อมจำลองสัญญาณแรงดันในตัว ช่างเช็กรหัสเครื่องจริงก่อนรับงาน",
           list: [
             {
               code: "KME-DIR4-XP",
@@ -3900,9 +3900,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY DUAL (หัวฉีดคู่ D-4S)",
-          badge: "ระบบหัวฉีดคู่ · เช็กศูนย์ DTC",
+          badge: "ระบบหัวฉีดคู่ · เช็กรหัสเครื่อง",
           img: "assets/img/kme-ecu-dual.jpg",
-          sub: "กล่อง KME NEVO-SKY DUAL สำหรับเครื่องที่มีทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน ช่างเช็กรหัสเครื่องกับศูนย์ DTC ก่อนรับงาน",
+          sub: "กล่อง KME NEVO-SKY DUAL สำหรับเครื่องที่มีทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน ช่างเช็กรหัสเครื่องจริงก่อนรับงาน",
           list: [
             {
               code: "KME-DUAL-S8",
@@ -3918,9 +3918,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY DIRECT (6–8 สูบ ฉีดตรง)",
-          badge: "ฉีดตรงเครื่องใหญ่ · เช็กศูนย์ DTC",
+          badge: "ฉีดตรงเครื่องใหญ่ · เช็กรหัสเครื่อง",
           img: "assets/img/kme-ecu-direct.jpg",
-          sub: "กล่อง KME NEVO-SKY DIRECT รุ่น 6–8 สูบ คู่หม้อต้มกำลังสูง ช่างเช็กรหัสเครื่องกับศูนย์ DTC ก่อนรับงาน",
+          sub: "กล่อง KME NEVO-SKY DIRECT รุ่น 6–8 สูบ คู่หม้อต้มกำลังสูง ช่างเช็กรหัสเครื่องจริงก่อนรับงาน",
           list: [
             {
               code: "KME-DIR68",

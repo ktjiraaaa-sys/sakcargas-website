@@ -380,12 +380,12 @@
       const kmeCheck = f.includes("r")
         ? "เครื่องโรตารี่ไม่รองรับชุดมาตรฐาน"
         : f.includes("p")
-          ? "หัวฉีด Piezo — ส่งเลขตัวถังเช็กศูนย์ DTC"
+          ? "หัวฉีด Piezo — ส่งเลขตัวถังให้ช่างเช็กก่อน"
           : f.includes("n")
             ? "เปลี่ยน CNG โรงงาน — นัดช่างประเมิน"
             : f.includes("h")
               ? "ส่งรุ่น–ปีรถให้ช่างตรวจระบบไฮบริดก่อน"
-              : "ส่งรหัสเครื่องให้ช่างเช็กกับศูนย์ DTC";
+              : "ส่งรหัสเครื่องให้ช่างเช็กก่อนรับงาน";
       kmeCard = { cls: "is-check", brand: "KME NEVO-SKY", badge: "⏳ เช็กหน้างาน", desc: kmeCheck };
     }
 
@@ -508,7 +508,7 @@
 
     // 2. Engineering Notes
     const notes = [];
-    if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุดหัวฉีดคู่ KME NEVO-SKY DUAL ได้เฉพาะรุ่นที่รหัสเครื่องตรงตาราง ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถกับศูนย์ DTC ก่อนรับงาน");
+    if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุดหัวฉีดคู่ KME NEVO-SKY DUAL ได้เฉพาะรุ่นที่รหัสเครื่องตรงตาราง ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถก่อนรับงาน");
     if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่อง KME NEVO-SKY DUAL ควบคุมทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน");
     if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด KME NEVO-SKY DIRECT จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
     if (flags.includes("j")) notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวที่ท่อไอดี (Dualjet / Dual Injector เช่น Nissan HR16DE หรือ Suzuki K12M) ต้องใช้ชุด EuropeGAS AVANCE DUAL JET 48 - 4 สูบ / EG SUPERIOR 48 คู่ชุดตัดหัวฉีดรอง หรือ KME NEVO-SKY JET EXPERT จึงจะคุมครบ 8 หัวฉีด");
@@ -543,10 +543,10 @@
       const isDirectGroup = group === "DI4" || group === "DUO" || group === "DI6";
       notes.push(
         isDirectGroup
-          ? "ข้อมูลจับคู่ตามสเปกชุด KME NEVO-SKY (ศูนย์ตัวแทน DTC + ฐานข้อมูล KME Poland) ช่างจะตรวจสภาพรถและรหัสเครื่องจริงก่อนเริ่มงานทุกคัน"
+          ? "ข้อมูลจับคู่ตามสเปกชุด KME NEVO-SKY (อ้างอิงฐานข้อมูล KME Poland) ช่างจะตรวจสภาพรถและรหัสเครื่องจริงก่อนเริ่มงานทุกคัน"
           : isAebEligible
-            ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
-            : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY (ศูนย์ตัวแทน DTC) ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+            ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+            : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
       );
     }
 
