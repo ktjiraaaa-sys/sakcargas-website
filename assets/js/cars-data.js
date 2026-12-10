@@ -3487,48 +3487,48 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       const tiers = [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 32",
-          badge: "ชุดยอดนิยม 4 สูบ · ประกัน 2 ปี",
+          name: "EuropeGAS AVANCE 32 - 4 สูบ",
+          badge: "ประกัน ECU 2 ปี · อุปกรณ์อื่น 1 ปี",
           img: "assets/img/eg-ecu-avance32-clean.png?v=15",
           sub: "กล่อง 32 พิน คำนวณไว มีโหมดฉีดน้ำมันช่วยรอบสูง คุ้มค่าดูแลง่าย",
           list: [
             {
-              code: "EG-A32-STD",
-              reducer: "Tomasetto AT09 (อิตาลี)",
-              injector: "รางหัวฉีดมาตรฐาน (ทนทาน ดูแลง่าย)"
+              code: "EG-A32-RAIL",
+              reducer: "Tomasetto (อิตาลี)",
+              injector: "หัวฉีด EG Rail (มาตรฐาน ดูแลง่าย)"
             },
             {
-              code: "EG-A32-GOLD",
-              reducer: "Tomasetto AT09 (อิตาลี)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM แม่นยำสูง)"
+              code: "EG-A32-EG2000",
+              reducer: "Tomasetto (อิตาลี)",
+              injector: "หัวฉีด EG2000 (เกรด OEM แม่นยำสูง)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 (4 สูบ)",
-          badge: "มี OBD จูนอัตโนมัติ · ประกัน 2 ปี",
+          name: "EuropeGAS EG AVANCE 48 - 4 สูบ",
+          badge: "OBD · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม 48 พิน กันความชื้น ชิป 128 MHz เชื่อมต่อ OBD ปรับจูนเรียลไทม์",
           list: [
             {
               code: "EG-A48-4",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (เกรด OEM)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG SUPERIOR 48 (4 สูบ)",
-          badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
+          name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมรุ่นท็อป มี OBD พร้อมระบบปรับองศาไฟจุดระเบิด (TAP) ฝังในตัวกล่อง",
           list: [
             {
               code: "EG-S48-4",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (เกรด OEM)"
             }
           ]
         },
@@ -3595,43 +3595,43 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 (4 สูบ)",
-          badge: "แนะนำเครื่องแรงม้าสูง · ประกัน 2 ปี",
+          name: "EuropeGAS EG AVANCE 48 - 4 สูบ",
+          badge: "OBD · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
-          sub: "กล่องอะลูมิเนียมมี OBD จับคู่หม้อต้มทองแรงม้าสูง จ่ายแก๊สอิ่มไม่ตกตอนเร่งแซง",
+          sub: "กล่องอะลูมิเนียมมี OBD จับคู่หม้อต้ม MAGIC แรงม้าสูง จ่ายแก๊สอิ่มไม่ตกตอนเร่งแซง",
           list: [
             {
               code: "EG-A48-4H",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (เกรด OEM)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG SUPERIOR 48 (4 สูบ)",
-          badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
+          name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "มีทั้ง OBD และระบบปรับองศาไฟจุดระเบิด (TAP) ในตัว ออกตัวพุ่งและลดความร้อนบ่าวาล์ว",
           list: [
             {
               code: "EG-S48-4H",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (เกรด OEM)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 32 (ชุดอัปเกรดหม้อต้ม)",
-          badge: "ทางเลือกคุ้มค่า 4 สูบ",
+          name: "EuropeGAS AVANCE 32 - 4 สูบ (อัปเกรดหม้อต้ม)",
+          badge: "ประกัน ECU 2 ปี · อุปกรณ์อื่น 1 ปี",
           img: "assets/img/eg-ecu-avance32-clean.png?v=15",
           sub: "ใช้กล่อง Avance 32 คู่หม้อต้มรุ่นรองรับแรงม้าเกิน 170 ม้า เพื่อให้จ่ายแก๊สทันกำลังเครื่อง",
           list: [
             {
               code: "EG-A32-HP",
-              reducer: "Magic III Gold / Tomasetto รุ่นแรงม้าสูง",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
+              reducer: "MAGIC / Tomasetto รุ่นแรงม้าสูง",
+              injector: "หัวฉีด EG2000 (เกรด OEM)"
             }
           ]
         },
@@ -3674,29 +3674,29 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 DUAL JET (4 สูบ · หัวฉีดคู่ 8 หัว)",
-          badge: "ตรงรุ่นหัวฉีดคู่ท่อไอดี · ประกัน 2 ปี",
+          name: "EuropeGAS AVANCE DUAL JET 48 - 4 สูบ",
+          badge: "หัวฉีดคู่ 8 หัว · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
-          sub: "กล่องอะลูมิเนียม 48 พิน รองรับระบบหัวฉีดน้ำมัน 8 หัวที่ท่อไอดี (Dualjet / Dual Injector) อ่านสัญญาณได้ครบไม่รวน",
+          sub: "กล่องอะลูมิเนียม 48 พิน ตรงรุ่นระบบหัวฉีดน้ำมัน 8 หัวที่ท่อไอดี (Dualjet / Dual Injector) อ่านสัญญาณได้ครบไม่รวน",
           list: [
             {
               code: "EG-A48-DJ",
-              reducer: "Magic III Compact Gold / Tomasetto AT09 NORDIC",
-              injector: "รางหัวฉีดสีทอง EG 2000 (คู่ระบบรองรับ Dual Injector 8 หัว)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (ตรงรุ่น Dual Jet 8 หัว)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG SUPERIOR 48 (4 สูบ · คู่ชุดตัดหัวฉีดรอง)",
-          badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
+          name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ (คู่ชุดตัดหัวฉีดรอง)",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "มีระบบ OBD และปรับองศาไฟจุดระเบิด (TAP) พร้อมชุดรองรับการตัดต่อหัวฉีดน้ำมัน 8 หัว",
           list: [
             {
               code: "EG-S48-DJ",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM + ชุดตัดหัวฉีดรอง)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (เกรด OEM + ชุดตัดหัวฉีดรอง)"
             }
           ]
         },
@@ -3720,29 +3720,29 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 (4 สูบ)",
-          badge: "มี OBD · รองรับเทอร์โบ",
+          name: "EuropeGAS EG AVANCE 48 - 4 สูบ",
+          badge: "OBD เทอร์โบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
-          sub: "กล่องอะลูมิเนียมความเร็วสูง 128 MHz พร้อม OBD และหม้อต้มแรงดันนิ่งรองรับบูสต์เทอร์โบ",
+          sub: "กล่องอะลูมิเนียมความเร็วสูง 128 MHz พร้อม OBD และหม้อต้ม MAGIC แรงดันนิ่งรองรับบูสต์เทอร์โบ",
           list: [
             {
               code: "EG-A48-4T",
-              reducer: "Magic III Compact Gold (รองรับบูสต์เทอร์โบ)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เปิด–ปิดไว)"
+              reducer: "MAGIC (รองรับบูสต์เทอร์โบ)",
+              injector: "หัวฉีด EG2000 (เปิด–ปิดไว)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG SUPERIOR 48 (4 สูบ)",
-          badge: "รุ่นท็อป 4 สูบ · OBD + TAP",
+          name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "เหมาะกับเครื่องเทอร์โบหัวฉีดท่อไอดี มี OBD + ปรับองศาไฟจุดระเบิด (TAP) และฉีดน้ำมันช่วยรอบสูง",
           list: [
             {
               code: "EG-S48-4T",
-              reducer: "Magic III Compact Gold (รองรับบูสต์เทอร์โบ)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เปิด–ปิดไว)"
+              reducer: "MAGIC (รองรับบูสต์เทอร์โบ)",
+              injector: "หัวฉีด EG2000 (เปิด–ปิดไว)"
             }
           ]
         },
@@ -3766,29 +3766,29 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 (4 สูบ · โหมดไฮบริด OBD)",
-          badge: "ตรงรุ่น Toyota ไฮบริด · ประกัน 2 ปี",
+          name: "EuropeGAS EG AVANCE 48 - 4 สูบ (โหมดไฮบริด OBD)",
+          badge: "ไฮบริด · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "ชิปประมวลผลไว 128 MHz จับจังหวะติด–ดับของเครื่องยนต์ไฮบริด (Start-Stop) ได้ต่อเนื่องไม่สะดุด",
           list: [
             {
               code: "EG-A48-HY",
-              reducer: "Magic III Compact Gold / Tomasetto AT09",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เปิด–ปิดไวตัดต่อเนียน)"
+              reducer: "MAGIC (แรงดันนิ่งรอบตัดต่อไฮบริด)",
+              injector: "หัวฉีด EG2000 (เปิด–ปิดไวตัดต่อเนียน)"
             }
           ]
         },
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG SUPERIOR 48 (4 สูบ · OBD + TAP ไฮบริด)",
-          badge: "รุ่นท็อปไฮบริด · OBD + TAP",
+          name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ (OBD + TAP ไฮบริด)",
+          badge: "ไฮบริด · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "จูน OBD อัตโนมัติตลอดเวลาพร้อมระบบปรับองศาไฟจุดระเบิด (TAP) ช่วยถนอมวาล์วเครื่อง Atkinson",
           list: [
             {
               code: "EG-S48-HY",
-              reducer: "Magic III Compact Gold (รองรับ 250–350 แรงม้า)",
-              injector: "รางหัวฉีดสีทอง EG 2000 (เกรด OEM)"
+              reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (เกรด OEM)"
             }
           ]
         },
@@ -3812,15 +3812,15 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 (รุ่น 6 สูบ)",
-          badge: "สำหรับเครื่อง 6 สูบ · ประกัน 2 ปี",
+          name: "EuropeGAS EG AVANCE 48 - 6 สูบ",
+          badge: "6 สูบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Avance 48.6 รองรับเซนเซอร์ออกซิเจน 2 ฝั่งสูบวี พร้อม OBD ปรับจูนอัตโนมัติ",
           list: [
             {
               code: "EG-A48-6",
-              reducer: "Magic III Compact Gold (ต่อทางออกแก๊ส 2 ทาง 350 แรงม้า)",
-              injector: "หัวฉีดสีทอง EG 2000 (ครบชุด 6 สูบ)"
+              reducer: "MAGIC (ต่อทางออกแก๊ส 2 ทาง 350 แรงม้า)",
+              injector: "หัวฉีด EG2000 (ครบชุด 6 สูบ)"
             }
           ]
         },
@@ -3849,15 +3849,15 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [
         {
           brand: "EuropeGAS",
-          name: "EuropeGAS EG AVANCE 48 (รุ่น 8 สูบ)",
-          badge: "สำหรับเครื่อง V8 · ประกัน 2 ปี",
+          name: "EuropeGAS EG AVANCE 48 - 8 สูบ",
+          badge: "8 สูบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Avance 48.8 รองรับเครื่องยนต์ 8 สูบ พร้อมระบบ OBD ปรับจูนอัตโนมัติ 2 ฝั่งสูบ",
           list: [
             {
               code: "EG-A48-8",
-              reducer: "Magic III Compact Gold (รองรับกำลังเครื่องยนต์ขนาดใหญ่)",
-              injector: "หัวฉีดสีทอง EG 2000 (ครบชุด 8 สูบ)"
+              reducer: "MAGIC (รองรับเครื่องยนต์ V8)",
+              injector: "หัวฉีด EG2000 (ครบชุด 8 สูบ)"
             }
           ]
         },

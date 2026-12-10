@@ -511,7 +511,7 @@
     if (flags.includes("6")) notes.push("Camry 2.0 D-4S ติดชุดหัวฉีดคู่ KME NEVO-SKY DUAL ได้เฉพาะรุ่นที่รหัสเครื่องตรงตาราง ช่างต้องตรวจเช็กรหัสเครื่องจริงที่รถกับศูนย์ DTC ก่อนรับงาน");
     if (flags.includes("d") && !flags.includes("6") && group === "DUO") notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวฉีด (D-4S) ใช้ชุดกล่อง KME NEVO-SKY DUAL ควบคุมทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน");
     if (flags.includes("e") && group.startsWith("DI")) notes.push("เครื่องยนต์ระบบฉีดตรง (GDI) ชุด KME NEVO-SKY DIRECT จะจ่ายแก๊ส LPG เป็นหลัก (~90–95%) ควบคู่ฉีดน้ำมันเลี้ยงปลายหัวฉีดเล็กน้อย (~5–10%) เพื่อถนอมหัวฉีดน้ำมัน");
-    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวที่ท่อไอดี (Dualjet / Dual Injector เช่น Nissan HR16DE หรือ Suzuki K12M) ต้องใช้ชุด EuropeGAS EG AVANCE 48 DUAL JET / EG SUPERIOR 48 คู่ชุดตัดหัวฉีดรอง หรือ KME NEVO-SKY JET EXPERT จึงจะคุมครบ 8 หัวฉีด");
+    if (flags.includes("j")) notes.push("เครื่องยนต์ระบบหัวฉีดคู่ 8 หัวที่ท่อไอดี (Dualjet / Dual Injector เช่น Nissan HR16DE หรือ Suzuki K12M) ต้องใช้ชุด EuropeGAS AVANCE DUAL JET 48 - 4 สูบ / EG SUPERIOR 48 คู่ชุดตัดหัวฉีดรอง หรือ KME NEVO-SKY JET EXPERT จึงจะคุมครบ 8 หัวฉีด");
     if (flags.includes("p")) notes.push("เครื่องยนต์รุ่นนี้ใช้หัวฉีดฉีดตรงแบบ Piezo แรงดันสูง (ยังไม่รองรับกล่องฉีดตรงโซลีนอยด์มาตรฐาน) แนะนำส่งเลขตัวถัง/รหัสเครื่องให้ช่างตรวจเช็กก่อนครับ");
     if (flags.includes("r")) notes.push("เครื่องยนต์สูบหมุน (Rotary 13B) ไม่รองรับการติดตั้งชุดแก๊สสำหรับเครื่องยนต์ลูกสูบมาตรฐาน");
     if (flags.includes("u")) notes.push("รหัสเครื่องยนต์ฉีดตรง/เครื่องพิเศษรุ่นนี้ยังไม่อยู่ในตารางเฟิร์มแวร์ชุดมาตรฐาน แนะนำส่งรูปรหัสเครื่องในเล่มทะเบียนให้ช่างตรวจสอบก่อนครับ");
