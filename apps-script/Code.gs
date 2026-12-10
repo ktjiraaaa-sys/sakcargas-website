@@ -272,6 +272,11 @@ function doPost(e) {
   const name = String(payload.name || '').trim();
   const phone = String(payload.phone || '').trim();
   const car = String(payload.car || '').trim();
+  const plate = String(payload.plate || '').trim();
+  const carSuffix = plate ? ' (ทะเบียน ' + plate + ')' : '';
+  const carModel = (plate && car.endsWith(carSuffix))
+    ? car.slice(0, car.length - carSuffix.length).trim()
+    : car;
   const service = String(payload.service || '').trim();
   const note = String(payload.note || '').trim();
 
@@ -323,7 +328,7 @@ function doPost(e) {
     const expireDate = new Date(nowMs + PENDING_EXPIRE_MINUTES * 60 * 1000);
     const expireAtText = Utilities.formatDate(expireDate, TIMEZONE, 'HH:mm') + ' น.';
 
-    const title = PENDING_PREFIX + ' ' + name + ' - ' + car + ' (' + service + ')';
+    const title = PENDING_PREFIX + ' ' + name + ' - ' + carModel + (plate ? ' (' + plate + ')' : '') + ' (' + service + ')';
     const ev = calendar.createEvent(title, slotStart, slotEnd, {
       location: 'อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส (6 ซอยเทศบาล 2 ต.สามโคก จ.ปทุมธานี)'
     });
@@ -343,12 +348,17 @@ function doPost(e) {
       'รหัสจอง: ' + bookingId,
       'ชื่อลูกค้า: ' + name,
       'เบอร์โทร: ' + phone,
-      'รถ: ' + car,
+      'รถ: ' + carModel
+    ];
+    if (plate) {
+      descLines.push('ป้ายทะเบียน: ' + plate);
+    }
+    descLines.push(
       'บริการ: ' + service,
       'อาการ/หมายเหตุ: ' + (note || '-'),
       'กำหนดรอยืนยัน LINE OA: ถึงเวลา ' + expireAtText + ' (ครบ ' + PENDING_EXPIRE_MINUTES + ' นาทีระบบลบอัตโนมัติ)',
       ''
-    ];
+    );
     if (confirmUrl) {
       descLines.push('✅ กดเพื่อยืนยันคิว (เปลี่ยนเป็น [ยืนยันแล้ว]):');
       descLines.push(confirmUrl);
@@ -367,9 +377,12 @@ function doPost(e) {
       'เวลา: ' + timeStr + ' น.',
       'ชื่อ: ' + name,
       'โทร: ' + phone,
-      'รถ: ' + car,
-      'บริการ: ' + service
+      'รถ: ' + carModel
     ];
+    if (plate) {
+      msgLines.push('ทะเบียน: ' + plate);
+    }
+    msgLines.push('บริการ: ' + service);
     if (note) {
       msgLines.push('อาการ: ' + note);
     }

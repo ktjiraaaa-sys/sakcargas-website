@@ -244,6 +244,7 @@
     const prevName = (document.getElementById("bk-name") && document.getElementById("bk-name").value) || "";
     const prevPhone = (document.getElementById("bk-phone") && document.getElementById("bk-phone").value) || "";
     const prevCar = (document.getElementById("bk-car") && document.getElementById("bk-car").value) || "";
+    const prevPlate = (document.getElementById("bk-plate") && document.getElementById("bk-plate").value) || "";
     const prevNote = (document.getElementById("bk-note") && document.getElementById("bk-note").value) || "";
     const prevAgree = !!(document.getElementById("bk-agree") && document.getElementById("bk-agree").checked);
 
@@ -281,9 +282,13 @@
       '        <label for="bk-phone">เบอร์โทรศัพท์ <span class="req">*</span></label>' +
       '        <input id="bk-phone" type="tel" required placeholder="เช่น 081-234-5678" value="' + escapeHtml(prevPhone) + '" />' +
       "      </div>" +
-      '      <div class="booking-field is-full">' +
+      '      <div class="booking-field">' +
       '        <label for="bk-car">รุ่นรถ &amp; ปีรถ <span class="req">*</span></label>' +
       '        <input id="bk-car" type="text" required placeholder="เช่น Toyota Camry 2012" value="' + escapeHtml(prevCar) + '" />' +
+      "      </div>" +
+      '      <div class="booking-field">' +
+      '        <label for="bk-plate">ป้ายทะเบียนรถ <span class="req">*</span></label>' +
+      '        <input id="bk-plate" type="text" required placeholder="เช่น กก 1234 ปทุมธานี" value="' + escapeHtml(prevPlate) + '" />' +
       "      </div>" +
       '      <div class="booking-field is-full">' +
       '        <span class="booking-sub-label">บริการที่ต้องการ <span class="req">*</span></span>' +
@@ -356,6 +361,7 @@
     const name = (document.getElementById("bk-name").value || "").trim();
     const phone = (document.getElementById("bk-phone").value || "").trim();
     const car = (document.getElementById("bk-car").value || "").trim();
+    const plate = (document.getElementById("bk-plate").value || "").trim();
     const note = (document.getElementById("bk-note").value || "").trim();
     const agreed = document.getElementById("bk-agree").checked;
 
@@ -364,8 +370,8 @@
       render();
       return;
     }
-    if (!name || !phone || !car) {
-      state.error = "กรุณากรอกชื่อ เบอร์โทรศัพท์ และรุ่นรถให้ครบถ้วน";
+    if (!name || !phone || !car || !plate) {
+      state.error = "กรุณากรอกชื่อ เบอร์โทรศัพท์ รุ่นรถ และป้ายทะเบียนรถให้ครบถ้วน";
       render();
       return;
     }
@@ -388,7 +394,8 @@
           time: state.selectedTime,
           name: name,
           phone: phone,
-          car: car,
+          car: car + " (ทะเบียน " + plate + ")",
+          plate: plate,
           service: state.selectedService,
           note: note,
         }),
