@@ -3764,3 +3764,271 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
       return [];
   }
 };
+
+window.TANK_PROFILES = {
+  ECO_TINY: {
+    hint: "หลุมยางอะไหล่ตื้น–แคบ แนะนำถังโดนัท 33–42 ลิตร (ช่างวัดหลุมจริงหน้างานให้ปิดฝาท้ายเรียบสนิท)",
+    tanks: [
+      { id: "donut33_38", label: "ถังโดนัทในหลุม 33–38 ลิตร (แนะนำ)" },
+      { id: "donut42_low", label: "ถังโดนัทในหลุม 42 ลิตร (แบบเตี้ย)" },
+      { id: "capsule36_48", label: "ถังแคปซูล 36–48 ลิตร" }
+    ]
+  },
+  SUBCOMPACT: {
+    hint: "หลุมยางอะไหล่พอดีถังโดนัท 42 ลิตร (เติมแก๊สจริง ~34–35 ลิตร) ปิดแผ่นท้ายเรียบ หรือเลือกถังแคปซูล 48–58 ลิตร",
+    tanks: [
+      { id: "donut42", label: "ถังโดนัทในหลุม 42 ลิตร (แนะนำ)" },
+      { id: "capsule48", label: "ถังแคปซูล 48 ลิตร" },
+      { id: "capsule58", label: "ถังแคปซูล 58 ลิตร" }
+    ]
+  },
+  COMPACT_SEDAN: {
+    hint: "เก๋งขนาดกลางใส่ถังโดนัทในหลุมได้ 42–52 ลิตร (ตามความลึกหลุมแต่ละโฉมปี) หรือถังแคปซูล 58 ลิตร",
+    tanks: [
+      { id: "donut42", label: "ถังโดนัทในหลุม 42 ลิตร" },
+      { id: "donut52", label: "ถังโดนัทในหลุม 52 ลิตร (แนะนำ)" },
+      { id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" }
+    ]
+  },
+  MID_LARGE_SEDAN: {
+    hint: "หลุมยางอะไหล่กว้างและลึก ใส่ถังโดนัท 52–58 ลิตรปิดฝาเรียบ หรือถังแคปซูล 58 ลิตร",
+    tanks: [
+      { id: "donut52", label: "ถังโดนัทในหลุม 52 ลิตร (แนะนำ)" },
+      { id: "donut58", label: "ถังโดนัทในหลุม 58 ลิตร" },
+      { id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" }
+    ]
+  },
+  SUV_WELL: {
+    hint: "กลุ่ม SUV/Crossover ใส่ถังโดนัทในหลุมได้ 42–54 ลิตรตามความลึกหลุม (รุ่นที่ไม่มีหลุมยางอะไหล่วางบนพื้นท้าย + ตีแผ่นปิดเรียบ)",
+    tanks: [
+      { id: "donut42", label: "ถังโดนัทในหลุม 42 ลิตร" },
+      { id: "donut52", label: "ถังโดนัทในหลุม 52 ลิตร (แนะนำ)" },
+      { id: "capsule58", label: "ถังแคปซูล 58 ลิตร" }
+    ]
+  },
+  CROSSOVER_NOWELL: {
+    hint: "รุ่นนี้ส่วนใหญ่มักไม่มีหลุมยางอะไหล่ นิยมวางถังโดนัทแบบบางบนพื้นท้ายพร้อมตีแผ่นปิดเรียบ หรือใช้ถังแคปซูล",
+    tanks: [
+      { id: "donut38_42_top", label: "ถังโดนัทวางบน 38–42 ลิตร + ตีพื้นเรียบ (แนะนำ)" },
+      { id: "donut48_52_top", label: "ถังโดนัทวางบน 48–52 ลิตร + ตีพื้นเรียบ" },
+      { id: "capsule48_58", label: "ถังแคปซูล 48–58 ลิตร" }
+    ]
+  },
+  MPV_COMPACT_UNDER: {
+    hint: "รถครอบครัว 7 ที่นั่งนิยมติดถังโดนัทใต้ท้อง 42–48 ลิตรพร้อมการ์ดกันถัง (+2,000 บาท) เพื่อไม่เสียพื้นที่เบาะแถว 3",
+    tanks: [
+      { id: "underbody_42_48", label: "ถังโดนัทใต้ท้อง 42–48 ลิตร + การ์ดกันถัง (+2,000 บาท · แนะนำ)" },
+      { id: "donut42", label: "ถังโดนัทในหลุม 42 ลิตร" },
+      { id: "capsule48_58", label: "ถังแคปซูล 48–58 ลิตร" }
+    ]
+  },
+  PPV_LARGE_MPV_UNDER: {
+    hint: "แชสซีส์สูง/พื้นที่ใต้ท้องกว้าง นิยมติดถังโดนัทใต้ท้อง 54–72 ลิตรพร้อมการ์ดกันถัง (+2,000 บาท) คงพื้นที่ห้องโดยสารครบ 100%",
+    tanks: [
+      { id: "underbody_54_62", label: "ถังโดนัทใต้ท้อง 54–62 ลิตร + การ์ดกันถัง (+2,000 บาท · แนะนำ)" },
+      { id: "underbody_62_72", label: "ถังโดนัทใต้ท้อง 62–72 ลิตร + การ์ดกันถัง (+2,000 บาท)" },
+      { id: "capsule58", label: "ถังแคปซูล 58 ลิตร" }
+    ]
+  },
+  PICKUP_VAN_UNDER: {
+    hint: "กระบะและรถตู้นิยมติดถังโดนัทใต้ท้องแทนตำแหน่งยางอะไหล่ (54–72 ลิตร) หรือแคปซูลใต้ท้อง (+2,000 บาท) ไม่เสียพื้นที่บรรทุก",
+    tanks: [
+      { id: "underbody_donut_54_72", label: "ถังโดนัทใต้ท้อง 54–72 ลิตร + การ์ดกันถัง (+2,000 บาท · แนะนำ)" },
+      { id: "underbody_capsule_48_58", label: "ถังแคปซูลใต้ท้อง 48–58 ลิตร (+2,000 บาท)" },
+      { id: "capsule_58_75", label: "ถังแคปซูล 58–75 ลิตร (วางกระบะ/ในห้องโดยสาร)" }
+    ]
+  },
+  EURO_WELL: {
+    hint: "รถยุโรปกลุ่มที่มีหลุมยางอะไหล่ ใส่ถังโดนัทในหลุม 42–52 ลิตรปิดแผ่นเรียบ หรือถังแคปซูล 58 ลิตร",
+    tanks: [
+      { id: "euro_donut_42_52", label: "ถังโดนัทในหลุม 42–52 ลิตร (แนะนำ)" },
+      { id: "capsule58", label: "ถังแคปซูล 58 ลิตร" }
+    ]
+  },
+  EURO_NOWELL: {
+    hint: "รุ่นยาง Runflat / ไม่มีหลุมยางอะไหล่ นิยมวางถังโดนัทแบบบางบนพื้นท้ายพร้อมตีแผ่นปิดเรียบ หรือถังแคปซูล",
+    tanks: [
+      { id: "euro_donut_38_48_top", label: "ถังโดนัทวางบน 38–48 ลิตร + ตีพื้นเรียบ (แนะนำ)" },
+      { id: "capsule48_58", label: "ถังแคปซูล 48–58 ลิตร" }
+    ]
+  }
+};
+
+window.CAR_TANK_PROFILE_MAP = {
+  // Toyota
+  "Soluna": "SUBCOMPACT",
+  "Corolla (ก่อน Altis)": "COMPACT_SEDAN",
+  "Corona": "COMPACT_SEDAN",
+  "Camry": "MID_LARGE_SEDAN",
+  "RAV4": "SUV_WELL",
+  "Estima": "PPV_LARGE_MPV_UNDER",
+  "Granvia": "PICKUP_VAN_UNDER",
+  "Land Cruiser": "PPV_LARGE_MPV_UNDER",
+  "Vios": "SUBCOMPACT",
+  "Yaris": "SUBCOMPACT",
+  "Corolla Altis": "COMPACT_SEDAN",
+  "Wish": "MPV_COMPACT_UNDER",
+  "Prius": "COMPACT_SEDAN",
+  "Prius c": "ECO_TINY",
+  "Hilux Vigo": "PICKUP_VAN_UNDER",
+  "Hilux Revo": "PICKUP_VAN_UNDER",
+  "Fortuner": "PPV_LARGE_MPV_UNDER",
+  "Commuter": "PICKUP_VAN_UNDER",
+  "Ventury": "PICKUP_VAN_UNDER",
+  "Innova": "PPV_LARGE_MPV_UNDER",
+  "Avanza": "MPV_COMPACT_UNDER",
+  "Alphard / Vellfire": "PPV_LARGE_MPV_UNDER",
+  "Yaris Ativ": "SUBCOMPACT",
+  "Yaris Cross": "CROSSOVER_NOWELL",
+  "Corolla Cross": "CROSSOVER_NOWELL",
+  "C-HR": "CROSSOVER_NOWELL",
+  "Sienta": "MPV_COMPACT_UNDER",
+  "Veloz": "MPV_COMPACT_UNDER",
+  "Hilux Champ": "PICKUP_VAN_UNDER",
+  // Honda
+  "City": "SUBCOMPACT",
+  "Jazz": "SUBCOMPACT",
+  "Brio / Brio Amaze": "ECO_TINY",
+  "Civic": "COMPACT_SEDAN",
+  "Accord": "MID_LARGE_SEDAN",
+  "CR-V": "SUV_WELL",
+  "HR-V": "SUV_WELL",
+  "BR-V": "MPV_COMPACT_UNDER",
+  "WR-V": "CROSSOVER_NOWELL",
+  "Mobilio": "MPV_COMPACT_UNDER",
+  "Freed": "MPV_COMPACT_UNDER",
+  "Stream": "MPV_COMPACT_UNDER",
+  "Odyssey": "PPV_LARGE_MPV_UNDER",
+  // Mazda
+  "323 Protegé": "COMPACT_SEDAN",
+  "Mazda2": "SUBCOMPACT",
+  "Mazda3": "COMPACT_SEDAN",
+  "CX-3": "CROSSOVER_NOWELL",
+  "CX-30": "CROSSOVER_NOWELL",
+  "CX-5": "SUV_WELL",
+  "CX-8": "SUV_WELL",
+  // Mitsubishi
+  "Lancer": "COMPACT_SEDAN",
+  "Lancer EX": "COMPACT_SEDAN",
+  "Galant": "MID_LARGE_SEDAN",
+  "Mirage": "ECO_TINY",
+  "Attrage": "SUBCOMPACT",
+  "Xpander / Xpander Cross": "MPV_COMPACT_UNDER",
+  "Xforce": "CROSSOVER_NOWELL",
+  "Space Wagon": "PPV_LARGE_MPV_UNDER",
+  "Outlander PHEV": "SUV_WELL",
+  "Pajero": "PPV_LARGE_MPV_UNDER",
+  "Pajero Sport": "PPV_LARGE_MPV_UNDER",
+  "Triton": "PICKUP_VAN_UNDER",
+  // Nissan
+  "Sunny": "COMPACT_SEDAN",
+  "March": "ECO_TINY",
+  "Almera": "SUBCOMPACT",
+  "Note": "ECO_TINY",
+  "Kicks": "CROSSOVER_NOWELL",
+  "Tiida": "COMPACT_SEDAN",
+  "Juke": "SUV_WELL",
+  "Sylphy": "COMPACT_SEDAN",
+  "Pulsar": "COMPACT_SEDAN",
+  "Cefiro": "MID_LARGE_SEDAN",
+  "Teana": "MID_LARGE_SEDAN",
+  "X-Trail": "SUV_WELL",
+  "Cube": "ECO_TINY",
+  // Suzuki
+  "Caribian": "ECO_TINY",
+  "Swift": "ECO_TINY",
+  "Ciaz": "SUBCOMPACT",
+  "Celerio": "ECO_TINY",
+  "Ertiga": "MPV_COMPACT_UNDER",
+  "XL7": "MPV_COMPACT_UNDER",
+  "Jimny": "ECO_TINY",
+  "Vitara / Grand Vitara": "SUV_WELL",
+  "APV": "MPV_COMPACT_UNDER",
+  "Carry": "PICKUP_VAN_UNDER",
+  // Subaru
+  "XV": "SUV_WELL",
+  "Forester": "SUV_WELL",
+  "Outback": "SUV_WELL",
+  "Levorg": "COMPACT_SEDAN",
+  "BRZ": "SUBCOMPACT",
+  // Chevrolet
+  "Zafira": "MPV_COMPACT_UNDER",
+  "Aveo": "SUBCOMPACT",
+  "Optra": "COMPACT_SEDAN",
+  "Cruze": "COMPACT_SEDAN",
+  "Sonic": "SUBCOMPACT",
+  "Spin": "MPV_COMPACT_UNDER",
+  "Captiva": "SUV_WELL",
+  // Ford
+  "Laser": "COMPACT_SEDAN",
+  "Escape": "SUV_WELL",
+  "Focus": "COMPACT_SEDAN",
+  "Fiesta": "SUBCOMPACT",
+  "EcoSport": "CROSSOVER_NOWELL",
+  "Explorer": "PPV_LARGE_MPV_UNDER",
+  "Ranger Raptor": "PICKUP_VAN_UNDER",
+  // MG
+  "MG3": "SUBCOMPACT",
+  "MG5": "COMPACT_SEDAN",
+  "MG6": "COMPACT_SEDAN",
+  "ZS": "CROSSOVER_NOWELL",
+  "GS": "SUV_WELL",
+  "HS": "SUV_WELL",
+  "HS PHEV": "CROSSOVER_NOWELL",
+  "VS HEV": "CROSSOVER_NOWELL",
+  // Proton
+  "Savvy": "ECO_TINY",
+  "Gen-2 / Persona": "COMPACT_SEDAN",
+  "Neo": "SUBCOMPACT",
+  "Saga": "SUBCOMPACT",
+  "Exora": "MPV_COMPACT_UNDER",
+  "Suprima S": "COMPACT_SEDAN",
+  // Tata
+  "Xenon": "PICKUP_VAN_UNDER",
+  // Mercedes-Benz
+  "C-Class (W202 / W203)": "EURO_WELL",
+  "C-Class (W203)": "EURO_WELL",
+  "C-Class (W203 / W204)": "EURO_WELL",
+  "C-Class (W204)": "EURO_WELL",
+  "E-Class (W210)": "EURO_WELL",
+  "E-Class (W210 / W211)": "EURO_WELL",
+  "E-Class (W211)": "EURO_WELL",
+  "E-Class (W211 / W212)": "EURO_WELL",
+  "E-Class (W212)": "EURO_WELL",
+  "A-Class": "EURO_NOWELL",
+  "GLA": "EURO_NOWELL",
+  "GLB": "EURO_NOWELL",
+  // BMW
+  "1 Series": "EURO_NOWELL",
+  "2 Series": "EURO_NOWELL",
+  "3 Series": "EURO_NOWELL",
+  "4 Series": "EURO_NOWELL",
+  "5 Series": "EURO_NOWELL",
+  "7 Series": "EURO_NOWELL",
+  "X1": "EURO_NOWELL",
+  "X3": "EURO_WELL",
+  "X5": "EURO_WELL",
+  "X3 / X5": "EURO_NOWELL",
+  // MINI
+  "Cooper / One": "ECO_TINY",
+  "Cooper S": "ECO_TINY",
+  "Clubman": "SUBCOMPACT",
+  "Clubman S": "SUBCOMPACT",
+  "Countryman": "SUBCOMPACT",
+  "Countryman S": "SUBCOMPACT",
+  "Cooper / Countryman โฉมใหม่": "ECO_TINY"
+};
+
+window.getCarTankOptions = function (brand, model, engine, flags) {
+  const profileId = window.CAR_TANK_PROFILE_MAP[model] || "COMPACT_SEDAN";
+  const profile = window.TANK_PROFILES[profileId] || window.TANK_PROFILES.COMPACT_SEDAN;
+  const isHybrid = String(flags || "").includes("h");
+  const hint = isHybrid
+    ? profile.hint + " · รุ่นไฮบริดช่างตรวจตำแหน่งแบตเตอรี่ท้ายรถหน้างานก่อนยืนยันขนาดถัง"
+    : profile.hint;
+  return {
+    profileId: profileId,
+    hint: hint,
+    tanks: profile.tanks.map(function (t) { return { id: t.id, label: t.label }; })
+  };
+};

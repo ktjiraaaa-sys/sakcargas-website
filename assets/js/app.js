@@ -550,17 +550,24 @@
       );
     }
 
+    // Resolve per-model tank fitment before rendering engineering notes
+    let selectedKitLabel = "";
+    const tankInfo = typeof window.getCarTankOptions === "function"
+      ? window.getCarTankOptions(brand, model, engine, flags)
+      : { hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" }] };
+    const tanks = tankInfo.tanks;
+    let selectedTankLabel = tanks[0].label;
+
+    if (!tiers.length && tankInfo.hint) {
+      notes.push("แนวทางถังแก๊สเบื้องต้น: " + tankInfo.hint);
+    }
+
     const notesEl = createEl(
       "div",
       { className: "car-notes" },
       ...notes.map((n) => createEl("div", { textContent: "• " + n }))
     );
     resultBox.appendChild(notesEl);
-
-    // State for selected kit & tank
-    let selectedKitLabel = "";
-    const tanks = CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" }];
-    let selectedTankLabel = tanks[0].label;
 
     const msgStrong = createEl("strong");
     const lineBtn = createEl("a", {
@@ -723,8 +730,14 @@
           { className: "tank-selector" },
           createEl("span", {
             className: "tank-selector-label",
-            textContent: "เลือกรูปแบบถังแก๊สที่ต้องการ (ทุกชุดรวมใบวิศวกรรับรอง):"
+            textContent: "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ทุกชุดรวมใบวิศวกรรับรอง):"
           }),
+          tankInfo.hint
+            ? createEl("p", {
+                className: "tank-selector-hint",
+                textContent: tankInfo.hint
+              })
+            : null,
           tankPillsWrap
         )
       );
