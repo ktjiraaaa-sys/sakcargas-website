@@ -2400,6 +2400,10 @@ input[type="range"] {
   align-items: stretch;
 }
 
+.aeb-showcase-grid .hardware-stage img {
+  max-height: 260px;
+}
+
 .promo-poster-card {
   background: var(--black);
   color: #ffffff;
