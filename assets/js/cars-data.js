@@ -3441,7 +3441,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "AEB",
           name: "AEB MP48 (ชุดเริ่มต้นราคาประหยัด · 3–4 สูบ)",
           badge: "โปร 19,000.- · ประกันกล่อง 2 ปี",
-          img: "assets/img/aeb-ecu-mp48.png?v=19",
+          img: "assets/img/aeb-ecu-mp48-v2.jpg?v=42",
           sub: "กล่องแท้ AEB อิตาลี 48 พิน ตัวเริ่มต้นสำหรับเครื่องหัวฉีดท่อไอดี 3–4 สูบ ไม่เกิน 170 แรงม้า จับคู่อุปกรณ์ตัวเริ่มต้นเน้นคุ้มค่าดูแลง่าย",
           list: [
             {
