@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (356 Models)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (360 Models)
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
@@ -2799,6 +2799,42 @@ const OTHER_CARS = {
       "etc"
     ],
     [
+      "S-Class (W220)",
+      "S280 / S320 / S350 V6",
+      "2000–2005",
+      "M6",
+      "M112",
+      245,
+      "c"
+    ],
+    [
+      "S-Class (W220)",
+      "S430 / S500 V8",
+      "2000–2005",
+      "M8",
+      "M113",
+      306,
+      "c"
+    ],
+    [
+      "S-Class (W221)",
+      "S350 V6",
+      "2006–2011",
+      "M6",
+      "M272",
+      272,
+      "c"
+    ],
+    [
+      "S-Class (W221)",
+      "S500 V8",
+      "2006–2011",
+      "M8",
+      "M273",
+      388,
+      "c"
+    ],
+    [
       "A-Class",
       "A200 1.3",
       "2019–2025",
@@ -3995,6 +4031,8 @@ window.CAR_TANK_PROFILE_MAP = {
   "E-Class (W211)": "EURO_WELL",
   "E-Class (W211 / W212)": "EURO_WELL",
   "E-Class (W212)": "EURO_WELL",
+  "S-Class (W220)": "MID_LARGE_SEDAN",
+  "S-Class (W221)": "MID_LARGE_SEDAN",
   "A-Class": "EURO_NOWELL",
   "GLA": "EURO_NOWELL",
   "GLB": "EURO_NOWELL",
