@@ -3384,7 +3384,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (4 สูบ)",
           badge: "จูนละเอียด + SKY Expert · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core เกรดโปร พร้อมระบบช่วยวิเคราะห์งานจูน SKY Expert และแผนที่จูน 3 มิติ",
           list: [
             {
@@ -3487,7 +3487,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (หม้อต้มใหญ่)",
           badge: "จูนละเอียด · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core จูนละเอียดพร้อมระบบวิเคราะห์ SKY Expert คู่หม้อต้มรองรับแรงม้าสูง",
           list: [
             {
@@ -3533,7 +3533,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (รองรับหัวฉีดคู่ 8 หัวท่อไอดี)",
           badge: "ตั้งค่าหัวฉีดคู่ได้ · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core เกรดโปร รองรับการจำลองและตัดต่อสัญญาณหัวฉีดคู่ 8 หัวในเครื่อง HR16DE / K12M",
           list: [
             {
@@ -3579,7 +3579,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (3–4 สูบ เทอร์โบ)",
           badge: "รองรับเทอร์โบ · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่องประมวลผลความเร็วสูงพร้อมแผนที่ชดเชยแรงดันและบูสต์เทอร์โบ",
           list: [
             {
@@ -3625,7 +3625,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (4 สูบ · โหมดไฮบริด Start-Stop)",
           badge: "โหมดไฮบริด · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "รองรับโหมดเครื่องยนต์ดับ–ติดอัตโนมัติในรถไฮบริด ตัดเข้าแก๊สได้รวดเร็วตั้งแต่อุ่นเครื่อง",
           list: [
             {
@@ -3657,7 +3657,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (รุ่น 6 สูบ)",
           badge: "สำหรับเครื่อง 6 สูบ · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง KME รองรับสูงสุด 8 สูบ จับคู่หม้อต้ม 330–370 แรงม้า จ่ายแก๊สพอเพียงทั้ง 2 ฝั่งสูบ",
           list: [
             {
@@ -3694,7 +3694,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (รุ่น 8 สูบ)",
           badge: "สำหรับเครื่อง V8 · ประกัน 1 ปี",
-          img: "assets/img/kme-ecu-jet-expert.jpg",
+          img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core รองรับเครื่อง V8 เต็มระบบ พร้อมหม้อต้ม 370–408 แรงม้า",
           list: [
             {
