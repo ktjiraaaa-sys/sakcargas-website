@@ -723,7 +723,7 @@
           { className: "tank-selector" },
           createEl("span", {
             className: "tank-selector-label",
-            textContent: "เลือกรูปแบบถังแก๊สที่ต้องการ (ทุกชุดรวมใบวิศวกรรับรอง ไม่รวมค่าแก้เล่มทะเบียน):"
+            textContent: "เลือกรูปแบบถังแก๊สที่ต้องการ (ทุกชุดรวมใบวิศวกรรับรอง):"
           }),
           tankPillsWrap
         )
