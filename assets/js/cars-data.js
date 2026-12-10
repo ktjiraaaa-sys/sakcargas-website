@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (375 Models)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (369 Models)
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
@@ -541,15 +541,6 @@ const TOYOTA_CARS = [
     "hyc"
   ],
   [
-    "86",
-    "2.0",
-    "ราว 2012–2015",
-    "?",
-    "FA20 (4U-GSE)",
-    200,
-    "yfu"
-  ],
-  [
     "Vios",
     "1.5",
     "2016–2022",
@@ -872,51 +863,6 @@ const TOYOTA_CARS = [
     "A25A-FXS",
     250,
     "dhw"
-  ],
-  [
-    "86",
-    "2.0",
-    "2016–ราว 2021",
-    "?",
-    "FA20 (4U-GSE)",
-    200,
-    "fu"
-  ],
-  [
-    "GR86",
-    "2.4",
-    "2022–ปัจจุบัน",
-    "?",
-    "FA24",
-    237,
-    "fwu"
-  ],
-  [
-    "GR Supra",
-    "3.0 เทอร์โบ",
-    "2019–ปัจจุบัน",
-    "?",
-    "B58",
-    387,
-    "tu"
-  ],
-  [
-    "GR Yaris",
-    "1.6 เทอร์โบ",
-    "2020–ปัจจุบัน",
-    "?",
-    "G16E-GTS",
-    261,
-    "tu"
-  ],
-  [
-    "GR Corolla",
-    "1.6 เทอร์โบ",
-    "2022–ปัจจุบัน",
-    "?",
-    "G16E-GTS",
-    300,
-    "tu"
   ]
 ];
 
