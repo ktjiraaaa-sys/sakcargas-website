@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (386 Models)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (414 Models)
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
@@ -3557,6 +3557,260 @@ const OTHER_CARS = {
       245,
       "htuw"
     ]
+  ],
+  "Lexus": [
+    [
+      "CT200h",
+      "1.8 ไฮบริด (ZWA10)",
+      "2011–2020",
+      "M4HY",
+      "2ZR-FXE",
+      136,
+      "h"
+    ],
+    [
+      "IS200",
+      "2.0 (XE10)",
+      "1999–2005",
+      "M6",
+      "1G-FE",
+      155,
+      "vc"
+    ],
+    [
+      "IS250",
+      "2.5 V6 (XE20 / XE30)",
+      "2006–2015",
+      "DI6",
+      "4GR-FSE",
+      208,
+      "ec"
+    ],
+    [
+      "IS200t / IS300",
+      "2.0 เทอร์โบ (XE30)",
+      "2015–2020",
+      "DUO",
+      "8AR-FTS",
+      245,
+      "dtc"
+    ],
+    [
+      "IS300h",
+      "2.5 ไฮบริด (XE30)",
+      "2013–2024",
+      "DUO",
+      "2AR-FSE",
+      223,
+      "dhc"
+    ],
+    [
+      "ES300",
+      "3.0 V6 (XV20 / XV30)",
+      "1997–2006",
+      "M6",
+      "1MZ-FE",
+      210,
+      "v"
+    ],
+    [
+      "ES300h",
+      "2.5 ไฮบริด (XV60)",
+      "2012–2018",
+      "M4HY",
+      "2AR-FXE",
+      205,
+      "h"
+    ],
+    [
+      "ES300h",
+      "2.5 ไฮบริด โฉมใหม่ (XZ10)",
+      "2018–ปัจจุบัน",
+      "DUO",
+      "A25A-FXS",
+      218,
+      "dhw"
+    ],
+    [
+      "GS300",
+      "3.0 (JZS160)",
+      "1998–2005",
+      "M6",
+      "2JZ-GE",
+      220,
+      "v"
+    ],
+    [
+      "GS300",
+      "3.0 V6 (GRS190)",
+      "2005–2011",
+      "DI6",
+      "3GR-FSE",
+      245,
+      "ec"
+    ],
+    [
+      "GS250",
+      "2.5 V6 (GRL11)",
+      "2012–2016",
+      "DI6",
+      "4GR-FSE",
+      209,
+      "ec"
+    ],
+    [
+      "GS200t / GS300",
+      "2.0 เทอร์โบ (ARL10)",
+      "2016–2020",
+      "DUO",
+      "8AR-FTS",
+      245,
+      "dtc"
+    ],
+    [
+      "GS300h",
+      "2.5 ไฮบริด (AWL10)",
+      "2013–2020",
+      "DUO",
+      "2AR-FSE",
+      223,
+      "dhc"
+    ],
+    [
+      "LS400 / LS430",
+      "4.0–4.3 V8",
+      "1995–2006",
+      "M8",
+      "1UZ-FE / 3UZ-FE",
+      282,
+      "vc"
+    ],
+    [
+      "UX200",
+      "2.0 (ZA10)",
+      "2019–2023",
+      "DUO",
+      "M20A-FKS",
+      173,
+      "dw"
+    ],
+    [
+      "UX250h / UX300h",
+      "2.0 ไฮบริด (ZA10)",
+      "2019–ปัจจุบัน",
+      "DUO",
+      "M20A-FXS",
+      184,
+      "dhw"
+    ],
+    [
+      "NX200t / NX300",
+      "2.0 เทอร์โบ (AZ10)",
+      "2015–2021",
+      "DUO",
+      "8AR-FTS",
+      238,
+      "dtc"
+    ],
+    [
+      "NX300h",
+      "2.5 ไฮบริด (AZ10)",
+      "2014–2021",
+      "M4HY",
+      "2AR-FXE",
+      197,
+      "h"
+    ],
+    [
+      "NX350h",
+      "2.5 ไฮบริด (AZ20)",
+      "2022–ปัจจุบัน",
+      "DUO",
+      "A25A-FXS",
+      243,
+      "dhw"
+    ],
+    [
+      "RX270",
+      "2.7 (AL10)",
+      "2010–2015",
+      "M4H",
+      "1AR-FE",
+      185,
+      "v"
+    ],
+    [
+      "RX300",
+      "3.0 V6 (XU10 / XU30)",
+      "1998–2006",
+      "M6",
+      "1MZ-FE",
+      220,
+      "v"
+    ],
+    [
+      "RX200t / RX300",
+      "2.0 เทอร์โบ (AL20)",
+      "2016–2022",
+      "DUO",
+      "8AR-FTS",
+      238,
+      "dtc"
+    ],
+    [
+      "RX330",
+      "3.3 V6 (XU30)",
+      "2003–2006",
+      "M6",
+      "3MZ-FE",
+      230,
+      "v"
+    ],
+    [
+      "RX350",
+      "3.5 V6 (XU30 / AL10)",
+      "2006–2015",
+      "M6",
+      "2GR-FE",
+      277,
+      "c"
+    ],
+    [
+      "RX350h",
+      "2.5 ไฮบริด (AL30)",
+      "2023–ปัจจุบัน",
+      "DUO",
+      "A25A-FXS",
+      250,
+      "dhw"
+    ],
+    [
+      "LM300h",
+      "2.5 ไฮบริด (AH30)",
+      "2020–2023",
+      "M4HY",
+      "2AR-FXE",
+      197,
+      "h"
+    ],
+    [
+      "LM350h",
+      "2.5 ไฮบริด (AW10)",
+      "2023–ปัจจุบัน",
+      "DUO",
+      "A25A-FXS",
+      250,
+      "dhw"
+    ],
+    [
+      "LX470",
+      "4.7 V8 (UZJ100)",
+      "1998–2007",
+      "M8",
+      "2UZ-FE",
+      235,
+      "c"
+    ]
   ]
 };
 
@@ -4383,7 +4637,34 @@ window.CAR_TANK_PROFILE_MAP = {
   "K5 / Optima": "MID_LARGE_SEDAN",
   "Carnival": "PPV_LARGE_MPV_UNDER",
   "Sorento": "PPV_LARGE_MPV_UNDER",
-  "Carnival / Sorento": "PPV_LARGE_MPV_UNDER"
+  "Carnival / Sorento": "PPV_LARGE_MPV_UNDER",
+  // Lexus
+  "CT200h": "CROSSOVER_NOWELL",
+  "IS200": "COMPACT_SEDAN",
+  "IS250": "COMPACT_SEDAN",
+  "IS200t / IS300": "COMPACT_SEDAN",
+  "IS300h": "COMPACT_SEDAN",
+  "ES300": "MID_LARGE_SEDAN",
+  "ES300h": "MID_LARGE_SEDAN",
+  "GS300": "MID_LARGE_SEDAN",
+  "GS250": "MID_LARGE_SEDAN",
+  "GS200t / GS300": "MID_LARGE_SEDAN",
+  "GS300h": "MID_LARGE_SEDAN",
+  "LS400 / LS430": "MID_LARGE_SEDAN",
+  "UX200": "CROSSOVER_NOWELL",
+  "UX250h / UX300h": "CROSSOVER_NOWELL",
+  "NX200t / NX300": "SUV_WELL",
+  "NX300h": "SUV_WELL",
+  "NX350h": "SUV_WELL",
+  "RX270": "SUV_WELL",
+  "RX300": "SUV_WELL",
+  "RX200t / RX300": "SUV_WELL",
+  "RX330": "SUV_WELL",
+  "RX350": "SUV_WELL",
+  "RX350h": "SUV_WELL",
+  "LM300h": "PPV_LARGE_MPV_UNDER",
+  "LM350h": "PPV_LARGE_MPV_UNDER",
+  "LX470": "PPV_LARGE_MPV_UNDER"
 };
 
 window.getCarTankOptions = function (brand, model, engine, flags) {
@@ -4464,6 +4745,25 @@ window.getCarFuelResetInfo = function (brand, model, engine, yearsStr, group, fl
         autoSelect: false,
         badge: "เช็กหน้างานตามโฉม",
         note: "โฉมปีใหม่/ไฮบริดที่มีหน้าจอคำนวณ Range (DTE) อาจมีอาการเข็มหรือระยะทางน้ำมันลดขณะวิ่งแก๊ส ช่างตรวจหน้างานเพื่อเลือกติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · เช่น STAG FLE-JC) หรือตั้งค่ารีเซ็ตตามรุ่นรถ และควรมีน้ำมันติดถังเกิน 1/4–ครึ่งถังเสมอ"
+      };
+    }
+  }
+
+  if (b === "Lexus") {
+    const isLexusCheck =
+      m === "IS200" ||
+      /^(RX300|RX350|RX200t)/.test(m) ||
+      start >= 2006 ||
+      f.includes("h") ||
+      g === "DI6" ||
+      g === "DUO";
+
+    if (isLexusCheck) {
+      return {
+        status: "check",
+        autoSelect: false,
+        badge: "เช็กหน้างานตามโฉม",
+        note: "Lexus รุ่นปีใหม่ ไฮบริด หรือตระกูล IS200 / RX300 / RX350 ที่มีหน้าจอคำนวณ Range (DTE) อาจมีอาการเข็มหรือระยะทางน้ำมันลดขณะวิ่งแก๊ส ช่างตรวจหน้างานเพื่อเลือกติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · เช่น STAG FLE-JC / FLE-JC3) หรือตั้งค่ารีเซ็ตตามรุ่นรถ และควรมีน้ำมันติดถังเกิน 1/4–ครึ่งถังเสมอ"
       };
     }
   }

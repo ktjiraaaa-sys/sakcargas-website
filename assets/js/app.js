@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sakcargas Autoservice — Frontend Application Logic
    1. Live Bangkok Open/Closed Status Pill
-   2. Instant Car Search (Thai & English aliases) + 386-Car LPG Kit Finder
+   2. Instant Car Search (Thai & English aliases) + 414-Car LPG Kit Finder
    3. Interactive LPG Fuel Savings Estimator
    4. Portfolio Gallery Category Filter & Prev/Next Lightbox Modal
    5. Mobile Menu & Scroll-Spy Active Nav Highlighting
@@ -73,7 +73,7 @@
   updateShopStatus();
 
   /* ------------------------------------------------------------------------
-     2. Interactive Car LPG Kit Finder (386 Models + Thai/English Quick Search)
+     2. Interactive Car LPG Kit Finder (414 Models + Thai/English Quick Search)
      ------------------------------------------------------------------------ */
   const brandSel = $("car-brand");
   const modelSel = $("car-model");
@@ -162,10 +162,37 @@
     "K5 / Optima": "เค5 ออพติมา",
     "Carnival": "คาร์นิวัล",
     "Sorento": "โซเรนโต",
-    "Carnival / Sorento": "คาร์นิวัล โซเรนโต"
+    "Carnival / Sorento": "คาร์นิวัล โซเรนโต",
+    "Lexus": "เลกซัส เล็กซัส",
+    "CT200h": "ซีที200 ซีที200เอช ซีที",
+    "IS200": "ไอเอส200",
+    "IS250": "ไอเอส250",
+    "IS200t / IS300": "ไอเอส200ที ไอเอส300 is200t is300",
+    "IS300h": "ไอเอส300เอช",
+    "ES300": "อีเอส300",
+    "ES300h": "อีเอส300เอช",
+    "GS300": "จีเอส300",
+    "GS250": "จีเอส250",
+    "GS200t / GS300": "จีเอส200ที จีเอส300 gs200t gs300",
+    "GS300h": "จีเอส300เอช",
+    "LS400 / LS430": "แอลเอส400 แอลเอส430 ls400 ls430",
+    "UX200": "ยูเอ็กซ์200",
+    "UX250h / UX300h": "ยูเอ็กซ์250เอช ยูเอ็กซ์300เอช ux250h ux300h",
+    "NX200t / NX300": "เอ็นเอ็กซ์200ที เอ็นเอ็กซ์300 nx200t nx300",
+    "NX300h": "เอ็นเอ็กซ์300เอช",
+    "NX350h": "เอ็นเอ็กซ์350เอช",
+    "RX270": "อาร์เอ็กซ์270",
+    "RX300": "อาร์เอ็กซ์300",
+    "RX200t / RX300": "อาร์เอ็กซ์200ที อาร์เอ็กซ์300 rx200t rx300",
+    "RX330": "อาร์เอ็กซ์330",
+    "RX350": "อาร์เอ็กซ์350",
+    "RX350h": "อาร์เอ็กซ์350เอช",
+    "LM300h": "แอลเอ็ม300เอช",
+    "LM350h": "แอลเอ็ม350เอช",
+    "LX470": "แอลเอ็กซ์470"
   };
 
-  // Build flat search index across all 386 entries
+  // Build flat search index across all 414 entries
   const flatCarIndex = [];
   Object.entries(ALL_CARS).forEach(([brand, list]) => {
     list.forEach((car, idx) => {

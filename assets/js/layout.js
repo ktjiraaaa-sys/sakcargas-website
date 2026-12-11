@@ -139,7 +139,7 @@
 
             <div class="footer-col">
               <h4>บริการและระบบแก๊ส</h4>
-              <a href="picker.html">เช็กรุ่นรถ &amp; จัดสเปกแก๊ส (386 รุ่น)</a>
+              <a href="picker.html">เช็กรุ่นรถ &amp; จัดสเปกแก๊ส (414 รุ่น)</a>
               <a href="picker.html#calculator">คำนวณความคุ้มค่าติดแก๊ส LPG</a>
               <a href="lpg.html">ชุดอุปกรณ์ EuropeGAS, KME &amp; AEB</a>
               <a href="repair.html">บริการซ่อมเครื่อง–เกียร์–ช่วงล่าง</a>
