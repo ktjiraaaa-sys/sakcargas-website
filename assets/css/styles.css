@@ -4417,3 +4417,152 @@ input[type="range"] {
     height: 156px;
   }
 }
+
+/* Brand-Grouped Kit Sections & Visual Dividers (picker.html) */
+.tier-brand-groups {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.tier-brand-section {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--black);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 17, 21, 0.04);
+}
+
+.tier-brand-section[hidden] {
+  display: none !important;
+}
+
+.tier-brand-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 18px;
+  background: var(--bg-silver);
+  border-bottom: 1.5px solid var(--border);
+}
+
+.tier-brand-head-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.tier-brand-index {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--black);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tier-brand-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tier-brand-sub {
+  margin: 2px 0 0;
+  flex: 1 0 100%;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tier-brand-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tier-brand-section .tier-grid {
+  padding: 16px;
+  margin-bottom: 0;
+  background: #fafafa;
+}
+
+/* Distinct Color Accent Per LPG Brand */
+.tier-brand-section.is-eg {
+  border-color: #bfdbfe;
+  border-top-color: #1e3a8a;
+}
+
+.tier-brand-section.is-eg .tier-brand-head {
+  background: #eff6ff;
+  border-bottom-color: #bfdbfe;
+}
+
+.tier-brand-section.is-eg .tier-brand-index {
+  background: #1e3a8a;
+}
+
+.tier-brand-section.is-eg .tier-brand-title {
+  color: #1e3a8a;
+}
+
+.tier-brand-section.is-kme {
+  border-color: #fecaca;
+  border-top-color: var(--red);
+}
+
+.tier-brand-section.is-kme .tier-brand-head {
+  background: #fef2f2;
+  border-bottom-color: #fecaca;
+}
+
+.tier-brand-section.is-kme .tier-brand-index {
+  background: var(--red);
+}
+
+.tier-brand-section.is-kme .tier-brand-title {
+  color: #991b1b;
+}
+
+.tier-brand-section.is-aeb {
+  border-color: #fcd34d;
+  border-top-color: #d97706;
+}
+
+.tier-brand-section.is-aeb .tier-brand-head {
+  background: #fffbeb;
+  border-bottom-color: #fcd34d;
+}
+
+.tier-brand-section.is-aeb .tier-brand-index {
+  background: #b45309;
+}
+
+.tier-brand-section.is-aeb .tier-brand-title {
+  color: #92400e;
+}
+
+@media (max-width: 640px) {
+  .tier-brand-head {
+    padding: 12px 14px;
+    align-items: flex-start;
+  }
+
+  .tier-brand-section .tier-grid {
+    padding: 12px;
+  }
+}

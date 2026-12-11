@@ -942,9 +942,9 @@
       return fullMsg;
     }
 
-    // 3. Kit Tiers Grid + Brand Filter Bar
+    // 3. Brand-Grouped Kit Sections + Brand Filter Bar
     if (tiers.length) {
-      const tierGrid = createEl("div", { className: "tier-grid" });
+      const tierGroupsWrap = createEl("div", { className: "tier-brand-groups" });
 
       const hasEg = tiers.some((t) => t.brand === "EuropeGAS");
       const hasKme = tiers.some((t) => t.brand === "KME");
@@ -963,110 +963,166 @@
       if (hasKme) brandChoices.push({ id: "KME", label: "เฉพาะ KME NEVO-SKY" });
       if (hasAeb) brandChoices.push({ id: "AEB", label: aebInfo.model === "MP6C" ? "เฉพาะ AEB MP6C (6 สูบ)" : "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" });
 
-      tiers.forEach((tier, tIdx) => {
-        const listWrap = createEl("div", { className: "kit-list" });
-        const tierBrand = tier.brand || "EuropeGAS";
+      const brandMetaMap = {
+        EuropeGAS: {
+          slug: "eg",
+          title: "ค่าย EuropeGAS (โปแลนด์)",
+          sub: "ระบบหัวฉีดท่อไอดีมาตรฐานยุโรป · ประกันกล่อง ECU 2–5 ปี / ติดตั้ง 1 ปี"
+        },
+        KME: {
+          slug: "kme",
+          title: "ค่าย KME NEVO-SKY (โปแลนด์)",
+          sub: "ครบทั้งหัวฉีดท่อไอดี เทอร์โบ V6–V8 และฉีดตรง GDI/D-4S · ประกันอุปกรณ์ทุกชิ้น 2 ปี / ติดตั้ง 1 ปี"
+        },
+        AEB: {
+          slug: "aeb",
+          title: aebInfo.model === "MP6C" ? "ค่าย AEB Italy (รุ่น MP6C · 5–6 สูบ)" : "ค่าย AEB Italy (ชุดเริ่มต้น MP48 · โปร 19,000.-)",
+          sub: "กล่องแท้อิตาลีคุ้มค่า อะไหล่หาง่าย · ประกันกล่อง ECU 2 ปี / ติดตั้ง 1 ปี"
+        }
+      };
 
-        tier.list.forEach((kit, kIdx) => {
-          const isDefault = tIdx === 0 && kIdx === 0;
-          const kitName = `${tier.name} (หม้อต้ม ${kit.reducer} + หัวฉีด ${kit.injector})`;
-          if (isDefault) {
-            selectedKitLabel = kitName;
-            selectedKitCode = kit.code;
-          }
+      const groupedTiers = new Map();
+      tiers.forEach((tier) => {
+        const key = tier.brand || "EuropeGAS";
+        if (!groupedTiers.has(key)) groupedTiers.set(key, []);
+        groupedTiers.get(key).push(tier);
+      });
 
-          const radio = createEl("input", {
-            type: "radio",
-            name: "selected-lpg-kit"
-          });
-          if (isDefault) radio.checked = true;
+      const canonicalBrandOrder = ["EuropeGAS", "KME", "AEB"];
+      const extraBrands = [...groupedTiers.keys()].filter((k) => !canonicalBrandOrder.includes(k));
+      const orderedBrands = [...canonicalBrandOrder, ...extraBrands].filter((k) => groupedTiers.has(k));
 
-          const priceText = formatKitPrice(kit.code, kit.priceTag);
-          const isQuotedPrice = priceText !== "สอบถามราคา";
-          const priceEl = createEl("button", {
-            type: "button",
-            className: "kit-price-tag kit-price-btn" + (isQuotedPrice ? " kit-price-btn-quoted" : ""),
-            textContent: priceText,
-            title: isQuotedPrice
-              ? `กดเพื่อดูรายละเอียดราคา ${priceText} และส่งสอบถามผ่าน LINE @scg11`
-              : "กดเพื่อดูรายละเอียดแจ้งเตือนและส่งสอบถามราคาให้ช่าง",
-            onClick: (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
-              radio.checked = true;
+      let isFirstKit = true;
+      orderedBrands.forEach((brandKey, bOrderIdx) => {
+        const brandTiers = groupedTiers.get(brandKey) || [];
+        const meta = brandMetaMap[brandKey] || { slug: "eg", title: brandKey, sub: "" };
+        const brandGrid = createEl("div", { className: "tier-grid" });
+
+        brandTiers.forEach((tier) => {
+          const listWrap = createEl("div", { className: "kit-list" });
+          const tierBrand = tier.brand || "EuropeGAS";
+
+          tier.list.forEach((kit) => {
+            const isDefault = isFirstKit;
+            if (isFirstKit) isFirstKit = false;
+            const kitName = `${tier.name} (หม้อต้ม ${kit.reducer} + หัวฉีด ${kit.injector})`;
+            if (isDefault) {
+              selectedKitLabel = kitName;
+              selectedKitCode = kit.code;
+            }
+
+            const radio = createEl("input", {
+              type: "radio",
+              name: "selected-lpg-kit"
+            });
+            if (isDefault) radio.checked = true;
+
+            const priceText = formatKitPrice(kit.code, kit.priceTag);
+            const isQuotedPrice = priceText !== "สอบถามราคา";
+            const priceEl = createEl("button", {
+              type: "button",
+              className: "kit-price-tag kit-price-btn" + (isQuotedPrice ? " kit-price-btn-quoted" : ""),
+              textContent: priceText,
+              title: isQuotedPrice
+                ? `กดเพื่อดูรายละเอียดราคา ${priceText} และส่งสอบถามผ่าน LINE @scg11`
+                : "กดเพื่อดูรายละเอียดแจ้งเตือนและส่งสอบถามราคาให้ช่าง",
+              onClick: (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                tierGroupsWrap.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
+                radio.checked = true;
+                optionLabel.classList.add("selected");
+                selectedKitLabel = kitName;
+                selectedKitCode = kit.code;
+                syncTankUiForSelectedKit();
+                const fullMsg = refreshLineMessage();
+                openPriceAlertModal({
+                  carLabel,
+                  engineCode,
+                  tierName: tier.name,
+                  reducer: kit.reducer,
+                  injector: kit.injector,
+                  code: kit.code,
+                  priceText,
+                  isQuotedPrice,
+                  tankLabel: selectedTankLabel,
+                  addons: [...selectedAddons],
+                  fullMsg,
+                  triggerEl: priceEl
+                });
+              }
+            });
+
+            const optionLabel = createEl(
+              "label",
+              { className: "kit-option" + (isDefault ? " selected" : "") },
+              radio,
+              createEl(
+                "span",
+                { className: "kit-meta" },
+                createEl("strong", { textContent: `หม้อต้ม ${kit.reducer}` }),
+                createEl("small", { textContent: `หัวฉีด ${kit.injector} · รหัส ${kit.code}` })
+              ),
+              priceEl
+            );
+
+            radio.addEventListener("change", () => {
+              tierGroupsWrap.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
               optionLabel.classList.add("selected");
               selectedKitLabel = kitName;
               selectedKitCode = kit.code;
               syncTankUiForSelectedKit();
-              const fullMsg = refreshLineMessage();
-              openPriceAlertModal({
-                carLabel,
-                engineCode,
-                tierName: tier.name,
-                reducer: kit.reducer,
-                injector: kit.injector,
-                code: kit.code,
-                priceText,
-                isQuotedPrice,
-                tankLabel: selectedTankLabel,
-                addons: [...selectedAddons],
-                fullMsg,
-                triggerEl: priceEl
-              });
-            }
+            });
+
+            listWrap.appendChild(optionLabel);
           });
 
-          const optionLabel = createEl(
-            "label",
-            { className: "kit-option" + (isDefault ? " selected" : "") },
-            radio,
+          const titleChildren = [];
+          if (tier.img) {
+            titleChildren.push(
+              createEl("img", {
+                className: "tier-ecu-thumb",
+                src: tier.img,
+                alt: tier.name,
+                loading: "lazy"
+              })
+            );
+          }
+          titleChildren.push(createEl("strong", { textContent: tier.name }));
+
+          const tierBox = createEl(
+            "div",
+            { className: "tier-box" + (tierBrand === "AEB" && aebInfo.model === "MP48" ? " tier-box-promo" : ""), "data-brand": tierBrand },
             createEl(
-              "span",
-              { className: "kit-meta" },
-              createEl("strong", { textContent: `หม้อต้ม ${kit.reducer}` }),
-              createEl("small", { textContent: `หัวฉีด ${kit.injector} · รหัส ${kit.code}` })
+              "div",
+              { className: "tier-head" },
+              createEl("div", { className: "tier-title-wrap" }, ...titleChildren),
+              createEl("span", { className: "tier-badge", textContent: tier.badge })
             ),
-            priceEl
+            createEl("span", { className: "tier-sub", textContent: tier.sub }),
+            listWrap
           );
-
-          radio.addEventListener("change", () => {
-            tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
-            optionLabel.classList.add("selected");
-            selectedKitLabel = kitName;
-            selectedKitCode = kit.code;
-            syncTankUiForSelectedKit();
-          });
-
-          listWrap.appendChild(optionLabel);
+          brandGrid.appendChild(tierBox);
         });
 
-        const titleChildren = [];
-        if (tier.img) {
-          titleChildren.push(
-            createEl("img", {
-              className: "tier-ecu-thumb",
-              src: tier.img,
-              alt: tier.name,
-              loading: "lazy"
-            })
-          );
-        }
-        titleChildren.push(createEl("strong", { textContent: tier.name }));
-
-        const tierBox = createEl(
-          "div",
-          { className: "tier-box" + (tierBrand === "AEB" && aebInfo.model === "MP48" ? " tier-box-promo" : ""), "data-brand": tierBrand },
+        const brandSection = createEl(
+          "section",
+          { className: `tier-brand-section is-${meta.slug}`, "data-brand": brandKey },
           createEl(
             "div",
-            { className: "tier-head" },
-            createEl("div", { className: "tier-title-wrap" }, ...titleChildren),
-            createEl("span", { className: "tier-badge", textContent: tier.badge })
+            { className: "tier-brand-head" },
+            createEl(
+              "div",
+              { className: "tier-brand-head-main" },
+              createEl("span", { className: "tier-brand-index", textContent: `ยี่ห้อที่ ${bOrderIdx + 1}` }),
+              createEl("h4", { className: "tier-brand-title", textContent: meta.title }),
+              createEl("p", { className: "tier-brand-sub", textContent: meta.sub })
+            ),
+            createEl("span", { className: "tier-brand-count", textContent: `${brandTiers.length} รุ่นกล่องให้เลือก` })
           ),
-          createEl("span", { className: "tier-sub", textContent: tier.sub }),
-          listWrap
+          brandGrid
         );
-        tierGrid.appendChild(tierBox);
+        tierGroupsWrap.appendChild(brandSection);
       });
 
       brandChoices.forEach((choice, bIdx) => {
@@ -1078,19 +1134,16 @@
             brandBar.querySelectorAll(".chip-btn").forEach((btn) => btn.classList.remove("active"));
             bBtn.classList.add("active");
 
-            const boxes = Array.from(tierGrid.querySelectorAll(".tier-box"));
-            boxes.forEach((box) => {
-              const show = choice.id === "all" || box.getAttribute("data-brand") === choice.id;
-              box.hidden = !show;
+            const sections = Array.from(tierGroupsWrap.querySelectorAll(".tier-brand-section"));
+            sections.forEach((section) => {
+              const show = choice.id === "all" || section.getAttribute("data-brand") === choice.id;
+              section.hidden = !show;
             });
 
-            const firstVisibleOpt = tierGrid.querySelector(".tier-box:not([hidden]) .kit-option");
-            if (firstVisibleOpt) {
-              const firstRadio = firstVisibleOpt.querySelector("input[type='radio']");
-              if (firstRadio) {
-                firstRadio.checked = true;
-                firstRadio.dispatchEvent(new Event("change"));
-              }
+            const firstRadio = tierGroupsWrap.querySelector(".tier-brand-section:not([hidden]) .kit-option input[type='radio']");
+            if (firstRadio) {
+              firstRadio.checked = true;
+              firstRadio.dispatchEvent(new Event("change"));
             }
           }
         });
@@ -1100,7 +1153,7 @@
       if (activeBrands.length > 1) {
         resultBox.appendChild(brandBar);
       }
-      resultBox.appendChild(tierGrid);
+      resultBox.appendChild(tierGroupsWrap);
 
       // 4. Tank Choice Ordered List with Product Photos
       const tankPillsWrap = createEl("div", { className: "choice-list", role: "group", "aria-label": "ตัวเลือกรูปแบบถังแก๊ส" });
