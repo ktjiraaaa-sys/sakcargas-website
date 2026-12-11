@@ -282,7 +282,7 @@
         e.stopImmediatePropagation();
         closeLineDesktopModal();
       }
-    });
+    }, true);
 
     modal._refs = { closeTopBtn, copyBtn, msgWrap, msgEl };
     document.body.appendChild(modal);

@@ -537,7 +537,7 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) {
+      if (e.key === "Escape" && modal.classList.contains("open") && !document.querySelector(".line-qr-modal.open")) {
         closePriceAlertModal();
       }
     });
