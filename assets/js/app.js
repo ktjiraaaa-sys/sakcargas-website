@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sakcargas Autoservice — Frontend Application Logic
    1. Live Bangkok Open/Closed Status Pill
-   2. Instant Car Search (Thai & English aliases) + 360-Car LPG Kit Finder
+   2. Instant Car Search (Thai & English aliases) + 374-Car LPG Kit Finder
    3. Interactive LPG Fuel Savings Estimator
    4. Portfolio Gallery Category Filter & Prev/Next Lightbox Modal
    5. Mobile Menu & Scroll-Spy Active Nav Highlighting
@@ -73,7 +73,7 @@
   updateShopStatus();
 
   /* ------------------------------------------------------------------------
-     2. Interactive Car LPG Kit Finder (360 Models + Thai/English Quick Search)
+     2. Interactive Car LPG Kit Finder (374 Models + Thai/English Quick Search)
      ------------------------------------------------------------------------ */
   const brandSel = $("car-brand");
   const modelSel = $("car-model");
@@ -351,6 +351,147 @@
       return priceTag;
     }
     return "ทักเช็กราคา";
+  }
+
+  /* Popup Alert Modal for "ทักเช็กราคา" */
+  let priceModalEl = null;
+  let priceModalLastTrigger = null;
+
+  function closePriceAlertModal() {
+    if (!priceModalEl) return;
+    priceModalEl.classList.remove("open");
+    document.body.style.overflow = "";
+    if (priceModalLastTrigger && typeof priceModalLastTrigger.focus === "function") {
+      priceModalLastTrigger.focus();
+    }
+    priceModalLastTrigger = null;
+  }
+
+  function ensurePriceAlertModal() {
+    if (priceModalEl) return priceModalEl;
+
+    const closeTopBtn = createEl("button", {
+      type: "button",
+      className: "price-alert-close",
+      "aria-label": "ปิดหน้าต่างแจ้งเตือน",
+      textContent: "×",
+      onClick: closePriceAlertModal
+    });
+
+    const summaryBox = createEl("div", { className: "price-alert-summary" });
+    const lineAction = createEl("a", {
+      className: "btn btn-line btn-sm",
+      target: "_blank",
+      rel: "noopener",
+      textContent: "ส่งเช็กราคาผ่าน LINE @scg11"
+    });
+    const telAction = createEl("a", {
+      className: "btn btn-crimson btn-sm",
+      href: "tel:0825389389",
+      textContent: "โทร 082-538-9389"
+    });
+    const copyAction = createEl("button", {
+      type: "button",
+      className: "btn btn-outline btn-sm",
+      textContent: "คัดลอกข้อความ"
+    });
+    const dismissBtn = createEl("button", {
+      type: "button",
+      className: "btn btn-outline btn-sm",
+      textContent: "ปิด",
+      onClick: closePriceAlertModal
+    });
+
+    const dialog = createEl(
+      "div",
+      { className: "price-alert-dialog" },
+      createEl(
+        "div",
+        { className: "price-alert-head" },
+        createEl(
+          "div",
+          null,
+          createEl("span", { className: "price-alert-kicker", textContent: "แจ้งเตือนประเมินราคาตรงรุ่น" }),
+          createEl("h3", { id: "price-alert-title", textContent: "ข้อมูลชุดแก๊สที่เลือกพร้อมส่งให้ช่าง" })
+        ),
+        closeTopBtn
+      ),
+      createEl(
+        "div",
+        { className: "price-alert-body" },
+        createEl("p", {
+          className: "price-alert-notice",
+          textContent: "ชุดนี้ราคาขึ้นอยู่กับสเปกหม้อต้ม/หัวฉีดและพื้นที่ถังของรถแต่ละคัน กดส่งข้อมูลให้ช่างประเมินราคาทาง LINE ได้ทันทีครับ"
+        }),
+        summaryBox,
+        createEl("div", { className: "price-alert-actions" }, lineAction, telAction, copyAction, dismissBtn)
+      )
+    );
+
+    const modal = createEl("div", {
+      id: "price-alert-modal",
+      className: "price-alert-modal",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-labelledby": "price-alert-title"
+    }, dialog);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closePriceAlertModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closePriceAlertModal();
+      }
+    });
+
+    modal._refs = { summaryBox, lineAction, copyAction, closeTopBtn };
+    document.body.appendChild(modal);
+    priceModalEl = modal;
+    return modal;
+  }
+
+  function openPriceAlertModal(data) {
+    const modal = ensurePriceAlertModal();
+    const { summaryBox, lineAction, copyAction, closeTopBtn } = modal._refs;
+    priceModalLastTrigger = data.triggerEl || null;
+
+    const rows = [
+      ["รถที่เลือก", `${data.carLabel} (รหัสเครื่อง ${data.engineCode})`],
+      ["ชุดอุปกรณ์", `${data.tierName} · หม้อต้ม ${data.reducer} · หัวฉีด ${data.injector} (รหัส ${data.code})`]
+    ];
+    if (data.tankLabel) rows.push(["รูปแบบถังแก๊ส", data.tankLabel]);
+    if (data.addons && data.addons.length) rows.push(["อุปกรณ์เสริม", data.addons.join(", ")]);
+
+    summaryBox.replaceChildren(
+      ...rows.map(([label, val]) =>
+        createEl(
+          "div",
+          { className: "price-alert-row" },
+          createEl("span", { textContent: label }),
+          createEl("strong", { textContent: val })
+        )
+      )
+    );
+
+    lineAction.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(data.fullMsg);
+    copyAction.textContent = "คัดลอกข้อความ";
+    copyAction.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(data.fullMsg);
+        copyAction.textContent = "คัดลอกแล้ว!";
+      } catch (_) {
+        copyAction.textContent = "คัดลอกไม่สำเร็จ";
+      }
+      setTimeout(() => {
+        copyAction.textContent = "คัดลอกข้อความ";
+      }, 2200);
+    };
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeTopBtn.focus();
   }
 
   function buildBrandCompatibilityCards(group, flags, aebInfo, tiers) {
@@ -648,6 +789,38 @@
           });
           if (isDefault) radio.checked = true;
 
+          const priceText = formatKitPrice(kit.code, kit.priceTag);
+          const isCheckPriceBtn = priceText === "ทักเช็กราคา";
+          const priceEl = isCheckPriceBtn
+            ? createEl("button", {
+                type: "button",
+                className: "kit-price-tag kit-price-btn",
+                textContent: "ทักเช็กราคา",
+                title: "กดเพื่อดูรายละเอียดแจ้งเตือนและส่งเช็กราคาให้ช่าง",
+                onClick: (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
+                  radio.checked = true;
+                  optionLabel.classList.add("selected");
+                  selectedKitLabel = kitName;
+                  const fullMsg = refreshLineMessage();
+                  openPriceAlertModal({
+                    carLabel,
+                    engineCode,
+                    tierName: tier.name,
+                    reducer: kit.reducer,
+                    injector: kit.injector,
+                    code: kit.code,
+                    tankLabel: selectedTankLabel,
+                    addons: [...selectedAddons],
+                    fullMsg,
+                    triggerEl: priceEl
+                  });
+                }
+              })
+            : createEl("span", { className: "kit-price-tag", textContent: priceText });
+
           const optionLabel = createEl(
             "label",
             { className: "kit-option" + (isDefault ? " selected" : "") },
@@ -658,7 +831,7 @@
               createEl("strong", { textContent: `หม้อต้ม ${kit.reducer}` }),
               createEl("small", { textContent: `หัวฉีด ${kit.injector} · รหัส ${kit.code}` })
             ),
-            createEl("span", { className: "kit-price-tag", textContent: formatKitPrice(kit.code, kit.priceTag) })
+            priceEl
           );
 
           radio.addEventListener("change", () => {

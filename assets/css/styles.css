@@ -3716,3 +3716,189 @@ input[type="range"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Clickable "ทักเช็กราคา" Button & Alert Popup Modal */
+.kit-price-btn {
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--red-tint);
+  border: 1px solid var(--red-border);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.kit-price-btn:hover {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+  transform: translateY(-1px);
+}
+
+.kit-price-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.price-alert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(15, 17, 21, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.price-alert-modal.open {
+  display: flex;
+}
+
+@keyframes priceModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.price-alert-dialog {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: priceModalIn 0.18s ease;
+}
+
+.price-alert-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  background: var(--bg-silver);
+  border-bottom: 1px solid var(--border);
+}
+
+.price-alert-kicker {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 3px;
+}
+
+.price-alert-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.price-alert-close {
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-alert-close:hover {
+  background: var(--black);
+  color: #ffffff;
+  border-color: var(--black);
+}
+
+.price-alert-body {
+  padding: 18px 20px 20px;
+}
+
+.price-alert-notice {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.price-alert-summary {
+  background: var(--bg-silver);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.price-alert-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.price-alert-row span {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+.price-alert-row strong {
+  color: var(--ink);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.price-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price-alert-actions .btn-line {
+  flex: 1 1 210px;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .price-alert-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .price-alert-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
