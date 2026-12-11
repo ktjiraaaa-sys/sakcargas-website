@@ -353,6 +353,23 @@
     return "ทักเช็กราคา";
   }
 
+  function formatTankLabelForKit(label, isAebMp48) {
+    if (!isAebMp48 || !label) return label;
+    return label
+      .replace(" (+1,000 บาท · แนะนำ)", " (แนะนำ)")
+      .replace(" (+1,000 บาท)", "");
+  }
+
+  function formatTankHintForKit(hint, isAebMp48) {
+    if (!isAebMp48 || !hint) return hint;
+    return hint
+      .replace(" หรืออัปเกรดโดนัท 42 ลิตร (+1,000 บาท) จากชุดเริ่มต้นแคปซูล 58 ลิตร", " หรือเลือกโดนัท 42 ลิตร (รวมในชุดโปร AEB MP48 แล้ว)")
+      .replace("มาตรฐานเริ่มต้นถังแคปซูล 58 ลิตร · เลือกอัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)", "ชุดโปร AEB MP48 รวมถังโดนัทวาล์วใน 42 ลิตรแล้ว")
+      .replace("มาตรฐานเริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)", "ชุดโปร AEB MP48 รวมถังโดนัทวาล์วใน 42 ลิตรแล้ว")
+      .replace("เริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)", "ชุดโปร AEB MP48 รวมถังโดนัทวาล์วใน 42 ลิตรแล้ว")
+      .replace(" (+1,000 บาท)", "");
+  }
+
   /* Popup Alert Modal for "ทักเช็กราคา" */
   let priceModalEl = null;
   let priceModalLastTrigger = null;
@@ -715,6 +732,7 @@
 
     // Resolve per-model tank fitment before rendering engineering notes
     let selectedKitLabel = "";
+    let selectedKitCode = "";
     const tankInfo = typeof window.getCarTankOptions === "function"
       ? window.getCarTankOptions(brand, model, engine, flags)
       : { hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }] };
@@ -722,6 +740,28 @@
     let selectedTankLabel = tanks[0].label;
     const addons = Array.isArray(CFG.addons) ? CFG.addons : [];
     const selectedAddons = new Set();
+    let tankSelectorLabelEl = null;
+    let tankHintEl = null;
+    const tankPillBtns = [];
+
+    function syncTankUiForSelectedKit() {
+      const isAebMp48 = selectedKitCode === "AEB-MP48-STD";
+      if (tankSelectorLabelEl) {
+        tankSelectorLabelEl.textContent = isAebMp48
+          ? "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว · รวมใบวิศวกรรับรอง):"
+          : "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):";
+      }
+      if (tankHintEl && tankInfo.hint) {
+        tankHintEl.textContent = formatTankHintForKit(tankInfo.hint, isAebMp48);
+      }
+      tankPillBtns.forEach((btn) => {
+        btn.textContent = formatTankLabelForKit(btn.dataset.baseLabel, isAebMp48);
+        if (btn.classList.contains("active")) {
+          selectedTankLabel = btn.textContent;
+        }
+      });
+      refreshLineMessage();
+    }
 
     if (!tiers.length && tankInfo.hint) {
       notes.push("แนวทางถังแก๊สเบื้องต้น: " + tankInfo.hint);
@@ -781,7 +821,10 @@
         tier.list.forEach((kit, kIdx) => {
           const isDefault = tIdx === 0 && kIdx === 0;
           const kitName = `${tier.name} (หม้อต้ม ${kit.reducer} + หัวฉีด ${kit.injector})`;
-          if (isDefault) selectedKitLabel = kitName;
+          if (isDefault) {
+            selectedKitLabel = kitName;
+            selectedKitCode = kit.code;
+          }
 
           const radio = createEl("input", {
             type: "radio",
@@ -804,6 +847,8 @@
                   radio.checked = true;
                   optionLabel.classList.add("selected");
                   selectedKitLabel = kitName;
+                  selectedKitCode = kit.code;
+                  syncTankUiForSelectedKit();
                   const fullMsg = refreshLineMessage();
                   openPriceAlertModal({
                     carLabel,
@@ -838,7 +883,8 @@
             tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
             optionLabel.classList.add("selected");
             selectedKitLabel = kitName;
-            refreshLineMessage();
+            selectedKitCode = kit.code;
+            syncTankUiForSelectedKit();
           });
 
           listWrap.appendChild(optionLabel);
@@ -915,10 +961,12 @@
           onClick: () => {
             tankPillsWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
-            selectedTankLabel = t.label;
+            selectedTankLabel = btn.textContent;
             refreshLineMessage();
           }
         });
+        btn.dataset.baseLabel = t.label;
+        tankPillBtns.push(btn);
         tankPillsWrap.appendChild(btn);
       });
 
@@ -944,20 +992,23 @@
         });
       }
 
+      tankSelectorLabelEl = createEl("span", {
+        className: "tank-selector-label",
+        textContent: "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):"
+      });
+      tankHintEl = tankInfo.hint
+        ? createEl("p", {
+            className: "tank-selector-hint",
+            textContent: tankInfo.hint
+          })
+        : null;
+
       resultBox.appendChild(
         createEl(
           "div",
           { className: "tank-selector" },
-          createEl("span", {
-            className: "tank-selector-label",
-            textContent: "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):"
-          }),
-          tankInfo.hint
-            ? createEl("p", {
-                className: "tank-selector-hint",
-                textContent: tankInfo.hint
-              })
-            : null,
+          tankSelectorLabelEl,
+          tankHintEl,
           tankPillsWrap,
           addonPillsWrap
             ? createEl("span", {
@@ -969,6 +1020,7 @@
           addonPillsWrap
         )
       );
+      syncTankUiForSelectedKit();
     } else {
       selectedTankLabel = "";
     }
