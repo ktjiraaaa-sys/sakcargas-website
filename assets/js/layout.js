@@ -1,6 +1,6 @@
 /**
  * Shared Site Layout (Top Status Strip, Header, Mobile Drawer, Footer, Mobile Dock)
- * Single source of truth across all 7 pages of Sakcargas Autoservice.
+ * Single source of truth across all 8 pages of Sakcargas Autoservice.
  */
 (function () {
   "use strict";
@@ -152,6 +152,7 @@
               <a href="lpg.html#compare">ตารางเทียบ 3 แบรนด์แก๊ส (EG / KME / AEB)</a>
               <a href="contact.html#faq">คำถามที่พบบ่อย &amp; รีวิว Google 4.7 ★</a>
               <a href="contact.html#booking">จองคิวออนไลน์ Google Calendar</a>
+              <a href="privacy.html">นโยบายความเป็นส่วนตัว</a>
             </div>
 
             <div class="footer-col">
@@ -166,6 +167,7 @@
           <div class="footer-bottom">
             <span>© อู่ศักดิ์คาร์แก๊ส ออโต้เซอร์วิส · ${SITE.address}</span>
             <span>โทร ${SITE.phoneDisplay} · ${SITE.hours}</span>
+            <span><a href="privacy.html">นโยบายความเป็นส่วนตัว</a> · <a href="privacy.html#data-deletion">ขอลบข้อมูล</a></span>
           </div>
         </div>
       </footer>
