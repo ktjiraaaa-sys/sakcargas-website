@@ -3496,8 +3496,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           list: [
             {
               code: "EG-A32-RAIL",
-              reducer: "Tomasetto (อิตาลี)",
-              injector: "หัวฉีด EG Rail (มาตรฐาน ดูแลง่าย)"
+              priceTag: "24,000.-",
+              reducer: "Tomasetto AT09 NORDIC (อิตาลี · 170 แรงม้า)",
+              injector: "รางหัวฉีด Rail / EG Rail (มาตรฐาน · ถังแคปซูล 58 ลิตร)"
             },
             {
               code: "EG-A32-EG2000",
@@ -3514,9 +3515,15 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           sub: "กล่องอะลูมิเนียม 48 พิน กันความชื้น ชิป 128 MHz เชื่อมต่อ OBD ปรับจูนเรียลไทม์",
           list: [
             {
+              code: "EG-A48-RAIL",
+              priceTag: "26,000.-",
+              reducer: "Tomasetto AT09 NORDIC (อิตาลี · 170 แรงม้า)",
+              injector: "รางหัวฉีด Rail (มาตรฐาน · ถังแคปซูล 58 ลิตร)"
+            },
+            {
               code: "EG-A48-4",
               reducer: "MAGIC (รองรับ 250–350 แรงม้า)",
-              injector: "หัวฉีด EG2000"
+              injector: "หัวฉีด EG2000 (แม่นยำสูง)"
             }
           ]
         },
@@ -3543,8 +3550,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           list: [
             {
               code: "KME-ECO-AT09",
+              priceTag: "23,000.-",
               reducer: "Tomasetto AT09 NORDIC (170 แรงม้า)",
-              injector: "ราง Rail IG1 / Valtek Type 30 / หัวฉีด Dawon"
+              injector: "รางหัวฉีด Rail (ถังแคปซูล 58 ลิตร · อัปเกรด Valtek / Dawon ได้)"
             },
             {
               code: "KME-ECO-S6",
@@ -3562,8 +3570,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           list: [
             {
               code: "KME-OBD-AT09",
+              priceTag: "24,000.-",
               reducer: "Tomasetto AT09 NORDIC (170 แรงม้า)",
-              injector: "ราง Rail IG1 / Valtek Type 30 / หัวฉีด Dawon"
+              injector: "รางหัวฉีด Rail (ถังแคปซูล 58 ลิตร · อัปเกรด Valtek / Dawon ได้)"
             },
             {
               code: "KME-OBD-S6",
@@ -3581,8 +3590,9 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           list: [
             {
               code: "KME-EXP4-AT09",
-              reducer: "Tomasetto AT09 NORDIC / NORDIC XP",
-              injector: "หัวฉีดเดี่ยว Dawon / ราง Valtek Type 30"
+              priceTag: "25,000.-",
+              reducer: "Tomasetto AT09 NORDIC (170 แรงม้า)",
+              injector: "รางหัวฉีด Rail (ถังแคปซูล 58 ลิตร · อัปเกรด XP / Dawon ได้)"
             },
             {
               code: "KME-EXP4-S6",
