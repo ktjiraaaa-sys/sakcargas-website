@@ -3995,3 +3995,34 @@ input[type="range"] {
   font-size: 0.85rem;
   font-weight: 500;
 }
+
+.aeb-mp6c-card {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.aeb-mp6c-card .hardware-stage {
+  aspect-ratio: auto;
+  min-height: 240px;
+  padding: 42px 20px 18px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+}
+
+.aeb-mp6c-card .hardware-stage img {
+  max-height: 230px;
+}
+
+@media (max-width: 780px) {
+  .aeb-mp6c-card {
+    grid-template-columns: 1fr;
+  }
+
+  .aeb-mp6c-card .hardware-stage {
+    min-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

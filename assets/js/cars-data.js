@@ -3898,7 +3898,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           brand: "AEB",
           name: "AEB MP6C (5–6 สูบ · อิตาลี)",
           badge: "สำหรับเครื่อง 6 สูบ · ประกันกล่อง ECU 2 ปี",
-          img: "assets/img/aeb-ecu-mp6c.png",
+          img: "assets/img/aeb-ecu-mp6c-upright.png?v=50",
           sub: "กล่องแท้ AEB อิตาลี 60 พิน สำหรับเครื่องยนต์ 5–6 สูบ หัวฉีดท่อไอดี จับคู่หม้อต้ม Tomasetto AT09 NORDIC XP และรางหัวฉีด Rail / Valtek ดูแลง่ายอะไหล่หาง่าย",
           list: [
             {
