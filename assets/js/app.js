@@ -746,21 +746,41 @@
     let selectedKitCode = "";
     const tankInfo = typeof window.getCarTankOptions === "function"
       ? window.getCarTankOptions(brand, model, engine, flags)
-      : { hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }] };
+      : { underbodyRequired: false, hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)", underbody: false }] };
     const tanks = tankInfo.tanks;
     let selectedTankLabel = tanks[0].label;
+    let selectedTankIsUnderbody = Boolean(tanks[0] && tanks[0].underbody);
     const addons = Array.isArray(CFG.addons) ? CFG.addons : [];
     const selectedAddons = new Set();
     let tankSelectorLabelEl = null;
     let tankHintEl = null;
+    let underbodyGuardBtn = null;
+    let underbodyGuardLabel = "";
     const tankPillBtns = [];
+
+    function syncUnderbodyGuardAddon() {
+      if (underbodyGuardLabel) {
+        if (selectedTankIsUnderbody) {
+          selectedAddons.add(underbodyGuardLabel);
+        } else {
+          selectedAddons.delete(underbodyGuardLabel);
+        }
+      }
+      if (underbodyGuardBtn) {
+        underbodyGuardBtn.hidden = !selectedTankIsUnderbody;
+      }
+    }
 
     function syncTankUiForSelectedKit() {
       const isAebMp48 = selectedKitCode === "AEB-MP48-STD";
       if (tankSelectorLabelEl) {
-        tankSelectorLabelEl.textContent = isAebMp48
-          ? "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว · รวมใบวิศวกรรับรอง):"
-          : "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):";
+        if (tankInfo.underbodyRequired) {
+          tankSelectorLabelEl.textContent = "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (รุ่นนี้ติดตั้งถังใต้ท้อง · บังคับการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · รวมใบวิศวกรรับรอง):";
+        } else {
+          tankSelectorLabelEl.textContent = isAebMp48
+            ? "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว · รวมใบวิศวกรรับรอง):"
+            : "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):";
+        }
       }
       if (tankHintEl && tankInfo.hint) {
         tankHintEl.textContent = formatTankHintForKit(tankInfo.hint, isAebMp48);
@@ -774,6 +794,9 @@
       refreshLineMessage();
     }
 
+    if (tankInfo.underbodyRequired) {
+      notes.push("การติดตั้งถังใต้ท้อง (บังคับ +2,000 บาท): รุ่นนี้ติดตั้งถังใต้ท้องรถ จำเป็นต้องใส่การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท · ระบบล็อกเลือกบังคับให้แล้ว) เพื่อความปลอดภัยและผ่านเกณฑ์ขนส่ง");
+    }
     if (!tiers.length && tankInfo.hint) {
       notes.push("แนวทางถังแก๊สเบื้องต้น: " + tankInfo.hint);
     }
@@ -973,10 +996,13 @@
             tankPillsWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
             btn.classList.add("active");
             selectedTankLabel = btn.textContent;
+            selectedTankIsUnderbody = Boolean(t.underbody);
+            syncUnderbodyGuardAddon();
             refreshLineMessage();
           }
         });
         btn.dataset.baseLabel = t.label;
+        btn.dataset.underbody = t.underbody ? "1" : "0";
         tankPillBtns.push(btn);
         tankPillsWrap.appendChild(btn);
       });
@@ -984,6 +1010,21 @@
       const addonPillsWrap = addons.length ? createEl("div", { className: "tank-pills" }) : null;
       if (addonPillsWrap) {
         addons.forEach((a) => {
+          if (a.id === "underbody_guard") {
+            underbodyGuardLabel = a.label;
+            underbodyGuardBtn = createEl("button", {
+              type: "button",
+              className: "chip-btn active chip-fuel-req",
+              textContent: "การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท · บังคับเมื่อติดใต้ท้อง)",
+              title: "บังคับติดตั้งเมื่อวางถังใต้ท้องรถ เพื่อความปลอดภัยและผ่านเกณฑ์ขนส่ง",
+              onClick: () => {}
+            });
+            underbodyGuardBtn.disabled = true;
+            underbodyGuardBtn.setAttribute("aria-disabled", "true");
+            underbodyGuardBtn.hidden = !selectedTankIsUnderbody;
+            addonPillsWrap.appendChild(underbodyGuardBtn);
+            return;
+          }
           const isFuelReset = a.id === "fuel_gauge_reset";
           const isReq = isFuelReset && fuelResetInfo && fuelResetInfo.status === "required";
           const isCheck = isFuelReset && fuelResetInfo && fuelResetInfo.status === "check";
@@ -1048,6 +1089,7 @@
           addonPillsWrap
         )
       );
+      syncUnderbodyGuardAddon();
       syncTankUiForSelectedKit();
     } else {
       selectedTankLabel = "";
