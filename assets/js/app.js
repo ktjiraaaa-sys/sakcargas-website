@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sakcargas Autoservice — Frontend Application Logic
    1. Live Bangkok Open/Closed Status Pill
-   2. Instant Car Search (Thai & English aliases) + 414-Car LPG Kit Finder
+   2. Instant Car Search (Thai & English aliases) + 416-Car LPG Kit Finder
    3. Interactive LPG Fuel Savings Estimator
    4. Portfolio Gallery Category Filter & Prev/Next Lightbox Modal
    5. Mobile Menu & Scroll-Spy Active Nav Highlighting
@@ -73,7 +73,7 @@
   updateShopStatus();
 
   /* ------------------------------------------------------------------------
-     2. Interactive Car LPG Kit Finder (414 Models + Thai/English Quick Search)
+     2. Interactive Car LPG Kit Finder (416 Models + Thai/English Quick Search)
      ------------------------------------------------------------------------ */
   const brandSel = $("car-brand");
   const modelSel = $("car-model");
@@ -192,7 +192,7 @@
     "LX470": "แอลเอ็กซ์470"
   };
 
-  // Build flat search index across all 414 entries
+  // Build flat search index across all 416 entries
   const flatCarIndex = [];
   Object.entries(ALL_CARS).forEach(([brand, list]) => {
     list.forEach((car, idx) => {

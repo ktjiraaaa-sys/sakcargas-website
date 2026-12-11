@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (414 Models)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (416 Models)
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
@@ -3741,8 +3741,17 @@ const OTHER_CARS = {
     ],
     [
       "RX300",
-      "3.0 V6 (XU10 / XU30)",
-      "1998–2006",
+      "3.0 V6 (XU10)",
+      "1998–2003",
+      "M6",
+      "1MZ-FE",
+      220,
+      "v"
+    ],
+    [
+      "RX300",
+      "3.0 V6 (XU30)",
+      "2003–2006",
       "M6",
       "1MZ-FE",
       220,
@@ -3768,8 +3777,17 @@ const OTHER_CARS = {
     ],
     [
       "RX350",
-      "3.5 V6 (XU30 / AL10)",
-      "2006–2015",
+      "3.5 V6 (XU30)",
+      "2006–2009",
+      "M6",
+      "2GR-FE",
+      277,
+      "c"
+    ],
+    [
+      "RX350",
+      "3.5 V6 (AL10)",
+      "2009–2015",
       "M6",
       "2GR-FE",
       277,
@@ -4655,11 +4673,11 @@ window.CAR_TANK_PROFILE_MAP = {
   "UX250h / UX300h": "CROSSOVER_NOWELL",
   "NX200t / NX300": "SUV_WELL",
   "NX300h": "SUV_WELL",
-  "NX350h": "SUV_WELL",
+  "NX350h": "CROSSOVER_NOWELL",
   "RX270": "SUV_WELL",
   "RX300": "SUV_WELL",
   "RX200t / RX300": "SUV_WELL",
-  "RX330": "SUV_WELL",
+  "RX330": "PPV_LARGE_MPV_UNDER",
   "RX350": "SUV_WELL",
   "RX350h": "SUV_WELL",
   "LM300h": "PPV_LARGE_MPV_UNDER",
@@ -4668,12 +4686,26 @@ window.CAR_TANK_PROFILE_MAP = {
 };
 
 window.getCarTankOptions = function (brand, model, engine, flags) {
-  const profileId = window.CAR_TANK_PROFILE_MAP[model] || "COMPACT_SEDAN";
+  const b = String(brand || "");
+  const m = String(model || "");
+  const e = String(engine || "");
+  let profileId = window.CAR_TANK_PROFILE_MAP[m] || "COMPACT_SEDAN";
+  if (
+    (b === "Toyota" && m === "Harrier" && /XU30/i.test(e)) ||
+    (b === "Lexus" && /^(RX300|RX330|RX350)$/.test(m) && /XU30/i.test(e))
+  ) {
+    profileId = "PPV_LARGE_MPV_UNDER";
+  }
   const profile = window.TANK_PROFILES[profileId] || window.TANK_PROFILES.COMPACT_SEDAN;
   const isHybrid = String(flags || "").includes("h");
-  const hint = isHybrid
+  let hint = isHybrid
     ? profile.hint + " · รุ่นไฮบริดช่างตรวจตำแหน่งแบตเตอรี่ท้ายรถหน้างานก่อนยืนยันขนาดถัง"
     : profile.hint;
+  if (b === "Lexus" && /^(IS300h|GS300h)$/.test(m)) {
+    hint += " · แบตฯ ไฮบริดวางตั้งหลังพนักพิงเบาะหลัง แนะนำถังโดนัทวาล์วในหลุมยางอะไหล่แทนแคปซูล";
+  } else if (b === "Lexus" && /^(LM300h|LM350h)$/.test(m)) {
+    hint += " · รุ่น E-Four มีมอเตอร์ไฟฟ้าหลัง ช่างวัดระยะใต้ท้องหน้างานเพื่อเลือกขนาดถังโดนัทวาล์วนอก 42–54 ลิตรให้พ้นมอเตอร์หลัง";
+  }
   const tanks = profile.tanks.map(function (t) {
     return { id: t.id, label: t.label, underbody: Boolean(t.underbody) };
   });
@@ -4736,7 +4768,7 @@ window.getCarFuelResetInfo = function (brand, model, engine, yearsStr, group, fl
       m === "Prius" ||
       m === "Prius c" ||
       (m === "Camry" && (start >= 2018 || f.includes("h"))) ||
-      (m === "Harrier" && start >= 2013) ||
+      (m === "Harrier" && start >= 2003) ||
       f.includes("h");
 
     if (isNewOrHybridToyota) {
@@ -4750,9 +4782,16 @@ window.getCarFuelResetInfo = function (brand, model, engine, yearsStr, group, fl
   }
 
   if (b === "Lexus") {
+    if (m === "IS200" || /^(RX300|RX330|RX350)$/.test(m)) {
+      return {
+        status: "check",
+        autoSelect: false,
+        badge: "เช็กหน้างาน · พบเข็มตกบ่อย",
+        note: "ตระกูล Lexus IS200 / RX300 / RX330 / RX350 มีรายชื่อพบอาการเข็มน้ำมันตกขณะวิ่งแก๊สบ่อย ช่างตรวจหน้างานเพื่อพิจารณาติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · STAG FLE-JC / FLE-P) และควรมีน้ำมันติดถังเกิน 1/4–ครึ่งถังเสมอ"
+      };
+    }
     const isLexusCheck =
-      m === "IS200" ||
-      /^(RX300|RX350|RX200t)/.test(m) ||
+      /^RX200t/.test(m) ||
       start >= 2006 ||
       f.includes("h") ||
       g === "DI6" ||
@@ -4763,7 +4802,7 @@ window.getCarFuelResetInfo = function (brand, model, engine, yearsStr, group, fl
         status: "check",
         autoSelect: false,
         badge: "เช็กหน้างานตามโฉม",
-        note: "Lexus รุ่นปีใหม่ ไฮบริด หรือตระกูล IS200 / RX300 / RX350 ที่มีหน้าจอคำนวณ Range (DTE) อาจมีอาการเข็มหรือระยะทางน้ำมันลดขณะวิ่งแก๊ส ช่างตรวจหน้างานเพื่อเลือกติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · เช่น STAG FLE-JC / FLE-JC3) หรือตั้งค่ารีเซ็ตตามรุ่นรถ และควรมีน้ำมันติดถังเกิน 1/4–ครึ่งถังเสมอ"
+        note: "Lexus รุ่นปีใหม่และไฮบริดที่มีหน้าจอคำนวณ Range (DTE) อาจมีอาการเข็มหรือระยะทางน้ำมันลดขณะวิ่งแก๊ส ช่างตรวจหน้างานเพื่อเลือกติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · เช่น STAG FLE-JC / FLE-JC3) หรือตั้งค่ารีเซ็ตตามรุ่นรถ และควรมีน้ำมันติดถังเกิน 1/4–ครึ่งถังเสมอ"
       };
     }
   }
