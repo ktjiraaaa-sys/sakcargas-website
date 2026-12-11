@@ -534,7 +534,7 @@
     }
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
     if (isAebEligible) {
-      notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · เปลี่ยนขนาดถังหรือติดถังใต้ท้อง +2,000 บาท สอบถามช่างได้ครับ)");
+      notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท สอบถามช่างได้ครับ)");
       if (/2\.[2-9]|2\.4|2\.7/.test(engine) || hp >= 150) {
         notes.push("เครื่องยนต์ 2.2–2.7 ลิตร (ใกล้เพดานหม้อต้ม AT09 NORDIC 170 แรงม้า) ชุดเริ่มต้น AEB MP48 ใช้ขับใช้งานทั่วไปได้ หากบรรทุกหนักหรือวิ่งทางไกลความเร็วสูง แนะนำเลือก EuropeGAS หรือ KME เพื่อจ่ายแก๊สเผื่อรอบสูงครับ");
       }
@@ -554,9 +554,11 @@
     let selectedKitLabel = "";
     const tankInfo = typeof window.getCarTankOptions === "function"
       ? window.getCarTankOptions(brand, model, engine, flags)
-      : { hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" }] };
+      : { hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }] };
     const tanks = tankInfo.tanks;
     let selectedTankLabel = tanks[0].label;
+    const addons = Array.isArray(CFG.addons) ? CFG.addons : [];
+    const selectedAddons = new Set();
 
     if (!tiers.length && tankInfo.hint) {
       notes.push("แนวทางถังแก๊สเบื้องต้น: " + tankInfo.hint);
@@ -581,7 +583,8 @@
       const actionText = flags.includes("n") ? "สนใจเปลี่ยน CNG เป็น LPG" : "สนใจเช็กราคาติดแก๊ส LPG";
       const kitPart = selectedKitLabel ? ` · ชุด ${selectedKitLabel}` : "";
       const tankPart = selectedTankLabel ? ` · ${selectedTankLabel}` : "";
-      const fullMsg = `${actionText} รถ ${carLabel} [รหัสเครื่อง ${engineCode}]${kitPart}${tankPart}`;
+      const addonPart = selectedAddons.size ? ` · อุปกรณ์เสริม: ${[...selectedAddons].join(", ")}` : "";
+      const fullMsg = `${actionText} รถ ${carLabel} [รหัสเครื่อง ${engineCode}]${kitPart}${tankPart}${addonPart}`;
       msgStrong.textContent = fullMsg;
       lineBtn.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(fullMsg);
       return fullMsg;
@@ -724,13 +727,35 @@
         tankPillsWrap.appendChild(btn);
       });
 
+      const addonPillsWrap = addons.length ? createEl("div", { className: "tank-pills" }) : null;
+      if (addonPillsWrap) {
+        addons.forEach((a) => {
+          const abtn = createEl("button", {
+            type: "button",
+            className: "chip-btn",
+            textContent: a.label,
+            onClick: () => {
+              if (selectedAddons.has(a.label)) {
+                selectedAddons.delete(a.label);
+                abtn.classList.remove("active");
+              } else {
+                selectedAddons.add(a.label);
+                abtn.classList.add("active");
+              }
+              refreshLineMessage();
+            }
+          });
+          addonPillsWrap.appendChild(abtn);
+        });
+      }
+
       resultBox.appendChild(
         createEl(
           "div",
           { className: "tank-selector" },
           createEl("span", {
             className: "tank-selector-label",
-            textContent: "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ทุกชุดรวมใบวิศวกรรับรอง):"
+            textContent: "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):"
           }),
           tankInfo.hint
             ? createEl("p", {
@@ -738,7 +763,15 @@
                 textContent: tankInfo.hint
               })
             : null,
-          tankPillsWrap
+          tankPillsWrap,
+          addonPillsWrap
+            ? createEl("span", {
+                className: "tank-selector-label",
+                style: "margin-top: 12px;",
+                textContent: "อุปกรณ์เสริมเพิ่มเติม (เลือกเพิ่มได้):"
+              })
+            : null,
+          addonPillsWrap
         )
       );
     } else {

@@ -17,11 +17,16 @@ window.SAKCARGAS_CONFIG = {
   phone: "0825389389",
   phoneDisplay: "082-538-9389",
   tanks: [
-    { id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" },
+    { id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" },
     { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร" },
-    { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร" },
+    { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)" },
+    { id: "donut_in_54", label: "ถังโดนัทวาล์วใน 54 ลิตร (+2,000 บาท)" },
     { id: "donut_in_65_72", label: "ถังโดนัทวาล์วใน 65–72 ลิตร" },
-    { id: "donut_out", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) + การ์ดกันถัง (+2,000 บาท)" }
+    { id: "donut_out", label: "ถังโดนัทวาล์วนอก (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท)" }
+  ],
+  addons: [
+    { id: "fuel_pump_cut", label: "ตัวตัดปั๊มติ๊ก (+1,000 บาท)" },
+    { id: "fuel_gauge_reset", label: "ตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท)" }
   ]
 };
 
@@ -3353,7 +3358,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS AVANCE 32 - 4 สูบ",
-          badge: "ประกัน ECU 2 ปี · อุปกรณ์อื่น 1 ปี",
+          badge: "ประกัน ECU 2 ปี · อุปกรณ์อื่น 1 ปี · ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance32-clean.png?v=15",
           sub: "กล่อง 32 พิน คำนวณไว มีโหมดฉีดน้ำมันช่วยรอบสูง คุ้มค่าดูแลง่าย",
           list: [
@@ -3372,7 +3377,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 - 4 สูบ",
-          badge: "OBD · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม 48 พิน กันความชื้น ชิป 128 MHz เชื่อมต่อ OBD ปรับจูนเรียลไทม์",
           list: [
@@ -3386,7 +3391,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ",
-          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมรุ่นท็อป มี OBD พร้อมระบบปรับองศาไฟจุดระเบิด (TAP) ฝังในตัวกล่อง",
           list: [
@@ -3400,7 +3405,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET ECO",
-          badge: "ชุดคุ้มค่า 4 สูบ · ประกัน 1 ปี",
+          badge: "ชุดคุ้มค่า 4 สูบ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-eco.jpg",
           sub: "กล่องแท้ KME โปแลนด์ ตั้งค่าอัตโนมัติแม่นยำ เหมาะกับรถบ้านและรถวิ่งประจำ",
           list: [
@@ -3418,8 +3423,27 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         },
         {
           brand: "KME",
+          name: "KME NEVO-SKY JET OBD (4 สูบ มี OBD)",
+          badge: "OBD อัตโนมัติ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
+          img: "assets/img/kme-ecu-jet-obd.jpg",
+          sub: "กล่องแท้ KME โปแลนด์ เชื่อมต่อพอร์ต OBD ปรับจูนการจ่ายแก๊สอัตโนมัติตามค่ากล่องน้ำมันแบบเรียลไทม์ พร้อมระบบ SKY Expert",
+          list: [
+            {
+              code: "KME-OBD-AT09",
+              reducer: "Tomasetto AT09 NORDIC (170 แรงม้า)",
+              injector: "ราง Rail IG1 / Valtek Type 30 / หัวฉีด Dawon"
+            },
+            {
+              code: "KME-OBD-S6",
+              reducer: "KME SILVER S6 (217 แรงม้า)",
+              injector: "หัวฉีดเดี่ยว Dawon / ราง Valtek Type 30"
+            }
+          ]
+        },
+        {
+          brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (4 สูบ)",
-          badge: "จูนละเอียด + SKY Expert · ประกัน 1 ปี",
+          badge: "จูนละเอียด + SKY Expert · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core เกรดโปร พร้อมระบบช่วยวิเคราะห์งานจูน SKY Expert และแผนที่จูน 3 มิติ",
           list: [
@@ -3461,7 +3485,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 - 4 สูบ",
-          badge: "OBD · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมมี OBD จับคู่หม้อต้ม MAGIC แรงม้าสูง จ่ายแก๊สอิ่มไม่ตกตอนเร่งแซง",
           list: [
@@ -3475,7 +3499,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ",
-          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "มีทั้ง OBD และระบบปรับองศาไฟจุดระเบิด (TAP) ในตัว ออกตัวพุ่งและลดความร้อนบ่าวาล์ว",
           list: [
@@ -3489,7 +3513,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS AVANCE 32 - 4 สูบ (อัปเกรดหม้อต้ม)",
-          badge: "ประกัน ECU 2 ปี · อุปกรณ์อื่น 1 ปี",
+          badge: "ประกัน ECU 2 ปี · อุปกรณ์อื่น 1 ปี · ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance32-clean.png?v=15",
           sub: "ใช้กล่อง Avance 32 คู่หม้อต้มรุ่นรองรับแรงม้าเกิน 170 ม้า เพื่อให้จ่ายแก๊สทันกำลังเครื่อง",
           list: [
@@ -3503,7 +3527,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET ECO (หม้อต้มใหญ่)",
-          badge: "4 สูบ 2.3–2.5 ลิตร · ประกัน 1 ปี",
+          badge: "4 สูบ 2.3–2.5 ลิตร · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-eco.jpg",
           sub: "จับคู่หม้อต้มแรงดันสูง 217–245 แรงม้า รองรับรถเครื่องใหญ่หรือรถครอบครัว 2.4–2.5 ได้สบาย",
           list: [
@@ -3521,8 +3545,27 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         },
         {
           brand: "KME",
+          name: "KME NEVO-SKY JET OBD (4 สูบ มี OBD · หม้อต้มใหญ่)",
+          badge: "OBD 2.3–2.7 ลิตร · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
+          img: "assets/img/kme-ecu-jet-obd.jpg",
+          sub: "กล่องแท้ KME มีระบบ OBD ปรับจูนอัตโนมัติ คู่หม้อต้มแรงดันสูง 217–245 แรงม้าสำหรับรถเครื่องใหญ่ 4 สูบ",
+          list: [
+            {
+              code: "KME-OBDH-XP",
+              reducer: "Tomasetto AT09 NORDIC XP (245 แรงม้า)",
+              injector: "ราง Valtek Type 30 BFC / หัวฉีดเดี่ยว Dawon"
+            },
+            {
+              code: "KME-OBDH-S8",
+              reducer: "KME SILVER S6 / S8 (217–245 แรงม้า)",
+              injector: "ราง Valtek Type 30 BFC / หัวฉีดเดี่ยว Dawon"
+            }
+          ]
+        },
+        {
+          brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (หม้อต้มใหญ่)",
-          badge: "จูนละเอียด · ประกัน 1 ปี",
+          badge: "จูนละเอียด · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core จูนละเอียดพร้อมระบบวิเคราะห์ SKY Expert คู่หม้อต้มรองรับแรงม้าสูง",
           list: [
@@ -3540,7 +3583,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS AVANCE DUAL JET 48 - 4 สูบ",
-          badge: "หัวฉีดคู่ 8 หัว · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "หัวฉีดคู่ 8 หัว · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม 48 พิน ตรงรุ่นระบบหัวฉีดน้ำมัน 8 หัวที่ท่อไอดี (Dualjet / Dual Injector) อ่านสัญญาณได้ครบไม่รวน",
           list: [
@@ -3554,7 +3597,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ (คู่ชุดตัดหัวฉีดรอง)",
-          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "มีระบบ OBD และปรับองศาไฟจุดระเบิด (TAP) พร้อมชุดรองรับการตัดต่อหัวฉีดน้ำมัน 8 หัว",
           list: [
@@ -3568,7 +3611,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (รองรับหัวฉีดคู่ 8 หัวท่อไอดี)",
-          badge: "ตั้งค่าหัวฉีดคู่ได้ · ประกัน 1 ปี",
+          badge: "ตั้งค่าหัวฉีดคู่ได้ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core เกรดโปร รองรับการจำลองและตัดต่อสัญญาณหัวฉีดคู่ 8 หัวในเครื่อง HR16DE / K12M",
           list: [
@@ -3586,7 +3629,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 - 4 สูบ",
-          badge: "OBD เทอร์โบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD เทอร์โบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียมความเร็วสูง 128 MHz พร้อม OBD และหม้อต้ม MAGIC แรงดันนิ่งรองรับบูสต์เทอร์โบ",
           list: [
@@ -3600,7 +3643,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ",
-          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "OBD + TAP · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "เหมาะกับเครื่องเทอร์โบหัวฉีดท่อไอดี มี OBD + ปรับองศาไฟจุดระเบิด (TAP) และฉีดน้ำมันช่วยรอบสูง",
           list: [
@@ -3614,7 +3657,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (3–4 สูบ เทอร์โบ)",
-          badge: "รองรับเทอร์โบ · ประกัน 1 ปี",
+          badge: "รองรับเทอร์โบ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่องประมวลผลความเร็วสูงพร้อมแผนที่ชดเชยแรงดันและบูสต์เทอร์โบ",
           list: [
@@ -3632,7 +3675,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 - 4 สูบ (โหมดไฮบริด OBD)",
-          badge: "ไฮบริด · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "ไฮบริด · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "ชิปประมวลผลไว 128 MHz จับจังหวะติด–ดับของเครื่องยนต์ไฮบริด (Start-Stop) ได้ต่อเนื่องไม่สะดุด",
           list: [
@@ -3646,7 +3689,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG SUPERIOR 48 - 4 สูบ (OBD + TAP ไฮบริด)",
-          badge: "ไฮบริด · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "ไฮบริด · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-superior48-clean.png?v=15",
           sub: "จูน OBD อัตโนมัติตลอดเวลาพร้อมระบบปรับองศาไฟจุดระเบิด (TAP) ช่วยถนอมวาล์วเครื่อง Atkinson",
           list: [
@@ -3660,7 +3703,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (4 สูบ · โหมดไฮบริด Start-Stop)",
-          badge: "โหมดไฮบริด · ประกัน 1 ปี",
+          badge: "โหมดไฮบริด · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "รองรับโหมดเครื่องยนต์ดับ–ติดอัตโนมัติในรถไฮบริด ตัดเข้าแก๊สได้รวดเร็วตั้งแต่อุ่นเครื่อง",
           list: [
@@ -3678,7 +3721,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 - 6 สูบ",
-          badge: "6 สูบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "6 สูบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Avance 48.6 รองรับเซนเซอร์ออกซิเจน 2 ฝั่งสูบวี พร้อม OBD ปรับจูนอัตโนมัติ",
           list: [
@@ -3692,7 +3735,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (รุ่น 6 สูบ)",
-          badge: "สำหรับเครื่อง 6 สูบ · ประกัน 1 ปี",
+          badge: "สำหรับเครื่อง 6 สูบ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง KME รองรับสูงสุด 8 สูบ จับคู่หม้อต้ม 330–370 แรงม้า จ่ายแก๊สพอเพียงทั้ง 2 ฝั่งสูบ",
           list: [
@@ -3715,7 +3758,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "EuropeGAS",
           name: "EuropeGAS EG AVANCE 48 - 8 สูบ",
-          badge: "8 สูบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี",
+          badge: "8 สูบ · ประกัน ECU 5 ปี / อุปกรณ์อื่น 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/eg-ecu-avance48-clean.png?v=15",
           sub: "กล่องอะลูมิเนียม EG Avance 48.8 รองรับเครื่องยนต์ 8 สูบ พร้อมระบบ OBD ปรับจูนอัตโนมัติ 2 ฝั่งสูบ",
           list: [
@@ -3729,7 +3772,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY JET EXPERT (รุ่น 8 สูบ)",
-          badge: "สำหรับเครื่อง V8 · ประกัน 1 ปี",
+          badge: "สำหรับเครื่อง V8 · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-jet-expert.jpg?v=38",
           sub: "กล่อง Dual-Core รองรับเครื่อง V8 เต็มระบบ พร้อมหม้อต้ม 370–408 แรงม้า",
           list: [
@@ -3747,7 +3790,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY DIRECT (3–4 สูบ ฉีดตรง)",
-          badge: "ฉีดตรง GDI · เช็กรหัสเครื่อง",
+          badge: "ฉีดตรง GDI · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-direct.jpg",
           sub: "กล่องเฉพาะทางสำหรับเครื่องเบนซินฉีดตรง (GDI โซลีนอยด์) พร้อมจำลองสัญญาณแรงดันในตัว ช่างเช็กรหัสเครื่องจริงก่อนรับงาน",
           list: [
@@ -3765,7 +3808,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY DUAL (หัวฉีดคู่ D-4S)",
-          badge: "ระบบหัวฉีดคู่ · เช็กรหัสเครื่อง",
+          badge: "ระบบหัวฉีดคู่ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-dual.jpg",
           sub: "กล่อง KME NEVO-SKY DUAL สำหรับเครื่องที่มีทั้งหัวฉีดตรงและหัวฉีดท่อไอดีร่วมกัน ช่างเช็กรหัสเครื่องจริงก่อนรับงาน",
           list: [
@@ -3783,7 +3826,7 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
         {
           brand: "KME",
           name: "KME NEVO-SKY DIRECT (6–8 สูบ ฉีดตรง)",
-          badge: "ฉีดตรงเครื่องใหญ่ · เช็กรหัสเครื่อง",
+          badge: "ฉีดตรงเครื่องใหญ่ · ประกันอุปกรณ์ 2 ปี / ติดตั้ง 1 ปี",
           img: "assets/img/kme-ecu-direct.jpg",
           sub: "กล่อง KME NEVO-SKY DIRECT รุ่น 6–8 สูบ คู่หม้อต้มกำลังสูง ช่างเช็กรหัสเครื่องจริงก่อนรับงาน",
           list: [
@@ -3803,93 +3846,96 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
 
 window.TANK_PROFILES = {
   ECO_TINY: {
-    hint: "หลุมยางอะไหล่ตื้น–แคบ แนะนำถังโดนัทวาล์วใน 38–42 ลิตร (มอก. 370-2552 · ช่างวัดหลุมจริงหน้างานให้ปิดฝาท้ายเรียบสนิท)",
+    hint: "หลุมยางอะไหล่ตื้น–แคบ แนะนำถังโดนัทวาล์วใน 38 ลิตร หรืออัปเกรดโดนัท 42 ลิตร (+1,000 บาท) จากชุดเริ่มต้นแคปซูล 58 ลิตร",
     tanks: [
       { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร (แนะนำ)" },
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร" },
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)" },
       { id: "capsule_42", label: "ถังแคปซูล 42 ลิตร" }
     ]
   },
   SUBCOMPACT: {
-    hint: "หลุมยางอะไหล่พอดีถังโดนัทวาล์วใน 38–42 ลิตร (มอก. 370-2552) ปิดแผ่นท้ายเรียบ หรือเลือกถังแคปซูล 42–58 ลิตร",
+    hint: "มาตรฐานเริ่มต้นถังแคปซูล 58 ลิตร · เลือกอัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท) ปิดแผ่นท้ายเรียบ",
     tanks: [
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (แนะนำ)" },
-      { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร" },
-      { id: "capsule_42_58", label: "ถังแคปซูล 42–58 ลิตร" }
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท · แนะนำ)" },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" },
+      { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร" }
     ]
   },
   COMPACT_SEDAN: {
-    hint: "เก๋งขนาดกลางใส่ถังโดนัทวาล์วในได้ 42 ลิตร (ปิดแผ่นท้ายเรียบตามความลึกหลุมแต่ละโฉมปี) หรือถังแคปซูล 42–58 ลิตร",
+    hint: "มาตรฐานเริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท) หรือ 54 ลิตร (+2,000 บาท ตามความลึกหลุมแต่ละโฉม)",
     tanks: [
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (แนะนำ)" },
-      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" },
-      { id: "capsule_42", label: "ถังแคปซูล 42 ลิตร" }
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท · แนะนำ)" },
+      { id: "donut_in_54", label: "ถังโดนัทวาล์วใน 54 ลิตร (+2,000 บาท)" },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }
     ]
   },
   MID_LARGE_SEDAN: {
-    hint: "หลุมยางอะไหล่กว้างและลึก ใส่ถังโดนัทวาล์วใน 42 ลิตร หรือ 65–72 ลิตร (เช็กความลึกหลุมหน้างาน) หรือถังแคปซูล 58–75 ลิตร",
+    hint: "หลุมยางอะไหล่กว้างและลึก เริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท) หรือ 54 ลิตร (+2,000 บาท) หรือ 65–72 ลิตร",
     tanks: [
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (แนะนำ)" },
+      { id: "donut_in_54", label: "ถังโดนัทวาล์วใน 54 ลิตร (+2,000 บาท · แนะนำ)" },
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)" },
       { id: "donut_in_65_72", label: "ถังโดนัทวาล์วใน 65–72 ลิตร (เฉพาะรุ่นหลุมลึก)" },
-      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐาน)" },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" },
       { id: "capsule_75", label: "ถังแคปซูล 75 ลิตร" }
     ]
   },
   SUV_WELL: {
-    hint: "กลุ่ม SUV/Crossover ใส่ถังโดนัทวาล์วใน 38–42 ลิตร (หรือ 65–72 ลิตรในรุ่นหลุมใหญ่) หรือถังแคปซูล 42–58 ลิตร",
+    hint: "กลุ่ม SUV/Crossover เริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท) หรือ 54 ลิตร (+2,000 บาท) ตามขนาดหลุม",
     tanks: [
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (แนะนำ)" },
+      { id: "donut_in_54", label: "ถังโดนัทวาล์วใน 54 ลิตร (+2,000 บาท · แนะนำ)" },
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)" },
       { id: "donut_in_65_72", label: "ถังโดนัทวาล์วใน 65–72 ลิตร (เฉพาะรุ่นหลุมกว้างลึก)" },
-      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร" }
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }
     ]
   },
   CROSSOVER_NOWELL: {
-    hint: "รุ่นนี้บางโฉมไม่มีหลุมยางอะไหล่ ช่างวัดพื้นที่ท้ายรถจริงเพื่อเลือกถังโดนัทวาล์วใน (38–42 ลิตร) หรือถังแคปซูล (42–58 ลิตร) ที่ลงตัวที่สุด",
+    hint: "รุ่นนี้บางโฉมไม่มีหลุมยางอะไหล่ ช่างวัดพื้นที่ท้ายรถจริงเพื่อเลือกถังโดนัท 38–42 ลิตร (+1,000 บาท) หรือถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)",
     tanks: [
       { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร (แนะนำ)" },
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร" },
-      { id: "capsule_42_58", label: "ถังแคปซูล 42–58 ลิตร" }
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)" },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }
     ]
   },
   MPV_COMPACT_UNDER: {
-    hint: "รถครอบครัว 7 ที่นั่งนิยมติดถังโดนัทวาล์วนอก (ติดตั้งนอกรถ/ใต้ท้อง) 38–54 ลิตรพร้อมการ์ดกันถัง (+2,000 บาท) เพื่อไม่เสียพื้นที่เบาะแถว 3",
+    hint: "รถครอบครัว 7 ที่นั่งนิยมติดถังโดนัทวาล์วนอก 42–54 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท) ไม่เสียพื้นที่เบาะแถว 3",
     tanks: [
-      { id: "donut_out_38_42", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) 38–42 ลิตร + การ์ดกันถัง (+2,000 บาท · แนะนำ)" },
-      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) 54 ลิตร + การ์ดกันถัง (+2,000 บาท)" },
-      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร" },
-      { id: "capsule_42_58", label: "ถังแคปซูล 42–58 ลิตร" }
+      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · แนะนำ)" },
+      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท)" },
+      { id: "donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท)" },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }
     ]
   },
   PPV_LARGE_MPV_UNDER: {
-    hint: "แชสซีส์สูง/พื้นที่ใต้ท้องกว้าง นิยมติดถังโดนัทวาล์วนอก (ติดตั้งนอกรถ/ใต้ท้อง) 54 หรือ 72 ลิตรพร้อมการ์ดกันถัง (+2,000 บาท) คงพื้นที่ห้องโดยสารครบ 100%",
+    hint: "แชสซีส์สูง/พื้นที่ใต้ท้องกว้าง นิยมติดถังโดนัทวาล์วนอก 54 หรือ 72 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท) คงพื้นที่ห้องโดยสารครบ 100%",
     tanks: [
-      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) 54 ลิตร + การ์ดกันถัง (+2,000 บาท · แนะนำ)" },
-      { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) 72 ลิตร + การ์ดกันถัง (+2,000 บาท)" },
-      { id: "capsule_58_75", label: "ถังแคปซูล 58–75 ลิตร" }
+      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · แนะนำ)" },
+      { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก 72 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท)" },
+      { id: "capsule_58_75", label: "ถังแคปซูล 58 ลิตร (เริ่มต้น) / 75 ลิตร" }
     ]
   },
   PICKUP_VAN_UNDER: {
-    hint: "กระบะและรถตู้นิยมติดถังโดนัทวาล์วนอก (ติดตั้งนอกรถ/ใต้ท้อง) 54 หรือ 72 ลิตรแทนตำแหน่งยางอะไหล่ หรือถังแคปซูล (58–96 ลิตร)",
+    hint: "กระบะและรถตู้นิยมติดถังโดนัทวาล์วนอก 54 หรือ 72 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท) หรือถังแคปซูล (58–96 ลิตร)",
     tanks: [
-      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) 54 ลิตร + การ์ดกันถัง (+2,000 บาท · แนะนำ)" },
-      { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก (ติดตั้งนอกรถ) 72 ลิตร + การ์ดกันถัง (+2,000 บาท)" },
-      { id: "capsule_out_58_75", label: "ถังแคปซูล 58–75 ลิตร (ติดตั้งนอกรถ/ใต้ท้อง +2,000 บาท)" },
-      { id: "capsule_58_96", label: "ถังแคปซูล 58–96 ลิตร (วางกระบะ/ในรถ)" }
+      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · แนะนำ)" },
+      { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก 72 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท)" },
+      { id: "capsule_out_58_75", label: "ถังแคปซูล 58–75 ลิตร (ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท)" },
+      { id: "capsule_58_96", label: "ถังแคปซูล 58 ลิตร (เริ่มต้น) / 75–96 ลิตร (วางกระบะ/ในรถ)" }
     ]
   },
   EURO_WELL: {
-    hint: "รถยุโรปกลุ่มที่มีหลุมยางอะไหล่ ใส่ถังโดนัทวาล์วใน 42 ลิตร (หรือ 65–72 ลิตรในรุ่นหลุมใหญ่) หรือถังแคปซูล 58 ลิตร",
+    hint: "รถยุโรปกลุ่มที่มีหลุมยางอะไหล่ เริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท) หรือ 54 ลิตร (+2,000 บาท) หรือ 65–72 ลิตร",
     tanks: [
-      { id: "euro_donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (แนะนำ)" },
+      { id: "euro_donut_in_42", label: "ถังโดนัทวาล์วใน 42 ลิตร (+1,000 บาท · แนะนำ)" },
+      { id: "euro_donut_in_54", label: "ถังโดนัทวาล์วใน 54 ลิตร (+2,000 บาท)" },
       { id: "euro_donut_in_65_72", label: "ถังโดนัทวาล์วใน 65–72 ลิตร (เฉพาะรุ่นหลุมลึก)" },
-      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร" }
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }
     ]
   },
   EURO_NOWELL: {
-    hint: "รุ่นยาง Runflat / ไม่มีหลุมยางอะไหล่ ช่างตรวจพื้นที่ท้ายรถจริงเพื่อเลือกถังโดนัทวาล์วใน (38–42 ลิตร) หรือถังแคปซูล (42–58 ลิตร) ที่ลงตัวที่สุด",
+    hint: "รุ่นยาง Runflat / ไม่มีหลุมยางอะไหล่ ช่างตรวจพื้นที่ท้ายรถจริงเพื่อเลือกถังโดนัทวาล์วใน 38–42 ลิตร (+1,000 บาท) หรือถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)",
     tanks: [
-      { id: "euro_donut_in_38_42", label: "ถังโดนัทวาล์วใน 38–42 ลิตร (แนะนำ)" },
-      { id: "capsule_42_58", label: "ถังแคปซูล 42–58 ลิตร" }
+      { id: "euro_donut_in_38_42", label: "ถังโดนัทวาล์วใน 38 ลิตร / 42 ลิตร (+1,000 บาท · แนะนำ)" },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)" }
     ]
   }
 };
