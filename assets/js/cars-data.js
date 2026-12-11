@@ -3320,6 +3320,134 @@ const OTHER_CARS = {
       0,
       "tu"
     ]
+  ],
+  "Kia": [
+    [
+      "Picanto",
+      "1.0",
+      "2011–2015",
+      "M4",
+      "G3LA",
+      69,
+      ""
+    ],
+    [
+      "Picanto",
+      "1.25",
+      "2011–2015",
+      "M4",
+      "G4LA",
+      87,
+      ""
+    ],
+    [
+      "Rio",
+      "1.4",
+      "2011–2015",
+      "M4",
+      "G4FA",
+      107,
+      ""
+    ],
+    [
+      "Cerato / Forte",
+      "1.6 MPI",
+      "2008–2015",
+      "M4",
+      "G4FC",
+      124,
+      ""
+    ],
+    [
+      "Cerato / Forte",
+      "2.0 MPI",
+      "2009–2015",
+      "M4",
+      "G4KD",
+      156,
+      "v"
+    ],
+    [
+      "Cerato / Forte",
+      "1.6 GDi",
+      "2013–2018",
+      "DI4",
+      "G4FG",
+      130,
+      "ec"
+    ],
+    [
+      "Carens",
+      "2.0 เบนซิน",
+      "2006–2015",
+      "M4",
+      "G4KA / G4GC",
+      145,
+      "v"
+    ],
+    [
+      "Soul",
+      "1.6 เบนซิน",
+      "2009–2015",
+      "M4",
+      "G4FC",
+      124,
+      ""
+    ],
+    [
+      "Sportage",
+      "2.0 เบนซิน",
+      "2005–2015",
+      "M4",
+      "G4GF / G4KD",
+      163,
+      "v"
+    ],
+    [
+      "K5 / Optima",
+      "2.0 เบนซิน",
+      "2011–2015",
+      "M4",
+      "G4KD / G4NA",
+      165,
+      "v"
+    ],
+    [
+      "Carnival",
+      "2.5 V6 เบนซิน (โฉม I–II)",
+      "2000–2005",
+      "M6",
+      "K5",
+      175,
+      "vc"
+    ],
+    [
+      "Carnival",
+      "3.5 V6 เบนซิน (โฉม II)",
+      "2002–2006",
+      "M6",
+      "G6CU",
+      195,
+      "vc"
+    ],
+    [
+      "Sorento",
+      "3.5 V6 เบนซิน (โฉมแรก)",
+      "2003–2009",
+      "M6",
+      "G6CU",
+      195,
+      "vc"
+    ],
+    [
+      "Carnival / Sorento",
+      "1.6 Turbo Hybrid (HEV / PHEV)",
+      "2023–ปัจจุบัน",
+      "?",
+      "G4FT",
+      245,
+      "htuw"
+    ]
   ]
 };
 
@@ -3336,15 +3464,19 @@ window.parseCarYearRange = function (yearsStr) {
 
 window.getAebEligibility = function (group, flags, yearsStr) {
   const f = flags || "";
+  if (group === "M6") {
+    return { eligible: true, model: "MP6C", reason: "m6_all", spanning: false };
+  }
   if (group !== "M4" || f.includes("j") || f.includes("f")) {
-    return { eligible: false, reason: "spec", spanning: false };
+    return { eligible: false, model: null, reason: "spec", spanning: false };
   }
   const { start, end } = window.parseCarYearRange(yearsStr);
   if (start > 2015 || end === 0 || end > 2015) {
-    return { eligible: false, reason: "year_gt_2015", spanning: false };
+    return { eligible: false, model: null, reason: "year_gt_2015", spanning: false };
   }
   return {
     eligible: true,
+    model: "MP48",
     reason: "le_2015",
     spanning: false
   };
@@ -3750,6 +3882,22 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
               injector: "ราง Valtek Type 30 BFC (2 ราง) / หัวฉีดเดี่ยว Dawon"
             }
           ]
+        },
+        {
+          brand: "AEB",
+          name: "AEB MP6C (5–6 สูบ · อิตาลี)",
+          badge: "สำหรับเครื่อง 6 สูบ · ประกันกล่อง ECU 2 ปี",
+          img: "assets/img/aeb-ecu-mp6c.png",
+          sub: "กล่องแท้ AEB อิตาลี 60 พิน สำหรับเครื่องยนต์ 5–6 สูบ หัวฉีดท่อไอดี จับคู่หม้อต้ม Tomasetto AT09 NORDIC XP และรางหัวฉีด Rail / Valtek ดูแลง่ายอะไหล่หาง่าย",
+          list: [
+            {
+              code: "AEB-MP6C-XP",
+              reducer: hp > 245
+                ? "Tomasetto AT09 NORDIC XP (245 แรงม้า · เกิน 245 ม้าช่างเช็กอัปเกรดหม้อต้มหน้างาน)"
+                : "Tomasetto AT09 NORDIC XP (245 แรงม้า)",
+              injector: "รางหัวฉีด Rail IG1 / Valtek Type 30 (ครบชุด 6 สูบ)"
+            }
+          ]
         }
       ];
 
@@ -4104,7 +4252,18 @@ window.CAR_TANK_PROFILE_MAP = {
   "Clubman S": "SUBCOMPACT",
   "Countryman": "SUBCOMPACT",
   "Countryman S": "SUBCOMPACT",
-  "Cooper / Countryman โฉมใหม่": "ECO_TINY"
+  "Cooper / Countryman โฉมใหม่": "ECO_TINY",
+  // Kia
+  "Picanto": "ECO_TINY",
+  "Rio": "SUBCOMPACT",
+  "Cerato / Forte": "COMPACT_SEDAN",
+  "Carens": "MPV_COMPACT_UNDER",
+  "Soul": "CROSSOVER_NOWELL",
+  "Sportage": "SUV_WELL",
+  "K5 / Optima": "MID_LARGE_SEDAN",
+  "Carnival": "PPV_LARGE_MPV_UNDER",
+  "Sorento": "PPV_LARGE_MPV_UNDER",
+  "Carnival / Sorento": "PPV_LARGE_MPV_UNDER"
 };
 
 window.getCarTankOptions = function (brand, model, engine, flags) {

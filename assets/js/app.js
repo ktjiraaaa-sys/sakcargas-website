@@ -150,10 +150,21 @@
     "MG": "เอ็มจี",
     "Tata": "ทาทา",
     "Mercedes-Benz": "เบนซ์ เมอร์เซเดส",
-    "BMW": "บีเอ็ม บีเอ็มดับเบิลยู"
+    "BMW": "บีเอ็ม บีเอ็มดับเบิลยู",
+    "Kia": "เกีย",
+    "Picanto": "พิคานโต ปิกันโต",
+    "Rio": "ริโอ",
+    "Cerato / Forte": "เซราโต ฟอร์เต",
+    "Carens": "คาเรนส์",
+    "Soul": "โซล",
+    "Sportage": "สปอร์เทจ",
+    "K5 / Optima": "เค5 ออพติมา",
+    "Carnival": "คาร์นิวัล",
+    "Sorento": "โซเรนโต",
+    "Carnival / Sorento": "คาร์นิวัล โซเรนโต"
   };
 
-  // Build flat search index across all 360 entries
+  // Build flat search index across all 374 entries
   const flatCarIndex = [];
   Object.entries(ALL_CARS).forEach(([brand, list]) => {
     list.forEach((car, idx) => {
@@ -391,12 +402,21 @@
 
     let aebCard;
     if (aebTiers.length) {
-      aebCard = {
-        cls: "is-yes",
-        brand: "AEB MP48 (ชุดเริ่มต้น)",
-        badge: "✅ รองรับ · 19,000.-",
-        desc: "ชุดเริ่มต้น MP48 + หม้อต้ม AT09 NORDIC + ราง IG1"
-      };
+      if (aebInfo && aebInfo.model === "MP6C") {
+        aebCard = {
+          cls: "is-yes",
+          brand: "AEB MP6C (6 สูบ)",
+          badge: "✅ รองรับ (6 สูบ)",
+          desc: "กล่อง AEB MP6C + หม้อต้ม Tomasetto NORDIC XP + ราง Rail / Valtek"
+        };
+      } else {
+        aebCard = {
+          cls: "is-yes",
+          brand: "AEB MP48 (ชุดเริ่มต้น)",
+          badge: "✅ รองรับ · 19,000.-",
+          desc: "ชุดเริ่มต้น MP48 + หม้อต้ม AT09 NORDIC + ราง IG1"
+        };
+      }
     } else {
       let badge = "❌ ไม่รองรับ";
       let desc = "";
@@ -411,8 +431,8 @@
         desc = "เครื่องเทอร์โบ — แนะนำ EuropeGAS หรือ KME";
       } else if (group === "M4HY") {
         desc = "ระบบไฮบริด — แนะนำ EG 48 หรือ KME ไฮบริด";
-      } else if (group === "M6" || group === "M8") {
-        desc = "รองรับเฉพาะเบนซิน 3–4 สูบ ไม่เกิน 170 แรงม้า";
+      } else if (group === "M8") {
+        desc = "รองรับเฉพาะเบนซิน 3–4 สูบ (MP48) และ 6 สูบ (MP6C)";
       } else if (group === "M4H") {
         desc = "เครื่องกำลังสูง — แนะนำ EuropeGAS หรือ KME";
       } else if (f.includes("f")) {
@@ -425,7 +445,7 @@
         badge = "แนะนำ EG / KME";
         desc = "แนะนำชุด EuropeGAS หรือ KME NEVO-SKY";
       }
-      aebCard = { cls, brand: "AEB MP48 (ชุดเริ่มต้น)", badge, desc };
+      aebCard = { cls, brand: "AEB Italy (MP48 / MP6C)", badge, desc };
     }
 
     return createEl(
@@ -478,7 +498,7 @@
       M4J: "เครื่อง 4 สูบ หัวฉีดคู่ 8 หัวท่อไอดี (Dualjet) · รองรับ EuropeGAS & KME",
       M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME",
       M4HY: "เครื่องไฮบริดหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME (โหมดไฮบริด)",
-      M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS & KME",
+      M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS, KME & AEB MP6C",
       M8: "เครื่องยนต์ 8 สูบ · รองรับ EuropeGAS & KME",
       DI4: "เครื่องฉีดตรง GDI · รองรับ KME NEVO-SKY DIRECT",
       DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับ KME NEVO-SKY DUAL",
@@ -533,11 +553,13 @@
       }
     }
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
-    if (isAebEligible) {
+    if (isAebEligible && aebInfo.model === "MP48") {
       notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท สอบถามช่างได้ครับ)");
       if (/2\.[2-9]|2\.4|2\.7/.test(engine) || hp >= 150) {
         notes.push("เครื่องยนต์ 2.2–2.7 ลิตร (ใกล้เพดานหม้อต้ม AT09 NORDIC 170 แรงม้า) ชุดเริ่มต้น AEB MP48 ใช้ขับใช้งานทั่วไปได้ หากบรรทุกหนักหรือวิ่งทางไกลความเร็วสูง แนะนำเลือก EuropeGAS หรือ KME เพื่อจ่ายแก๊สเผื่อรอบสูงครับ");
       }
+    } else if (isAebEligible && aebInfo.model === "MP6C") {
+      notes.push("รุ่นนี้รองรับกล่อง AEB MP6C (5–6 สูบ แท้อิตาลี) จับคู่หม้อต้ม Tomasetto AT09 NORDIC XP + รางหัวฉีด Rail / Valtek รับประกันกล่อง ECU 2 ปี" + (hp > 245 ? " (รถรุ่นนี้กำลังเกิน 245 แรงม้า ช่างจะช่วยประเมินขนาดหม้อต้มที่เหมาะสมที่สุดหน้างานครับ)" : ""));
     }
     if (group !== "?") {
       const isDirectGroup = group === "DI4" || group === "DUO" || group === "DI6";
@@ -609,7 +631,7 @@
       ];
       if (hasEg) brandChoices.push({ id: "EuropeGAS", label: "เฉพาะ EuropeGAS" });
       if (hasKme) brandChoices.push({ id: "KME", label: "เฉพาะ KME NEVO-SKY" });
-      if (hasAeb) brandChoices.push({ id: "AEB", label: "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" });
+      if (hasAeb) brandChoices.push({ id: "AEB", label: aebInfo.model === "MP6C" ? "เฉพาะ AEB MP6C (6 สูบ)" : "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" });
 
       tiers.forEach((tier, tIdx) => {
         const listWrap = createEl("div", { className: "kit-list" });
@@ -664,7 +686,7 @@
 
         const tierBox = createEl(
           "div",
-          { className: "tier-box" + (tierBrand === "AEB" ? " tier-box-promo" : ""), "data-brand": tierBrand },
+          { className: "tier-box" + (tierBrand === "AEB" && aebInfo.model === "MP48" ? " tier-box-promo" : ""), "data-brand": tierBrand },
           createEl(
             "div",
             { className: "tier-head" },
