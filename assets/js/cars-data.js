@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (360 Models)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (386 Models)
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
@@ -868,6 +868,114 @@ const TOYOTA_CARS = [
     "DUO",
     "A25A-FXS",
     250,
+    "dhw"
+  ],
+  [
+    "Harrier",
+    "2.2 (XU10)",
+    "1997–2000",
+    "M4",
+    "5S-FE",
+    140,
+    "v"
+  ],
+  [
+    "Harrier",
+    "2.4 (XU10)",
+    "2000–2003",
+    "M4",
+    "2AZ-FE",
+    160,
+    "v"
+  ],
+  [
+    "Harrier",
+    "3.0 V6 (XU10)",
+    "1997–2003",
+    "M6",
+    "1MZ-FE",
+    220,
+    "v"
+  ],
+  [
+    "Harrier",
+    "2.4 (240G · XU30)",
+    "2003–2013",
+    "M4",
+    "2AZ-FE",
+    160,
+    "v"
+  ],
+  [
+    "Harrier",
+    "3.0 V6 (300G · XU30)",
+    "2003–2006",
+    "M6",
+    "1MZ-FE",
+    220,
+    "v"
+  ],
+  [
+    "Harrier",
+    "3.5 V6 (350G · XU30)",
+    "2006–2013",
+    "M6",
+    "2GR-FE",
+    280,
+    "c"
+  ],
+  [
+    "Harrier",
+    "3.3 V6 ไฮบริด (XU30)",
+    "2005–2012",
+    "?",
+    "3MZ-FXE",
+    211,
+    "hyc"
+  ],
+  [
+    "Harrier",
+    "2.0 (XU60)",
+    "2013–2020",
+    "M4",
+    "3ZR-FAE",
+    151,
+    "yc"
+  ],
+  [
+    "Harrier",
+    "2.5 ไฮบริด (XU60)",
+    "2014–2020",
+    "M4HY",
+    "2AR-FXE",
+    197,
+    "h"
+  ],
+  [
+    "Harrier",
+    "2.0 เทอร์โบ (XU60)",
+    "2017–2020",
+    "DUO",
+    "8AR-FTS",
+    231,
+    "dtc"
+  ],
+  [
+    "Harrier",
+    "2.0 (XU80)",
+    "2020–ปัจจุบัน",
+    "DUO",
+    "M20A-FKS",
+    171,
+    "dw"
+  ],
+  [
+    "Harrier",
+    "2.5 ไฮบริด (XU80)",
+    "2020–ปัจจุบัน",
+    "DUO",
+    "A25A-FXS",
+    218,
     "dhw"
   ]
 ];
@@ -4123,6 +4231,7 @@ window.CAR_TANK_PROFILE_MAP = {
   "Innova": "PPV_LARGE_MPV_UNDER",
   "Avanza": "MPV_COMPACT_UNDER",
   "Alphard / Vellfire": "PPV_LARGE_MPV_UNDER",
+  "Harrier": "SUV_WELL",
   "Yaris Ativ": "SUBCOMPACT",
   "Yaris Cross": "CROSSOVER_NOWELL",
   "Corolla Cross": "CROSSOVER_NOWELL",
@@ -4346,6 +4455,7 @@ window.getCarFuelResetInfo = function (brand, model, engine, yearsStr, group, fl
       m === "Prius" ||
       m === "Prius c" ||
       (m === "Camry" && (start >= 2018 || f.includes("h"))) ||
+      (m === "Harrier" && start >= 2013) ||
       f.includes("h");
 
     if (isNewOrHybridToyota) {
