@@ -715,8 +715,8 @@
       ? window.getCarFuelResetInfo(brand, model, engine, years, group, flags)
       : null;
     if (fuelResetInfo) {
-      const resetPrefix = fuelResetInfo.status === "recommended"
-        ? "ตัวรีเซ็ตเกจวัดน้ำมัน (แนะนำ +1,000 บาท): "
+      const resetPrefix = fuelResetInfo.status === "required"
+        ? "ตัวรีเซ็ตเกจวัดน้ำมัน (บังคับติด +1,000 บาท): "
         : fuelResetInfo.status === "check"
           ? "ตัวรีเซ็ตเกจวัดน้ำมัน (เช็กหน้างาน): "
           : "ตัวรีเซ็ตเกจวัดน้ำมัน (โดยทั่วไปไม่ต้องติด): ";
@@ -985,21 +985,22 @@
       if (addonPillsWrap) {
         addons.forEach((a) => {
           const isFuelReset = a.id === "fuel_gauge_reset";
-          const isRec = isFuelReset && fuelResetInfo && fuelResetInfo.status === "recommended";
+          const isReq = isFuelReset && fuelResetInfo && fuelResetInfo.status === "required";
           const isCheck = isFuelReset && fuelResetInfo && fuelResetInfo.status === "check";
-          const btnText = isRec
-            ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · แนะนำสำหรับรุ่นนี้)`
+          const btnText = isReq
+            ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · จำเป็นสำหรับรุ่นนี้)`
             : isCheck
               ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · เช็กหน้างาน)`
               : a.label;
-          if (isRec) {
+          if (isReq) {
             selectedAddons.add(a.label);
           }
           const abtn = createEl("button", {
             type: "button",
-            className: "chip-btn" + (isRec ? " active chip-fuel-rec" : ""),
+            className: "chip-btn" + (isReq ? " active chip-fuel-req" : ""),
             textContent: btnText,
             onClick: () => {
+              if (isReq) return;
               if (selectedAddons.has(a.label)) {
                 selectedAddons.delete(a.label);
                 abtn.classList.remove("active");
@@ -1010,6 +1011,11 @@
               refreshLineMessage();
             }
           });
+          if (isReq) {
+            abtn.disabled = true;
+            abtn.setAttribute("aria-disabled", "true");
+            abtn.title = "จำเป็นต้องติดตั้งสำหรับรถรุ่นนี้เพื่อป้องกันเข็มน้ำมันตก";
+          }
           addonPillsWrap.appendChild(abtn);
         });
       }

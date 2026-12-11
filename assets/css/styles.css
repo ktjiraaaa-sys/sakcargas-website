@@ -3903,15 +3903,15 @@ input[type="range"] {
   }
 }
 
-/* Fuel Gauge Reset Recommendation Pill & 3-Group Guide */
-.chip-btn.chip-fuel-rec {
-  border-color: #d97706;
-}
-
-.chip-btn.chip-fuel-rec.active {
-  background: #b45309;
-  border-color: #b45309;
+/* Fuel Gauge Reset Mandatory Pill & 3-Group Guide */
+.chip-btn.chip-fuel-req,
+.chip-btn.chip-fuel-req:disabled {
+  background: var(--red);
+  border-color: var(--red);
   color: #ffffff;
+  opacity: 1;
+  cursor: default;
+  font-weight: 700;
 }
 
 .fuel-reset-guide {
