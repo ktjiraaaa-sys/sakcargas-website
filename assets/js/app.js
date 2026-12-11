@@ -355,20 +355,10 @@
 
   function applyLineActionLink(anchorEl, fullMsg) {
     if (!anchorEl) return;
-    const isMobile = /Android|iPhone|iPad|iPod|Line/i.test(navigator.userAgent || "");
-    if (isMobile) {
-      anchorEl.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(fullMsg);
-      anchorEl.onclick = null;
-      anchorEl.removeAttribute("title");
-    } else {
-      anchorEl.href = "https://line.me/R/ti/p/@scg11";
-      anchorEl.title = "คัดลอกข้อความให้อัตโนมัติและเปิดหน้า QR LINE @scg11";
-      anchorEl.onclick = () => {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(fullMsg).catch(() => {});
-        }
-      };
-    }
+    anchorEl.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(fullMsg);
+    anchorEl.setAttribute("data-line-msg", fullMsg);
+    anchorEl.onclick = null;
+    anchorEl.removeAttribute("title");
   }
 
   function parseOptionTitleAndBadge(label) {

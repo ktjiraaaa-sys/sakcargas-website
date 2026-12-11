@@ -15,6 +15,7 @@
     phoneBackup2: "097-071-6644",
     lineId: "@scg11",
     lineHref: "https://line.me/R/ti/p/@scg11",
+    lineQrSrc: "assets/img/line-qr.png",
     bookingHref:
       "https://calendar.google.com/calendar/appointments/schedules/AcZssZ07y7356thbDjMZmYa9SqUbQ8E2RHYZIiICg_HfR4z7u6CV0_CIAGEfPw-iyhO_3MY3G19Auuvt",
     mapsHref: "https://maps.google.com/?cid=15156846580306405450",
@@ -176,4 +177,175 @@
       </nav>
     `;
   };
+
+  function isMobileLineClient() {
+    return /Android|iPhone|iPad|iPod|Line/i.test(navigator.userAgent || "");
+  }
+
+  function extractOaMessageText(urlStr) {
+    if (!urlStr) return "";
+    try {
+      const u = new URL(urlStr, window.location.origin);
+      if (u.search && u.search.length > 1) {
+        return decodeURIComponent(u.search.slice(1)).trim();
+      }
+      const m = u.pathname.match(/\/R\/oaMessage\/[^/]+\/(.+)$/i);
+      if (m && m[1]) {
+        return decodeURIComponent(m[1]).trim();
+      }
+    } catch (_) {
+      const qIdx = String(urlStr).indexOf("?");
+      if (qIdx !== -1) {
+        const raw = String(urlStr).slice(qIdx + 1);
+        try {
+          return decodeURIComponent(raw).trim();
+        } catch (__) {
+          return raw.trim();
+        }
+      }
+    }
+    return "";
+  }
+
+  let lineModalEl = null;
+  let lineModalLastTrigger = null;
+
+  function closeLineDesktopModal() {
+    if (!lineModalEl) return;
+    lineModalEl.classList.remove("open");
+    if (!document.querySelector(".price-alert-modal.open")) {
+      document.body.style.overflow = "";
+    }
+    if (lineModalLastTrigger && typeof lineModalLastTrigger.focus === "function") {
+      lineModalLastTrigger.focus();
+    }
+    lineModalLastTrigger = null;
+  }
+
+  function ensureLineDesktopModal() {
+    if (lineModalEl) return lineModalEl;
+
+    const modal = document.createElement("div");
+    modal.id = "line-desktop-modal";
+    modal.className = "line-qr-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "line-qr-title");
+    modal.innerHTML = `
+      <div class="line-qr-dialog">
+        <div class="line-qr-head">
+          <div>
+            <span class="line-qr-kicker">LINE Official ${SITE.lineId} · สำหรับคอมพิวเตอร์</span>
+            <h3 id="line-qr-title">สแกน QR Code เพื่อทักแชต LINE ${SITE.lineId}</h3>
+          </div>
+          <button type="button" class="line-qr-close" aria-label="ปิดหน้าต่าง LINE QR">×</button>
+        </div>
+        <div class="line-qr-body">
+          <div class="line-qr-grid">
+            <div class="line-qr-card">
+              <img src="${SITE.lineQrSrc}" alt="QR Code LINE Official ${SITE.lineId} อู่ศักดิ์คาร์แก๊ส" width="180" height="180" />
+              <strong class="line-qr-id">${SITE.lineId}</strong>
+              <span class="line-qr-caption">เปิดแอป LINE บนมือถือแล้วสแกน</span>
+            </div>
+            <div class="line-qr-info">
+              <p class="line-qr-tip">เปิดจากคอมพิวเตอร์: กดคัดลอกข้อความด้านล่างแล้วส่งใน LINE ${SITE.lineId} ได้ทันทีครับ</p>
+              <div class="line-qr-msg-wrap">
+                <span class="line-qr-msg-label">ข้อความที่เตรียมไว้ส่งให้ช่าง:</span>
+                <pre class="line-qr-msg"></pre>
+              </div>
+              <div class="line-qr-actions">
+                <button type="button" class="btn btn-crimson btn-sm" id="line-qr-copy-btn">คัดลอกข้อความ</button>
+                <a href="${SITE.lineHref}" target="_blank" rel="noopener" class="btn btn-line btn-sm">เปิดหน้า LINE ${SITE.lineId} ↗</a>
+                <a href="${SITE.phoneHref}" class="btn btn-outline btn-sm">โทร ${SITE.phoneDisplay}</a>
+                <button type="button" class="btn btn-outline btn-sm" id="line-qr-dismiss-btn">ปิด</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const closeTopBtn = modal.querySelector(".line-qr-close");
+    const dismissBtn = modal.querySelector("#line-qr-dismiss-btn");
+    const copyBtn = modal.querySelector("#line-qr-copy-btn");
+    const msgWrap = modal.querySelector(".line-qr-msg-wrap");
+    const msgEl = modal.querySelector(".line-qr-msg");
+
+    closeTopBtn.addEventListener("click", closeLineDesktopModal);
+    dismissBtn.addEventListener("click", closeLineDesktopModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeLineDesktopModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        e.stopImmediatePropagation();
+        closeLineDesktopModal();
+      }
+    });
+
+    modal._refs = { closeTopBtn, copyBtn, msgWrap, msgEl };
+    document.body.appendChild(modal);
+    lineModalEl = modal;
+    return modal;
+  }
+
+  function openLineDesktopModal(message, triggerEl) {
+    const modal = ensureLineDesktopModal();
+    const { closeTopBtn, copyBtn, msgWrap, msgEl } = modal._refs;
+    const cleanMsg = String(message || "").trim();
+    lineModalLastTrigger = triggerEl || null;
+
+    if (cleanMsg) {
+      msgEl.textContent = cleanMsg;
+      msgWrap.hidden = false;
+      copyBtn.hidden = false;
+      copyBtn.textContent = "คัดลอกข้อความ";
+      copyBtn.onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(cleanMsg);
+          copyBtn.textContent = "คัดลอกแล้ว!";
+        } catch (_) {
+          copyBtn.textContent = "คัดลอกไม่สำเร็จ";
+        }
+        setTimeout(function () {
+          copyBtn.textContent = "คัดลอกข้อความ";
+        }, 2200);
+      };
+    } else {
+      msgEl.textContent = "";
+      msgWrap.hidden = true;
+      copyBtn.hidden = true;
+      copyBtn.onclick = null;
+    }
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeTopBtn.focus();
+  }
+
+  window.SAKCARGAS_LINE = {
+    isMobile: isMobileLineClient,
+    extractMessage: extractOaMessageText,
+    openDesktopQrModal: openLineDesktopModal,
+    openOrNavigate: function (lineUrl, fallbackMessage, triggerEl) {
+      if (isMobileLineClient()) {
+        window.location.href = lineUrl;
+      } else {
+        openLineDesktopModal(fallbackMessage || extractOaMessageText(lineUrl), triggerEl);
+      }
+    }
+  };
+
+  document.addEventListener("click", function (e) {
+    if (isMobileLineClient()) return;
+    const target = e.target;
+    const anchor = target && typeof target.closest === "function"
+      ? target.closest('a[href*="line.me/R/oaMessage/"]')
+      : null;
+    if (!anchor) return;
+    e.preventDefault();
+    const msg = anchor.getAttribute("data-line-msg") || extractOaMessageText(anchor.href);
+    openLineDesktopModal(msg, anchor);
+  });
 })();

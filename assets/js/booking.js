@@ -197,7 +197,7 @@
       "  </div>" +
       '  <pre class="booking-line-preview">' + escapeHtml(res.lineMessage) + "</pre>" +
       '  <div class="booking-success-actions">' +
-      '    <a href="' + escapeHtml(res.lineUrl) + '" class="btn btn-line">เปิด LINE OA @scg11 ยืนยันคิวทันที</a>' +
+      '    <a href="' + escapeHtml(res.lineUrl) + '" data-line-msg="' + escapeHtml(res.lineMessage || "") + '" target="_blank" rel="noopener" class="btn btn-line">เปิด LINE OA @scg11 ยืนยันคิวทันที</a>' +
       '    <button type="button" id="bk-copy-btn" class="btn btn-outline">คัดลอกข้อความ</button>' +
       '    <button type="button" id="bk-new-btn" class="btn btn-outline">จองคิวอื่นเพิ่ม</button>' +
       "  </div>" +
@@ -417,7 +417,10 @@
       render();
 
       setTimeout(function () {
-        if (res.lineUrl) {
+        if (!res.lineUrl) return;
+        if (window.SAKCARGAS_LINE && typeof window.SAKCARGAS_LINE.openOrNavigate === "function") {
+          window.SAKCARGAS_LINE.openOrNavigate(res.lineUrl, res.lineMessage || "");
+        } else {
           window.location.href = res.lineUrl;
         }
       }, 600);
