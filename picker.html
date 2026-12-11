@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/css/styles.css?v=33" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=34" />
 </head>
 <body>
   <div id="site-header-root"></div>
@@ -101,6 +101,44 @@
 
           <div id="finder-result" class="finder-result" aria-live="polite"></div>
         </div>
+
+        <details class="fuel-reset-guide" id="fuel-reset-guide">
+          <summary>ดูสรุปรายชื่อรถที่ต้องใส่ตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท) ครบทั้ง 3 กลุ่ม</summary>
+          <div class="fuel-reset-guide-body">
+            <div class="fuel-reset-groups">
+              <div class="fuel-reset-card">
+                <h3>1. กลุ่มที่แนะนำต้องใส่เกือบ 100% (เข็มน้ำมันตกหลอกขณะวิ่งแก๊สชัดเจน)</h3>
+                <ul>
+                  <li><strong>Honda (แทบทุกรุ่นตั้งแต่ปี ~2006–2010 ขึ้นไป):</strong> Civic (FD / FB / FC / FK / FE), City (GM / GN รวม 1.0 Turbo · และ GD บางรุ่น), Jazz (GE / GK), CR-V (G3 / G4 / G5), HR-V, Accord (G8 / G9 / G10), Freed / Mobilio / BR-V / WR-V / Brio / Brio Amaze — ใช้ <strong>วงจร/กล่องรีเซ็ตเกจน้ำมัน Honda, AEB 393 H หรือ STAG FLE-JC</strong> (สตาร์ตแล้วไฟเตือนน้ำมันกะพริบ ~10–18 ครั้งก่อนเข็มดีดกลับระดับจริง)</li>
+                  <li><strong>Peugeot / Citroën / Renault (กลุ่มรถฝรั่งเศส):</strong> Peugeot (206, 307, 406, 407, 1007, 308, 408, 2008, 3008, 5008), Citroën (C2, C3, C4, Xsara Picasso), Renault (2001+) — ใช้ <strong>AEB 392 / AEB 393 (P407 CAN-Bus ปี 2007+) หรือ STAG FLE-FC / FLE-P</strong> (ห้ามใช้วงจรรีเลย์ดัดแปลงทั่วไปเพราะระบบ Multiplexed Bus อาจรวน)</li>
+                </ul>
+              </div>
+
+              <div class="fuel-reset-card">
+                <h3>2. กลุ่มที่ควรเช็กเป็นรายรุ่น / โฉมปีใหม่ &amp; ไฮบริด (มีจอคำนวณ Range / DTE)</h3>
+                <ul>
+                  <li><strong>Toyota / Lexus (รุ่นปีใหม่ &amp; ไฮบริด):</strong> Corolla Altis โฉมปี 2019+ / Hybrid, Corolla Cross, Yaris Cross, Camry โฉมใหม่ / Hybrid, Prius, Prius c, Avensis, RAV4, Lexus IS200 / RX300 / RX350 — ใช้ <strong>STAG FLE-JC / FLE-JC3</strong> (10–550Ω) หรือบางรุ่นรีเซ็ตกลับเองเมื่อจอดดับเครื่อง/เติมน้ำมันเกินครึ่งถัง</li>
+                  <li><strong>Mercedes-Benz:</strong> ML (2001–2002) ใช้ <strong>AEB 391 (Type R)</strong> · รุ่นใหม่ที่ใช้ Trip Computer ร่วม (W204, W212, W177) ตรวจระบบหน้างานก่อนเลือก Emulator เฉพาะรุ่น</li>
+                  <li><strong>Volvo (Flex-Fuel):</strong> ใช้กล่องเฉพาะรุ่น <strong>AEB 62812900</strong></li>
+                  <li><strong>Mazda (บางรุ่น):</strong> Mazda 6 (GH) และรุ่นจอดิจิทัล (รุ่น Skyactiv GDi ระบบฉีดน้ำมันร่วม 5–10% อยู่แล้ว อาการมักไม่รุนแรงเท่า Honda) ใช้ <strong>STAG FLE-JC</strong> หรือจูนชดเชยตามรุ่น</li>
+                  <li><strong>BMW / MINI / MG / Kia (รุ่นใหม่):</strong> หน้าปัดคำนวณจาก ECU และหลายรุ่นไม่ใช้กล่องรีเซ็ตความต้านทานทั่วไป (ป้องกัน BCM/หน้าปัดฟ้องโค้ด) ช่างเช็กหน้างานและรักษาน้ำมันติดถังไม่ต่ำกว่า 1/4 ถังเสมอ</li>
+                </ul>
+              </div>
+
+              <div class="fuel-reset-card">
+                <h3>3. กลุ่มที่โดยทั่วไปไม่ต้องใส่ตัวรีเซ็ตเกจวัดน้ำมัน</h3>
+                <ul>
+                  <li><strong>Toyota รุ่นมาตรฐานทั่วไป:</strong> Soluna, Vios, Yaris, Altis (ก่อนปี 2019), Hilux Vigo / Revo / Champ, Fortuner, Innova, Avanza, Veloz, Sienta, Commuter, Ventury (อ่านจากลูกลอยในถังโดยตรง)</li>
+                  <li><strong>Nissan:</strong> March, Almera, Note, Tiida, Sylphy, Pulsar, Cefiro, Teana, X-Trail</li>
+                  <li><strong>Mitsubishi &amp; Suzuki:</strong> Mirage, Attrage, Lancer / Lancer EX, Xpander, Pajero / Pajero Sport, Triton · Swift, Ciaz, Celerio, Ertiga, XL7, Carry</li>
+                  <li><strong>Subaru (XV, Forester):</strong> จอย่อย Range อาจเพี้ยนแต่เข็มหลักอ่านตรง ไม่นิยมตัดต่อกล่องรีเซ็ตเพิ่ม</li>
+                  <li><strong>Ford (Fiesta, Focus, EcoSport) &amp; Chevrolet (Cruze, Captiva, Sonic, Optra):</strong> Ford กล่อง BCM อ่อนไหว ไม่แนะนำต่อกล่องรีเซ็ตทั่วไป · Chevrolet นิยมดูตัวหลอกแรงดันน้ำมัน (Fuel Pressure Emulator) แก้ไฟเครื่องโชว์แทน</li>
+                </ul>
+              </div>
+            </div>
+            <p class="fuel-reset-tip">ข้อแนะนำสำคัญทุกรุ่น: ควรเติมน้ำมันติดถังไว้อย่างน้อย 1/4 ถึงครึ่งถังเสมอ เพื่อระบายความร้อนปั๊มติ๊กไม่ให้ไหม้ครับ</p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -184,7 +222,7 @@
     window.renderSiteHeader("picker.html");
     window.renderSiteFooter();
   </script>
-  <script src="assets/js/cars-data.js?v=46"></script>
-  <script src="assets/js/app.js?v=40"></script>
+  <script src="assets/js/cars-data.js?v=47"></script>
+  <script src="assets/js/app.js?v=41"></script>
 </body>
 </html>

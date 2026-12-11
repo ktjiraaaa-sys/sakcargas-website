@@ -4289,3 +4289,121 @@ window.getCarTankOptions = function (brand, model, engine, flags) {
     tanks: profile.tanks.map(function (t) { return { id: t.id, label: t.label }; })
   };
 };
+
+window.getCarFuelResetInfo = function (brand, model, engine, yearsStr, group, flags) {
+  const b = String(brand || "");
+  const m = String(model || "");
+  const e = String(engine || "");
+  const g = String(group || "");
+  const f = String(flags || "");
+  const { start, end } = window.parseCarYearRange(yearsStr);
+
+  if (b === "Honda") {
+    if (m === "City" && /ZX/i.test(e)) {
+      return {
+        status: "check",
+        autoSelect: false,
+        badge: "เช็กหน้างานตามโฉม",
+        note: "โฉม ZX บางคันอาจพบเข็มน้ำมันลดตามระยะทาง ช่างตรวจเช็กหน้างานเพื่อพิจารณาติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท) และควรมีน้ำมันติดถังอย่างน้อย 1/4 ถังเสมอ"
+      };
+    }
+    const hondaNeedsReset =
+      (m === "Civic" && start >= 2005) ||
+      (m === "City" && start >= 2008) ||
+      (m === "Jazz" && start >= 2008) ||
+      (m === "CR-V" && start >= 2006) ||
+      (m === "Accord" && start >= 2007) ||
+      (m === "Odyssey" && start >= 2014) ||
+      /^(HR-V|BR-V|WR-V|Mobilio|Freed|Brio \/ Brio Amaze)$/.test(m);
+
+    if (hondaNeedsReset) {
+      return {
+        status: "recommended",
+        autoSelect: true,
+        badge: "แนะนำติดตัวรีเซ็ต (+1,000 บาท)",
+        note: "รุ่นนี้กล่องรถคำนวณน้ำมันตามระยะทาง เข็ม/ขีดน้ำมันจะตกขณะวิ่งแก๊ส — แนะนำติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · เช่น วงจรรีเซ็ต Honda / AEB 393 H / STAG FLE-JC) และควรมีน้ำมันติดถังอย่างน้อย 1/4–ครึ่งถังเสมอ"
+      };
+    }
+  }
+
+  if (b === "Toyota") {
+    const isNewOrHybridToyota =
+      (m === "Corolla Altis" && end >= 2019) ||
+      m === "Corolla Cross" ||
+      m === "Yaris Cross" ||
+      m === "Prius" ||
+      m === "Prius c" ||
+      (m === "Camry" && (start >= 2018 || f.includes("h"))) ||
+      f.includes("h");
+
+    if (isNewOrHybridToyota) {
+      return {
+        status: "check",
+        autoSelect: false,
+        badge: "เช็กหน้างานตามโฉม",
+        note: "โฉมปีใหม่/ไฮบริดที่มีหน้าจอคำนวณ Range (DTE) อาจมีอาการเข็มหรือระยะทางน้ำมันลดขณะวิ่งแก๊ส ช่างตรวจหน้างานเพื่อเลือกติดตัวรีเซ็ตเกจวัดน้ำมัน (+1,000 บาท · เช่น STAG FLE-JC) หรือตั้งค่ารีเซ็ตตามรุ่นรถ และควรมีน้ำมันติดถังเกิน 1/4–ครึ่งถังเสมอ"
+      };
+    }
+  }
+
+  if (b === "Mercedes-Benz" && (start >= 2006 || /W204|W212|W221/.test(m))) {
+    return {
+      status: "check",
+      autoSelect: false,
+      badge: "เช็กหน้างานตามโฉม",
+      note: "รุ่นที่ใช้ Trip Computer คำนวณน้ำมันร่วม ช่างตรวจระบบหน้างานก่อนเลือก Emulator เฉพาะรุ่น (ไม่ตัดต่อรีเลย์ทั่วไป) และควรรักษาน้ำมันติดถังเกิน 1/4 ถังเสมอ"
+    };
+  }
+
+  if (b === "Mazda" && (g === "DI4" || start >= 2013)) {
+    return {
+      status: "check",
+      autoSelect: false,
+      badge: "เช็กหน้างานตามโฉม",
+      note: "รุ่น Skyactiv (GDi) ระบบฉีดน้ำมันเลี้ยงหัวฉีดร่วม 5–10% อยู่แล้ว อาการเข็มตกมักไม่รุนแรงเท่า Honda หากโฉมจอดิจิทัลพบเข็ม/Range เพี้ยน ช่างตรวจและติด STAG FLE-JC (+1,000 บาท) เพิ่มได้ครับ"
+    };
+  }
+
+  if (/^(BMW|MINI|MG|Kia)$/.test(b) && (g === "DI4" || g === "DI6" || g === "?" || start >= 2018)) {
+    return {
+      status: "check",
+      autoSelect: false,
+      badge: "เช็กหน้างานตามโฉม",
+      note: "รถรุ่นใหม่/ยุโรปหลายรุ่นหน้าปัดคำนวณอัตราสิ้นเปลืองจาก ECU และไม่ใช้กล่องรีเซ็ตความต้านทานทั่วไป (ป้องกัน BCM/หน้าปัดฟ้องโค้ด) แนะนำให้ช่างเช็กหน้างานและรักษาน้ำมันติดถังไม่ต่ำกว่า 1/4 ถังเสมอ"
+    };
+  }
+
+  if (b === "Subaru") {
+    return {
+      status: "not_needed",
+      autoSelect: false,
+      badge: "โดยทั่วไปไม่ต้องติด",
+      note: "จอย่อยคำนวณ Range อาจเพี้ยนได้แต่เข็มน้ำมันหลักอ่านตรง โดยทั่วไปไม่นิยมตัดต่อกล่องรีเซ็ตเพิ่ม (ควรเติมน้ำมันติดถังอย่างน้อย 1/4 ถังเสมอ)"
+    };
+  }
+
+  if (b === "Ford") {
+    return {
+      status: "not_needed",
+      autoSelect: false,
+      badge: "โดยทั่วไปไม่ต้องติด",
+      note: "กล่อง BCM ของ Ford อ่อนไหวต่อการตัดต่อสายลูกลอย ช่างไม่แนะนำใส่กล่องรีเซ็ตเกจน้ำมันทั่วไป แนะนำเติมน้ำมันติดถังไว้อย่างน้อย 1/4–ครึ่งถังเสมอ"
+    };
+  }
+
+  if (b === "Chevrolet") {
+    return {
+      status: "not_needed",
+      autoSelect: false,
+      badge: "โดยทั่วไปไม่ต้องติด",
+      note: "โดยทั่วไปไม่ต้องใส่ตัวรีเซ็ตลูกลอยน้ำมัน (บางรุ่นเช่น Cruze / Captiva ช่างจะดูเรื่องตัวหลอกแรงดันน้ำมันแก้ไฟเครื่องโชว์แทน และแนะนำมีน้ำมันติดถังอย่างน้อย 1/4 ถังเสมอ)"
+    };
+  }
+
+  return {
+    status: "not_needed",
+    autoSelect: false,
+    badge: "โดยทั่วไปไม่ต้องติด",
+    note: "รุ่นนี้เกจน้ำมันอ่านค่าจากลูกลอยในถังโดยตรง โดยทั่วไปไม่ต้องใส่ตัวรีเซ็ตเกจวัดน้ำมัน (แนะนำเติมน้ำมันติดถังไว้อย่างน้อย 1/4 ถังเสมอเพื่อถนอมปั๊มติ๊ก)"
+  };
+};

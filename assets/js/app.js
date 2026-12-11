@@ -711,6 +711,17 @@
       }
     }
     if (flags.includes("w")) notes.push("หากรถยังอยู่ในระยะประกันศูนย์ การติดแก๊สอาจมีผลกับประกันเครื่องยนต์ ควรตรวจสอบก่อนตัดสินใจ");
+    const fuelResetInfo = typeof window.getCarFuelResetInfo === "function"
+      ? window.getCarFuelResetInfo(brand, model, engine, years, group, flags)
+      : null;
+    if (fuelResetInfo) {
+      const resetPrefix = fuelResetInfo.status === "recommended"
+        ? "ตัวรีเซ็ตเกจวัดน้ำมัน (แนะนำ +1,000 บาท): "
+        : fuelResetInfo.status === "check"
+          ? "ตัวรีเซ็ตเกจวัดน้ำมัน (เช็กหน้างาน): "
+          : "ตัวรีเซ็ตเกจวัดน้ำมัน (โดยทั่วไปไม่ต้องติด): ";
+      notes.push(resetPrefix + fuelResetInfo.note);
+    }
     if (isAebEligible && aebInfo.model === "MP48") {
       notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท สอบถามช่างได้ครับ)");
       if (/2\.[2-9]|2\.4|2\.7/.test(engine) || hp >= 150) {
@@ -973,10 +984,21 @@
       const addonPillsWrap = addons.length ? createEl("div", { className: "tank-pills" }) : null;
       if (addonPillsWrap) {
         addons.forEach((a) => {
+          const isFuelReset = a.id === "fuel_gauge_reset";
+          const isRec = isFuelReset && fuelResetInfo && fuelResetInfo.status === "recommended";
+          const isCheck = isFuelReset && fuelResetInfo && fuelResetInfo.status === "check";
+          const btnText = isRec
+            ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · แนะนำสำหรับรุ่นนี้)`
+            : isCheck
+              ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · เช็กหน้างาน)`
+              : a.label;
+          if (isRec) {
+            selectedAddons.add(a.label);
+          }
           const abtn = createEl("button", {
             type: "button",
-            className: "chip-btn",
-            textContent: a.label,
+            className: "chip-btn" + (isRec ? " active chip-fuel-rec" : ""),
+            textContent: btnText,
             onClick: () => {
               if (selectedAddons.has(a.label)) {
                 selectedAddons.delete(a.label);
