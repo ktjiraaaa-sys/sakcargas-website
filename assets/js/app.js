@@ -350,7 +350,93 @@
     if (priceTag) {
       return priceTag;
     }
-    return "ทักเช็กราคา";
+    return "สอบถามราคา";
+  }
+
+  function applyLineActionLink(anchorEl, fullMsg) {
+    if (!anchorEl) return;
+    const isMobile = /Android|iPhone|iPad|iPod|Line/i.test(navigator.userAgent || "");
+    if (isMobile) {
+      anchorEl.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(fullMsg);
+      anchorEl.onclick = null;
+      anchorEl.removeAttribute("title");
+    } else {
+      anchorEl.href = "https://line.me/R/ti/p/@scg11";
+      anchorEl.title = "คัดลอกข้อความให้อัตโนมัติและเปิดหน้า QR LINE @scg11";
+      anchorEl.onclick = () => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(fullMsg).catch(() => {});
+        }
+      };
+    }
+  }
+
+  function parseOptionTitleAndBadge(label) {
+    const clean = String(label || "").trim();
+    const match = clean.match(/^(.*?)\s*\(([^()]+)\)$/);
+    if (!match) {
+      return { title: clean, badge: "" };
+    }
+    return { title: match[1].trim(), badge: match[2].trim() };
+  }
+
+  function getTankVisual(tank) {
+    const id = String((tank && tank.id) || "");
+    const label = String((tank && tank.label) || "");
+    if (id.includes("capsule")) {
+      return {
+        img: "assets/img/lpg-tank-capsule.jpg",
+        desc: tank && tank.underbody
+          ? "ถังทรงแคปซูลติดตั้งใต้ท้องรถ คู่การ์ดกันถัง–แกนยึด"
+          : /กระบะท้าย/.test(label)
+            ? "ถังทรงแคปซูลมาตรฐาน 58 ลิตร หรือวางกระบะท้าย 75–96 ลิตร"
+            : "ถังทรงแคปซูลมาตรฐานวางท้ายรถ แข็งแรง คุ้มค่า (รวมใบวิศวกร)"
+      };
+    }
+    if (tank && tank.underbody) {
+      return {
+        img: "assets/img/lpg-tank-donut-underbody.png?v=51",
+        desc: "ถังโดนัทวาล์วนอกติดตั้งใต้ท้องรถ ไม่เสียพื้นที่เบาะ/ห้องโดยสาร (บังคับการ์ดกันถัง +2,000 บาท)"
+      };
+    }
+    return {
+      img: "assets/img/lpg-tank-donut.jpg",
+      desc: "ถังโดนัทวาล์วในวางในหลุมยางอะไหล่ ปิดแผ่นพื้นท้ายรถเรียบสวย"
+    };
+  }
+
+  function getAddonVisual(addonId, fuelResetInfo) {
+    if (addonId === "fuel_pump_cut") {
+      return {
+        img: "assets/img/addon-fuel-pump-cut.png?v=51",
+        title: "ตัวตัดปั๊มติ๊ก",
+        desc: "ตัดการทำงานปั๊มติ๊กน้ำมันอัตโนมัติขณะรถวิ่งแก๊ส ช่วยถนอมอายุการใช้งานปั๊มติ๊ก",
+        badge: "+1,000 บาท"
+      };
+    }
+    if (addonId === "fuel_gauge_reset") {
+      const status = fuelResetInfo && fuelResetInfo.status;
+      return {
+        img: "assets/img/addon-fuel-reset.png?v=51",
+        title: "ตัวรีเซ็ตเกจวัดน้ำมัน",
+        desc: status === "required"
+          ? "จำเป็นสำหรับรุ่นนี้ — ป้องกันเข็ม/ขีดน้ำมันตกหลอกขณะวิ่งแก๊ส (ระบบบังคับเลือกรวมให้แล้ว)"
+          : status === "check"
+            ? "บางโฉมอาจพบเข็มหรือระยะทางน้ำมันลด ช่างช่วยตรวจเช็กหน้างานก่อนติดตั้ง"
+            : "รุ่นนี้โดยทั่วไปเข็มอ่านค่าจากลูกลอยตรง เลือกเพิ่มได้หากต้องการ",
+        badge: status === "required"
+          ? "+1,000 บาท · บังคับรุ่นนี้"
+          : status === "check"
+            ? "+1,000 บาท · เช็กหน้างาน"
+            : "+1,000 บาท"
+      };
+    }
+    return {
+      img: "assets/img/addon-underbody-guard.png?v=51",
+      title: "การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส",
+      desc: "แผ่นเหล็กการ์ดกันกระแทกและแกนยึดถังแก๊สใต้ท้อง เพื่อความปลอดภัยและผ่านเกณฑ์ขนส่ง",
+      badge: "+2,000 บาท · บังคับเมื่อติดใต้ท้อง"
+    };
   }
 
   function formatTankLabelForKit(label, isAebMp48) {
@@ -370,7 +456,7 @@
       .replace(" (+1,000 บาท)", "");
   }
 
-  /* Popup Alert Modal for "ทักเช็กราคา" */
+  /* Popup Alert Modal for "สอบถามราคา" & Quoted Kit Prices */
   let priceModalEl = null;
   let priceModalLastTrigger = null;
 
@@ -400,7 +486,7 @@
       className: "btn btn-line btn-sm",
       target: "_blank",
       rel: "noopener",
-      textContent: "ส่งเช็กราคาผ่าน LINE @scg11"
+      textContent: "สอบถามราคาผ่าน LINE @scg11"
     });
     const telAction = createEl("a", {
       className: "btn btn-crimson btn-sm",
@@ -419,6 +505,12 @@
       onClick: closePriceAlertModal
     });
 
+    const kickerEl = createEl("span", { className: "price-alert-kicker", textContent: "แจ้งเตือนสอบถามราคาตรงรุ่น" });
+    const noticeEl = createEl("p", {
+      className: "price-alert-notice",
+      textContent: "ชุดนี้ราคาขึ้นอยู่กับสเปกหม้อต้ม/หัวฉีดและพื้นที่ถังของรถแต่ละคัน กดส่งข้อมูลให้ช่างแจ้งราคาทาง LINE @scg11 ได้ทันทีครับ"
+    });
+
     const dialog = createEl(
       "div",
       { className: "price-alert-dialog" },
@@ -428,7 +520,7 @@
         createEl(
           "div",
           null,
-          createEl("span", { className: "price-alert-kicker", textContent: "แจ้งเตือนประเมินราคาตรงรุ่น" }),
+          kickerEl,
           createEl("h3", { id: "price-alert-title", textContent: "ข้อมูลชุดแก๊สที่เลือกพร้อมส่งให้ช่าง" })
         ),
         closeTopBtn
@@ -436,10 +528,7 @@
       createEl(
         "div",
         { className: "price-alert-body" },
-        createEl("p", {
-          className: "price-alert-notice",
-          textContent: "ชุดนี้ราคาขึ้นอยู่กับสเปกหม้อต้ม/หัวฉีดและพื้นที่ถังของรถแต่ละคัน กดส่งข้อมูลให้ช่างประเมินราคาทาง LINE ได้ทันทีครับ"
-        }),
+        noticeEl,
         summaryBox,
         createEl("div", { className: "price-alert-actions" }, lineAction, telAction, copyAction, dismissBtn)
       )
@@ -463,7 +552,7 @@
       }
     });
 
-    modal._refs = { summaryBox, lineAction, copyAction, closeTopBtn };
+    modal._refs = { kickerEl, noticeEl, summaryBox, lineAction, copyAction, closeTopBtn };
     document.body.appendChild(modal);
     priceModalEl = modal;
     return modal;
@@ -471,13 +560,24 @@
 
   function openPriceAlertModal(data) {
     const modal = ensurePriceAlertModal();
-    const { summaryBox, lineAction, copyAction, closeTopBtn } = modal._refs;
+    const { kickerEl, noticeEl, summaryBox, lineAction, copyAction, closeTopBtn } = modal._refs;
     priceModalLastTrigger = data.triggerEl || null;
 
     const rows = [
       ["รถที่เลือก", `${data.carLabel} (รหัสเครื่อง ${data.engineCode})`],
       ["ชุดอุปกรณ์", `${data.tierName} · หม้อต้ม ${data.reducer} · หัวฉีด ${data.injector} (รหัส ${data.code})`]
     ];
+    if (data.isQuotedPrice && data.priceText) {
+      const priceDisplay = /^โปรเริ่มต้น/.test(data.priceText) ? data.priceText : `เริ่มต้น ${data.priceText}`;
+      kickerEl.textContent = "ยืนยันราคาติดตั้ง & สอบถามคิวตรงรุ่น";
+      noticeEl.textContent = `ราคาชุดนี้${priceDisplay} (รวมใบวิศวกรรับรอง · อัปเกรดถัง/อุปกรณ์เสริมตามรายการด้านล่าง) กดส่งข้อมูลเข้า LINE @scg11 เพื่อยืนยันราคาตรงรุ่นและเช็กคิวว่างได้ทันทีครับ`;
+      rows.push(["ราคาชุดติดตั้ง", priceDisplay]);
+      lineAction.textContent = "สอบถามราคา / จองคิวผ่าน LINE @scg11";
+    } else {
+      kickerEl.textContent = "แจ้งเตือนสอบถามราคาตรงรุ่น";
+      noticeEl.textContent = "ชุดนี้ราคาขึ้นอยู่กับสเปกหม้อต้ม/หัวฉีดและพื้นที่ถังของรถแต่ละคัน กดส่งข้อมูลให้ช่างแจ้งราคาทาง LINE @scg11 ได้ทันทีครับ";
+      lineAction.textContent = "สอบถามราคาผ่าน LINE @scg11";
+    }
     if (data.tankLabel) rows.push(["รูปแบบถังแก๊ส", data.tankLabel]);
     if (data.addons && data.addons.length) rows.push(["อุปกรณ์เสริม", data.addons.join(", ")]);
 
@@ -492,7 +592,7 @@
       )
     );
 
-    lineAction.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(data.fullMsg);
+    applyLineActionLink(lineAction, data.fullMsg);
     copyAction.textContent = "คัดลอกข้อความ";
     copyAction.onclick = async () => {
       try {
@@ -756,7 +856,19 @@
     let tankHintEl = null;
     let underbodyGuardBtn = null;
     let underbodyGuardLabel = "";
+    let addonPillsWrap = null;
     const tankPillBtns = [];
+
+    function syncAddonNumbers() {
+      if (!addonPillsWrap) return;
+      let visIdx = 1;
+      addonPillsWrap.querySelectorAll(".choice-row").forEach((row) => {
+        if (!row.hidden) {
+          const numEl = row.querySelector(".choice-num");
+          if (numEl) numEl.textContent = String(visIdx++);
+        }
+      });
+    }
 
     function syncUnderbodyGuardAddon() {
       if (underbodyGuardLabel) {
@@ -769,6 +881,7 @@
       if (underbodyGuardBtn) {
         underbodyGuardBtn.hidden = !selectedTankIsUnderbody;
       }
+      syncAddonNumbers();
     }
 
     function syncTankUiForSelectedKit() {
@@ -786,9 +899,21 @@
         tankHintEl.textContent = formatTankHintForKit(tankInfo.hint, isAebMp48);
       }
       tankPillBtns.forEach((btn) => {
-        btn.textContent = formatTankLabelForKit(btn.dataset.baseLabel, isAebMp48);
+        const formatted = formatTankLabelForKit(btn.dataset.baseLabel, isAebMp48);
+        btn.dataset.fullLabel = formatted;
+        const parsed = parseOptionTitleAndBadge(formatted);
+        const titleEl = btn.querySelector(".choice-title");
+        const badgeEl = btn.querySelector(".choice-badge");
+        if (titleEl) titleEl.textContent = parsed.title;
+        if (badgeEl) {
+          if (isAebMp48 && /42 ลิตร/.test(parsed.title)) {
+            badgeEl.textContent = /แนะนำ/.test(formatted) ? "รวมในโปร · แนะนำ" : "รวมในโปร";
+          } else {
+            badgeEl.textContent = parsed.badge || "มาตรฐาน";
+          }
+        }
         if (btn.classList.contains("active")) {
-          selectedTankLabel = btn.textContent;
+          selectedTankLabel = formatted;
         }
       });
       refreshLineMessage();
@@ -813,17 +938,17 @@
       className: "btn btn-line btn-sm",
       target: "_blank",
       rel: "noopener",
-      textContent: "ส่งเช็กราคาทาง LINE"
+      textContent: "สอบถามราคาทาง LINE"
     });
 
     function refreshLineMessage() {
-      const actionText = flags.includes("n") ? "สนใจเปลี่ยน CNG เป็น LPG" : "สนใจเช็กราคาติดแก๊ส LPG";
+      const actionText = flags.includes("n") ? "สนใจเปลี่ยน CNG เป็น LPG" : "สนใจสอบถามราคาติดแก๊ส LPG";
       const kitPart = selectedKitLabel ? ` · ชุด ${selectedKitLabel}` : "";
       const tankPart = selectedTankLabel ? ` · ${selectedTankLabel}` : "";
       const addonPart = selectedAddons.size ? ` · อุปกรณ์เสริม: ${[...selectedAddons].join(", ")}` : "";
       const fullMsg = `${actionText} รถ ${carLabel} [รหัสเครื่อง ${engineCode}]${kitPart}${tankPart}${addonPart}`;
       msgStrong.textContent = fullMsg;
-      lineBtn.href = "https://line.me/R/oaMessage/%40scg11/?" + encodeURIComponent(fullMsg);
+      applyLineActionLink(lineBtn, fullMsg);
       return fullMsg;
     }
 
@@ -867,38 +992,40 @@
           if (isDefault) radio.checked = true;
 
           const priceText = formatKitPrice(kit.code, kit.priceTag);
-          const isCheckPriceBtn = priceText === "ทักเช็กราคา";
-          const priceEl = isCheckPriceBtn
-            ? createEl("button", {
-                type: "button",
-                className: "kit-price-tag kit-price-btn",
-                textContent: "ทักเช็กราคา",
-                title: "กดเพื่อดูรายละเอียดแจ้งเตือนและส่งเช็กราคาให้ช่าง",
-                onClick: (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
-                  radio.checked = true;
-                  optionLabel.classList.add("selected");
-                  selectedKitLabel = kitName;
-                  selectedKitCode = kit.code;
-                  syncTankUiForSelectedKit();
-                  const fullMsg = refreshLineMessage();
-                  openPriceAlertModal({
-                    carLabel,
-                    engineCode,
-                    tierName: tier.name,
-                    reducer: kit.reducer,
-                    injector: kit.injector,
-                    code: kit.code,
-                    tankLabel: selectedTankLabel,
-                    addons: [...selectedAddons],
-                    fullMsg,
-                    triggerEl: priceEl
-                  });
-                }
-              })
-            : createEl("span", { className: "kit-price-tag", textContent: priceText });
+          const isQuotedPrice = priceText !== "สอบถามราคา";
+          const priceEl = createEl("button", {
+            type: "button",
+            className: "kit-price-tag kit-price-btn" + (isQuotedPrice ? " kit-price-btn-quoted" : ""),
+            textContent: priceText,
+            title: isQuotedPrice
+              ? `กดเพื่อดูรายละเอียดราคา ${priceText} และส่งสอบถามผ่าน LINE @scg11`
+              : "กดเพื่อดูรายละเอียดแจ้งเตือนและส่งสอบถามราคาให้ช่าง",
+            onClick: (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              tierGrid.querySelectorAll(".kit-option").forEach((el) => el.classList.remove("selected"));
+              radio.checked = true;
+              optionLabel.classList.add("selected");
+              selectedKitLabel = kitName;
+              selectedKitCode = kit.code;
+              syncTankUiForSelectedKit();
+              const fullMsg = refreshLineMessage();
+              openPriceAlertModal({
+                carLabel,
+                engineCode,
+                tierName: tier.name,
+                reducer: kit.reducer,
+                injector: kit.injector,
+                code: kit.code,
+                priceText,
+                isQuotedPrice,
+                tankLabel: selectedTankLabel,
+                addons: [...selectedAddons],
+                fullMsg,
+                triggerEl: priceEl
+              });
+            }
+          });
 
           const optionLabel = createEl(
             "label",
@@ -985,40 +1112,93 @@
       }
       resultBox.appendChild(tierGrid);
 
-      // 4. Tank Choice Pills
-      const tankPillsWrap = createEl("div", { className: "tank-pills" });
+      // 4. Tank Choice Ordered List with Product Photos
+      const tankPillsWrap = createEl("div", { className: "choice-list", role: "group", "aria-label": "ตัวเลือกรูปแบบถังแก๊ส" });
       tanks.forEach((t, idx) => {
-        const btn = createEl("button", {
-          type: "button",
-          className: "chip-btn" + (idx === 0 ? " active" : ""),
-          textContent: t.label,
-          onClick: () => {
-            tankPillsWrap.querySelectorAll(".chip-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            selectedTankLabel = btn.textContent;
-            selectedTankIsUnderbody = Boolean(t.underbody);
-            syncUnderbodyGuardAddon();
-            refreshLineMessage();
-          }
-        });
+        const parsed = parseOptionTitleAndBadge(t.label);
+        const vis = getTankVisual(t);
+        const isFirst = idx === 0;
+        const btn = createEl(
+          "button",
+          {
+            type: "button",
+            className: "choice-row" + (isFirst ? " active" : ""),
+            onClick: () => {
+              tankPillBtns.forEach((b) => {
+                b.classList.remove("active");
+                const stEl = b.querySelector(".choice-status");
+                if (stEl) stEl.textContent = "กดเลือก";
+              });
+              btn.classList.add("active");
+              const curStatusEl = btn.querySelector(".choice-status");
+              if (curStatusEl) curStatusEl.textContent = "เลือกอยู่";
+              selectedTankLabel = btn.dataset.fullLabel || t.label;
+              selectedTankIsUnderbody = Boolean(t.underbody);
+              syncUnderbodyGuardAddon();
+              refreshLineMessage();
+            }
+          },
+          createEl("span", { className: "choice-num", textContent: String(idx + 1) }),
+          createEl(
+            "span",
+            { className: "choice-thumb" },
+            createEl("img", { src: vis.img, alt: parsed.title, loading: "lazy" })
+          ),
+          createEl(
+            "span",
+            { className: "choice-copy" },
+            createEl("strong", { className: "choice-title", textContent: parsed.title }),
+            createEl("small", { className: "choice-desc", textContent: vis.desc })
+          ),
+          createEl(
+            "span",
+            { className: "choice-side" },
+            createEl("span", { className: "choice-badge", textContent: parsed.badge || "มาตรฐาน" }),
+            createEl("span", { className: "choice-status", textContent: isFirst ? "เลือกอยู่" : "กดเลือก" })
+          )
+        );
         btn.dataset.baseLabel = t.label;
+        btn.dataset.fullLabel = t.label;
         btn.dataset.underbody = t.underbody ? "1" : "0";
         tankPillBtns.push(btn);
         tankPillsWrap.appendChild(btn);
       });
 
-      const addonPillsWrap = addons.length ? createEl("div", { className: "tank-pills" }) : null;
+      addonPillsWrap = addons.length
+        ? createEl("div", { className: "choice-list", role: "group", "aria-label": "ตัวเลือกอุปกรณ์เสริมเพิ่มเติม" })
+        : null;
       if (addonPillsWrap) {
         addons.forEach((a) => {
+          const vis = getAddonVisual(a.id, fuelResetInfo);
           if (a.id === "underbody_guard") {
             underbodyGuardLabel = a.label;
-            underbodyGuardBtn = createEl("button", {
-              type: "button",
-              className: "chip-btn active chip-fuel-req",
-              textContent: "การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท · บังคับเมื่อติดใต้ท้อง)",
-              title: "บังคับติดตั้งเมื่อวางถังใต้ท้องรถ เพื่อความปลอดภัยและผ่านเกณฑ์ขนส่ง",
-              onClick: () => {}
-            });
+            underbodyGuardBtn = createEl(
+              "button",
+              {
+                type: "button",
+                className: "choice-row active is-locked",
+                title: "บังคับติดตั้งเมื่อวางถังใต้ท้องรถ เพื่อความปลอดภัยและผ่านเกณฑ์ขนส่ง",
+                onClick: () => {}
+              },
+              createEl("span", { className: "choice-num", textContent: "3" }),
+              createEl(
+                "span",
+                { className: "choice-thumb" },
+                createEl("img", { src: vis.img, alt: vis.title, loading: "lazy" })
+              ),
+              createEl(
+                "span",
+                { className: "choice-copy" },
+                createEl("strong", { className: "choice-title", textContent: vis.title }),
+                createEl("small", { className: "choice-desc", textContent: vis.desc })
+              ),
+              createEl(
+                "span",
+                { className: "choice-side" },
+                createEl("span", { className: "choice-badge", textContent: vis.badge }),
+                createEl("span", { className: "choice-status", textContent: "บังคับติด" })
+              )
+            );
             underbodyGuardBtn.disabled = true;
             underbodyGuardBtn.setAttribute("aria-disabled", "true");
             underbodyGuardBtn.hidden = !selectedTankIsUnderbody;
@@ -1027,31 +1207,48 @@
           }
           const isFuelReset = a.id === "fuel_gauge_reset";
           const isReq = isFuelReset && fuelResetInfo && fuelResetInfo.status === "required";
-          const isCheck = isFuelReset && fuelResetInfo && fuelResetInfo.status === "check";
-          const btnText = isReq
-            ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · จำเป็นสำหรับรุ่นนี้)`
-            : isCheck
-              ? `${a.label.replace(" (+1,000 บาท)", "")} (+1,000 บาท · เช็กหน้างาน)`
-              : a.label;
           if (isReq) {
             selectedAddons.add(a.label);
           }
-          const abtn = createEl("button", {
-            type: "button",
-            className: "chip-btn" + (isReq ? " active chip-fuel-req" : ""),
-            textContent: btnText,
-            onClick: () => {
-              if (isReq) return;
-              if (selectedAddons.has(a.label)) {
-                selectedAddons.delete(a.label);
-                abtn.classList.remove("active");
-              } else {
-                selectedAddons.add(a.label);
-                abtn.classList.add("active");
+          const abtn = createEl(
+            "button",
+            {
+              type: "button",
+              className: "choice-row" + (isReq ? " active is-locked" : ""),
+              onClick: () => {
+                if (isReq) return;
+                const stEl = abtn.querySelector(".choice-status");
+                if (selectedAddons.has(a.label)) {
+                  selectedAddons.delete(a.label);
+                  abtn.classList.remove("active");
+                  if (stEl) stEl.textContent = "กดเลือก";
+                } else {
+                  selectedAddons.add(a.label);
+                  abtn.classList.add("active");
+                  if (stEl) stEl.textContent = "เลือกอยู่";
+                }
+                refreshLineMessage();
               }
-              refreshLineMessage();
-            }
-          });
+            },
+            createEl("span", { className: "choice-num", textContent: "1" }),
+            createEl(
+              "span",
+              { className: "choice-thumb" },
+              createEl("img", { src: vis.img, alt: vis.title, loading: "lazy" })
+            ),
+            createEl(
+              "span",
+              { className: "choice-copy" },
+              createEl("strong", { className: "choice-title", textContent: vis.title }),
+              createEl("small", { className: "choice-desc", textContent: vis.desc })
+            ),
+            createEl(
+              "span",
+              { className: "choice-side" },
+              createEl("span", { className: "choice-badge", textContent: vis.badge }),
+              createEl("span", { className: "choice-status", textContent: isReq ? "บังคับติด" : "กดเลือก" })
+            )
+          );
           if (isReq) {
             abtn.disabled = true;
             abtn.setAttribute("aria-disabled", "true");
