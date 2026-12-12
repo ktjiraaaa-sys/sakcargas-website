@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (416 Models)
+   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (422 Models)
    จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
    เงื่อนไขที่เจ้าของกำหนด:
    - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
@@ -512,7 +512,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "2.4",
+    "2.4 (AH10 / AH20)",
     "ราว 2002–2014",
     "M4",
     "2AZ-FE",
@@ -521,7 +521,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "2.5",
+    "2.5 (AH30 · ขับหน้า 2WD)",
     "2015",
     "M4H",
     "2AR-FE",
@@ -530,7 +530,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "3.0–3.5 V6",
+    "3.0–3.5 V6 (AH10 / AH20)",
     "ราว 2002–2015",
     "M6",
     "1MZ-FE / 2GR-FE",
@@ -539,7 +539,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "ไฮบริด",
+    "ไฮบริด E-Four (AH10 / AH20)",
     "ราว 2002–2015",
     "M4HY",
     "2AZ-FXE / 2AR-FXE",
@@ -827,7 +827,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "2.5",
+    "2.5 (AH30 · ขับหน้า 2WD)",
     "2016–ราว 2023",
     "M4H",
     "2AR-FE",
@@ -836,7 +836,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "3.5 V6",
+    "3.5 V6 (AH30)",
     "2016–2017",
     "M6",
     "2GR-FE",
@@ -845,7 +845,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "3.5 V6",
+    "3.5 V6 (AH30)",
     "ราว 2018–2023",
     "?",
     "2GR-FKS",
@@ -854,7 +854,7 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "2.5 ไฮบริด",
+    "2.5 ไฮบริด E-Four (AH30)",
     "2016–2022",
     "M4HY",
     "2AR-FXE",
@@ -863,7 +863,16 @@ const TOYOTA_CARS = [
   ],
   [
     "Alphard / Vellfire",
-    "2.5 ไฮบริด โฉมใหม่",
+    "2.5 ไฮบริด ขับหน้า 2WD (AH40)",
+    "2023–ปัจจุบัน",
+    "DUO",
+    "A25A-FXS",
+    250,
+    "dhw"
+  ],
+  [
+    "Alphard / Vellfire",
+    "2.5 ไฮบริด E-Four ขับ 4 (AH40)",
     "2023–ปัจจุบัน",
     "DUO",
     "A25A-FXS",
@@ -1353,7 +1362,16 @@ const OTHER_CARS = {
     ],
     [
       "CR-V",
-      "2.4",
+      "2.4 รุ่น 5 ที่นั่ง (S / ES · Gen 5)",
+      "2017–2021",
+      "M4H",
+      "K24W9",
+      173,
+      "vc"
+    ],
+    [
+      "CR-V",
+      "2.4 รุ่น 7 ที่นั่ง (E / EL · Gen 5)",
       "2017–2021",
       "M4H",
       "K24W9",
@@ -1470,7 +1488,7 @@ const OTHER_CARS = {
     ],
     [
       "Odyssey",
-      "2.3",
+      "2.3 (RA6)",
       "1999–2003",
       "M4",
       "F23A",
@@ -1479,7 +1497,7 @@ const OTHER_CARS = {
     ],
     [
       "Odyssey",
-      "2.4",
+      "2.4 (RB1 / RB3)",
       "2004–2013",
       "M4H",
       "K24A",
@@ -1488,7 +1506,7 @@ const OTHER_CARS = {
     ],
     [
       "Odyssey",
-      "2.4",
+      "2.4 (RC1)",
       "2014–2023",
       "M4H",
       "K24W",
@@ -3024,10 +3042,19 @@ const OTHER_CARS = {
     ],
     [
       "3 Series",
-      "318i / 320i 2.0 (E46 / E90)",
-      "2001–2012",
+      "318i / 320i 2.0 (E46)",
+      "2001–2005",
       "M4H",
       "N42 / N46",
+      150,
+      "c"
+    ],
+    [
+      "3 Series",
+      "318i / 320i 2.0 (E90)",
+      "2005–2012",
+      "M4H",
+      "N46",
       150,
       "c"
     ],
@@ -3132,8 +3159,17 @@ const OTHER_CARS = {
     ],
     [
       "5 Series",
-      "523i / 525i / 530i I6 (E60 / F10)",
-      "2005–2012",
+      "523i / 525i / 530i I6 (E60)",
+      "2005–2010",
+      "M6",
+      "N52",
+      204,
+      "c"
+    ],
+    [
+      "5 Series",
+      "523i / 528i I6 (F10)",
+      "2010–2012",
       "M6",
       "N52",
       204,
@@ -3267,11 +3303,20 @@ const OTHER_CARS = {
     ],
     [
       "X5",
-      "3.0i / 3.0si I6 (E53 / E70)",
-      "2000–2010",
+      "3.0i I6 (E53)",
+      "2000–2006",
       "M6",
-      "M54 / N52",
+      "M54",
       231,
+      "c"
+    ],
+    [
+      "X5",
+      "3.0si I6 (E70)",
+      "2007–2010",
+      "M6",
+      "N52",
+      272,
       "c"
     ],
     [
@@ -3296,8 +3341,17 @@ const OTHER_CARS = {
   "MINI": [
     [
       "Cooper / One",
-      "1.6 (R50 / R52)",
+      "1.6 Hatchback (R50)",
       "2001–2006",
+      "M4",
+      "W10",
+      115,
+      "c"
+    ],
+    [
+      "Cooper / One",
+      "1.6 เปิดประทุน (R52)",
+      "2004–2008",
       "M4",
       "W10",
       115,
@@ -3804,7 +3858,7 @@ const OTHER_CARS = {
     ],
     [
       "LM300h",
-      "2.5 ไฮบริด (AH30)",
+      "2.5 ไฮบริด E-Four (AH30)",
       "2020–2023",
       "M4HY",
       "2AR-FXE",
@@ -3813,7 +3867,7 @@ const OTHER_CARS = {
     ],
     [
       "LM350h",
-      "2.5 ไฮบริด (AW10)",
+      "2.5 ไฮบริด E-Four (AW10)",
       "2023–ปัจจุบัน",
       "DUO",
       "A25A-FXS",
@@ -4451,38 +4505,86 @@ window.TANK_PROFILES = {
       { id: "donut_in_42", label: "ถังโดนัท 42 ลิตร (+1,000 บาท · วางบนพื้นท้ายรถ/ตีกล่องครอบ)" }
     ]
   },
-  MPV_COMPACT_UNDER: {
-    underbodyRequired: true,
-    hint: "รถครอบครัว 7 ที่นั่งต้องติดตั้งถังใต้ท้อง (ไม่เสียพื้นที่เบาะแถว 3) ระบบบังคับเลือกการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท) ให้อัตโนมัติ",
+  SIENTA_WELL: {
+    hint: "Toyota Sienta ยางอะไหล่วางด้านบนในหลุมท้ายรถ ใส่ถังโดนัทขนาด 33 ลิตร หรือใหญ่สุดได้ 38 ลิตร (ปิดพื้นเรียบ ไม่เบียดเบาะแถว 3) หรือเลือกถังแคปซูลท้ายรถ",
     tanks: [
-      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ติดตั้งใต้ท้อง · แนะนำ)", underbody: true },
-      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง)", underbody: true }
+      { id: "donut_in_33", label: "ถังโดนัทวาล์วใน 33 ลิตร (แนะนำ · พอดีหลุม)" },
+      { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร (ขนาดใหญ่สุดที่ใส่หลุมได้)" },
+      { id: "capsule_42", label: "ถังแคปซูล 42 ลิตร (วางด้านบนหลังเบาะ)" }
     ]
   },
-  ODYSSEY_MAGIC_SEAT: {
-    hint: "Honda Odyssey โฉม RB1/RC1 มีเบาะแถว 3 พับเก็บลงหลุม (Magic Seat) ช่างวัดพื้นที่หน้างานเพื่อเลือกถังโดนัทฝังหลุมให้ไม่ติดกลไกพับเบาะ หรือประเมินระยะติดตั้งใต้ท้องรถ (+การ์ดกันถัง +2,000 บาท)",
+  MPV_COMPACT_UNDER: {
+    underbodyRequired: false,
+    hint: "กลุ่มรถครอบครัว / SUV ยางอะไหล่ใต้ท้อง นิยมติดถังโดนัทวาล์วนอกใต้ท้อง 42–54 ลิตร (+การ์ดกันถังแก๊ส–แกนยึด +2,000 บาท เพื่อคงเบาะแถว 3) หรือเลือกวางถังแคปซูลด้านบนท้ายรถได้",
     tanks: [
-      { id: "donut_in_42", label: "ถังโดนัท 42 ลิตร (+1,000 บาท · ฝังหลุมไม่ติดเบาะแถว 3 · เช็กหน้างาน)" },
-      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ติดตั้งใต้ท้อง · เช็กระยะห่างหน้างาน)", underbody: true },
-      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (วางท้ายรถ)" }
+      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ติดตั้งใต้ท้อง · แนะนำ)", underbody: true },
+      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง)", underbody: true },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (วางด้านบนท้ายรถ · ไม่เสียค่าการ์ดใต้ท้อง)", underbody: false }
+    ]
+  },
+  ODYSSEY_RB_WELL: {
+    underbodyRequired: false,
+    hint: "Honda Odyssey โฉม RB1 / RB3 ด้านบนพื้นท้ายรถมีหลุมยางอะไหล่บาง สามารถวางถังโดนัท 38–42 ลิตรในหลุม (ช่างวัดความสูงไม่ให้ดันแผ่นพับเบาะแถว 3) หรือเลือกติดถังใต้ท้อง/แคปซูลท้ายรถ",
+    tanks: [
+      { id: "donut_in_38", label: "ถังโดนัทวาล์วใน 38 ลิตร (หลุมท้ายรถ · ไม่ดันเบาะแถว 3 · แนะนำ)", underbody: false },
+      { id: "donut_in_42", label: "ถังโดนัท 42 ลิตร (+1,000 บาท · หลุมท้ายรถ · วัดความสูงหน้างาน)", underbody: false },
+      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ติดตั้งใต้ท้อง · เช็กระยะหน้างาน)", underbody: true },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (วางด้านบนท้ายรถ)", underbody: false }
+    ]
+  },
+  ODYSSEY_RC_NOWELL: {
+    underbodyRequired: false,
+    hint: "Honda Odyssey โฉม RC1 ด้านบนท้ายรถไม่มีหลุมยางอะไหล่ (เป็นแอ่งพับเบาะแถว 3 Magic Seat เต็มพื้นที่) แนะนำติดถังโดนัทวาล์วนอกใต้ท้อง 42 ลิตร (+การ์ดกันถัง +2,000 บาท · เช็กระยะหน้างาน) หรือวางถังแคปซูลท้ายรถ",
+    tanks: [
+      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ติดตั้งใต้ท้อง · เช็กระยะหน้างาน · แนะนำ)", underbody: true },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (วางด้านบนท้ายรถ · พับเบาะแถว 3 ไม่ได้)", underbody: false }
     ]
   },
   PPV_LARGE_MPV_UNDER: {
-    underbodyRequired: true,
-    hint: "รถ PPV / MPV ใหญ่ต้องติดตั้งถังใต้ท้อง (คงพื้นที่ห้องโดยสารครบ 100%) ระบบบังคับเลือกการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท) ให้อัตโนมัติ",
+    underbodyRequired: false,
+    hint: "กลุ่ม PPV / MPV ใหญ่ที่ยางอะไหล่แขวนใต้ท้อง นิยมติดถังโดนัทวาล์วนอกใต้ท้อง 54–72 ลิตร (+การ์ดกันถังแก๊ส–แกนยึด +2,000 บาท) หรือเลือกวางถังแคปซูลด้านบนท้ายรถได้ (ไม่ต้องติดการ์ดใต้ท้อง)",
     tanks: [
       { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง · แนะนำ)", underbody: true },
-      { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก 72 ลิตร (ติดตั้งใต้ท้อง)", underbody: true }
+      { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก 72 ลิตร (ติดตั้งใต้ท้อง)", underbody: true },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (วางด้านบนท้ายรถ · ไม่เสียค่าการ์ดใต้ท้อง)", underbody: false }
+    ]
+  },
+  ALPHARD_AH30_40_DUAL: {
+    underbodyRequired: false,
+    hint: "Alphard / Vellfire โฉม AH30 / AH40 ขับหน้า (2WD) ติดได้ทั้ง 2 แบบ: โดนัทวาล์วนอกใต้ท้อง 48–68 ลิตร (+การ์ดกันถัง +2,000 บาท พื้นที่ท้ายเต็ม 100%) หรือวางถังโดนัท 42–54 ลิตรในหลุมลึกท้ายรถด้านบน (ไม่ต้องติดการ์ดใต้ท้อง)",
+    tanks: [
+      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง · แนะนำ)", underbody: true },
+      { id: "donut_in_54", label: "ถังโดนัท 54 ลิตร (+2,000 บาท · วางในหลุมลึกท้ายรถด้านบน)", underbody: false },
+      { id: "donut_in_42", label: "ถังโดนัท 42 ลิตร (+1,000 บาท · วางในหลุมลึกท้ายรถด้านบน)", underbody: false },
+      { id: "capsule_58", label: "ถังแคปซูล 58 ลิตร (วางด้านบนท้ายรถ)", underbody: false }
+    ]
+  },
+  ALPHARD_EFOUR_DUAL: {
+    underbodyRequired: false,
+    hint: "รุ่น Hybrid E-Four (ขับ 4 มีมอเตอร์ไฟฟ้าหลัง) ติดได้ทั้ง 2 แบบ: โดนัทวาล์วนอกใต้ท้อง 42–54 ลิตร (+การ์ดกันถัง +2,000 บาท · ช่างวัดระยะพ้นมอเตอร์หลังหน้างาน) หรือวางถังโดนัท 42–54 ลิตรในหลุมลึกท้ายรถด้านบน",
+    tanks: [
+      { id: "donut_out_42", label: "ถังโดนัทวาล์วนอก 42 ลิตร (ใต้ท้องพ้นมอเตอร์หลัง · แนะนำ)", underbody: true },
+      { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ใต้ท้อง · วัดระยะพ้นมอเตอร์หลัง)", underbody: true },
+      { id: "donut_in_42", label: "ถังโดนัท 42 ลิตร (+1,000 บาท · วางในหลุมลึกท้ายรถด้านบน)", underbody: false },
+      { id: "donut_in_54", label: "ถังโดนัท 54 ลิตร (+2,000 บาท · วางในหลุมลึกท้ายรถด้านบน)", underbody: false }
     ]
   },
   PICKUP_VAN_UNDER: {
-    underbodyRequired: true,
-    hint: "กระบะและรถตู้นิยมติดตั้งถังใต้ท้อง (บังคับการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท) หรือเลือกวางถังแคปซูลบนกระบะท้าย",
+    underbodyRequired: false,
+    hint: "กระบะและรถตู้นิยมติดตั้งถังใต้ท้อง (บังคับการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท) หรือเลือกวางถังแคปซูลบนกระบะท้าย/ในรถ",
     tanks: [
       { id: "donut_out_54", label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง · แนะนำ)", underbody: true },
       { id: "donut_out_72", label: "ถังโดนัทวาล์วนอก 72 ลิตร (ติดตั้งใต้ท้อง)", underbody: true },
       { id: "capsule_out_58_75", label: "ถังแคปซูล 58–75 ลิตร (ติดตั้งใต้ท้อง)", underbody: true },
       { id: "capsule_58_96", label: "ถังแคปซูล 58 ลิตร (เริ่มต้น) / 75–96 ลิตร (วางกระบะท้าย)", underbody: false }
+    ]
+  },
+  MINI_R50_UNDER: {
+    underbodyRequired: false,
+    hint: "MINI โฉม R50 รุ่นธรรมดา (ไม่ใช่ Cooper S) มียางอะไหล่แขวนใต้ท้องหลัง สามารถเช็กระยะติดถังโดนัทวาล์วนอกใต้ท้อง 33–38 ลิตร (+การ์ดกันถัง +2,000 บาท) หรือวางถังแคปซูล 42 ลิตรในท้ายรถ",
+    tanks: [
+      { id: "capsule_42", label: "ถังแคปซูล 42 ลิตร (วางท้ายรถ · แนะนำ)", underbody: false },
+      { id: "donut_out_38", label: "ถังโดนัทวาล์วนอก 38 ลิตร (ใต้ท้อง · เช็กระยะหน้างาน)", underbody: true }
     ]
   },
   EURO_WELL: {
@@ -4532,7 +4634,7 @@ window.CAR_TANK_PROFILE_MAP = {
   "Yaris Cross": "COMPACT_SUV_WELL",
   "Corolla Cross": "COMPACT_SUV_WELL",
   "C-HR": "COMPACT_SUV_WELL",
-  "Sienta": "MPV_COMPACT_UNDER",
+  "Sienta": "SIENTA_WELL",
   "Veloz": "MPV_COMPACT_UNDER",
   "Hilux Champ": "PICKUP_VAN_UNDER",
   // Honda
@@ -4704,8 +4806,8 @@ window.CAR_TANK_PROFILE_MAP = {
   "RX330": "PPV_LARGE_MPV_UNDER",
   "RX350": "SUV_WELL",
   "RX350h": "SUV_WELL",
-  "LM300h": "PPV_LARGE_MPV_UNDER",
-  "LM350h": "PPV_LARGE_MPV_UNDER",
+  "LM300h": "ALPHARD_EFOUR_DUAL",
+  "LM350h": "ALPHARD_EFOUR_DUAL",
   "LX470": "PPV_LARGE_MPV_UNDER"
 };
 
@@ -4714,6 +4816,7 @@ window.getCarTankOptions = function (brand, model, engine, flags, yearsStr) {
   const m = String(model || "");
   const e = String(engine || "");
   const { start } = window.parseCarYearRange(yearsStr || "");
+  const isHybrid = String(flags || "").includes("h");
   let profileId = window.CAR_TANK_PROFILE_MAP[m] || "COMPACT_SEDAN";
 
   if (
@@ -4721,75 +4824,81 @@ window.getCarTankOptions = function (brand, model, engine, flags, yearsStr) {
     (b === "Lexus" && /^(RX300|RX330|RX350)$/.test(m) && /XU30/i.test(e))
   ) {
     profileId = "PPV_LARGE_MPV_UNDER";
-  } else if (b === "Honda" && m === "CR-V" && /e:HEV/i.test(e)) {
+  } else if (b === "Toyota" && m === "Alphard / Vellfire") {
+    if (/AH10 \/ AH20/i.test(e)) {
+      profileId = isHybrid ? "MPV_COMPACT_UNDER" : "PPV_LARGE_MPV_UNDER";
+    } else if (/E-Four/i.test(e) && /AH30|AH40/i.test(e)) {
+      profileId = "ALPHARD_EFOUR_DUAL";
+    } else if (/AH30|AH40/i.test(e)) {
+      profileId = "ALPHARD_AH30_40_DUAL";
+    }
+  } else if (b === "Honda" && m === "CR-V" && (/e:HEV/i.test(e) || /7 ที่นั่ง/i.test(e))) {
     profileId = "CROSSOVER_NOWELL";
   } else if (b === "Honda" && m === "HR-V" && /e:HEV/i.test(e)) {
     profileId = "COMPACT_SUV_WELL";
-  } else if (b === "Honda" && m === "Odyssey" && start >= 2004) {
-    profileId = "ODYSSEY_MAGIC_SEAT";
+  } else if (b === "Honda" && m === "Odyssey") {
+    if (/RB1/i.test(e)) {
+      profileId = "ODYSSEY_RB_WELL";
+    } else if (/RC1/i.test(e)) {
+      profileId = "ODYSSEY_RC_NOWELL";
+    }
   } else if (b === "BMW" && m === "X3" && /E83/i.test(e)) {
     profileId = "MPV_COMPACT_UNDER";
   } else if (b === "BMW" && m === "3 Series" && /\(E46\)/i.test(e)) {
     profileId = "EURO_WELL";
   } else if (b === "BMW" && m === "5 Series" && /\((E39 \/ E60|E60)\)/i.test(e)) {
     profileId = "EURO_WELL";
+  } else if (b === "BMW" && m === "X5" && /\(E53\)/i.test(e)) {
+    profileId = "EURO_WELL";
+  } else if (b === "MINI" && m === "Cooper / One" && /\(R50\)/i.test(e)) {
+    profileId = "MINI_R50_UNDER";
   }
 
   const profile = window.TANK_PROFILES[profileId] || window.TANK_PROFILES.COMPACT_SEDAN;
-  const isHybrid = String(flags || "").includes("h");
   let hint = (b === "Chevrolet" && m === "Captiva")
-    ? "Chevrolet Captiva ทั้งโฉมเก่าและใหม่ ยางอะไหล่แขวนใต้ท้องรถ นิยมติดถังโดนัทวาล์วนอกใต้ท้อง 42–54 ลิตร (ระบบบังคับเลือกการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาทให้อัตโนมัติ)"
+    ? "Chevrolet Captiva ทั้งโฉมเก่าและใหม่ ยางอะไหล่แขวนใต้ท้องรถ นิยมติดถังโดนัทวาล์วนอกใต้ท้อง 42–54 ลิตร (ระบบบังคับเลือกการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาทเมื่อเลือกใต้ท้อง) หรือวางถังแคปซูลด้านบนท้ายรถได้"
     : (b === "BMW" && m === "X3" && /E83/i.test(e))
-      ? "BMW X3 โฉม E83 ยางอะไหล่แขวนใต้ท้องรถด้านหลัง ติดถังโดนัทวาล์วนอกใต้ท้อง 42–54 ลิตร (ระบบบังคับเลือกการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาทให้อัตโนมัติ)"
+      ? "BMW X3 โฉม E83 ยางอะไหล่แขวนใต้ท้องรถด้านหลัง ติดถังโดนัทวาล์วนอกใต้ท้อง 42–54 ลิตร (+การ์ดกันถังแก๊ส +2,000 บาท) หรือวางถังแคปซูลด้านบนท้ายรถได้"
       : profile.hint;
 
   if (isHybrid) {
     hint += " · รุ่นไฮบริดช่างตรวจตำแหน่งแบตเตอรี่ท้ายรถหน้างานก่อนยืนยันขนาดถัง";
   }
-  if (b === "Honda" && m === "CR-V" && /e:HEV/i.test(e)) {
+  if (b === "Toyota" && m === "Alphard / Vellfire" && /AH10 \/ AH20/i.test(e)) {
+    hint += isHybrid
+      ? " · โฉม AH10 / AH20 Hybrid E-Four มียางอะไหล่ใต้ท้องและมอเตอร์หลัง ช่างวัดระยะใต้ท้องหน้างานได้ราว 42–54 ลิตร"
+      : " · โฉม AH10 / AH20 ยางอะไหล่แขวนใต้ท้องด้านหลัง ไม่มีหลุมยางอะไหล่ในรถ";
+  } else if (b === "Toyota" && /^(Commuter|Ventury|Granvia)$/.test(m)) {
+    hint += " · รถตู้วิ่งงานนิยมวางถังแคปซูล 58–96 ลิตรในรถ/ใต้เบาะหลัง หรือเลือกติดใต้ท้องตามการใช้งาน";
+  } else if (b === "Honda" && m === "CR-V" && /e:HEV/i.test(e)) {
     hint += " · CR-V Gen 6 e:HEV พื้นที่หลุมท้ายรถเป็นตำแหน่งแบตฯ ไฮบริด (ให้ชุดปะยาง ไม่มีหลุมยางอะไหล่)";
   } else if (b === "Honda" && m === "CR-V" && start === 2002) {
     hint += " · โฉม Gen 2 ยางอะไหล่ห้อยประตูท้าย แต่มีหลุมโต๊ะปิกนิกในพื้นท้ายรถ ใส่ถังโดนัท 42–54 ลิตรปิดแผ่นเรียบได้";
-  } else if (b === "Honda" && m === "CR-V" && start === 2017) {
-    hint += " · โฉม Gen 5 รุ่น 5 ที่นั่ง (S/ES) มีหลุมยางอะไหล่ท้ายรถ ส่วนรุ่น 7 ที่นั่ง (E/EL) ยางอะไหล่อยู่ใต้ท้อง (เลือกติดถังใต้ท้อง 54 ลิตร + การ์ดกันถัง +2,000 บาทได้)";
+  } else if (b === "Honda" && m === "CR-V" && /5 ที่นั่ง/i.test(e)) {
+    hint += " · CR-V Gen 5 รุ่น 5 ที่นั่ง (S/ES) ยางอะไหล่ล้อเต็มอยู่ในหลุมด้านบนท้ายรถ ใส่ถังโดนัท 54 ลิตรปิดแผ่นพื้นเรียบได้";
+  } else if (b === "Honda" && m === "CR-V" && /7 ที่นั่ง/i.test(e)) {
+    hint += " · CR-V Gen 5 รุ่น 7 ที่นั่ง (E/EL) สเปกไทยให้ชุดปะยางฉุกเฉิน ไม่มีหลุมยางอะไหล่ด้านบนเพราะเป็นเบาะแถว 3 (เลือกวางแคปซูลท้ายรถ / ตีพื้นยก หรือให้ช่างเช็กระยะติดใต้ท้องหน้างาน)";
   } else if (b === "Honda" && m === "HR-V" && /e:HEV/i.test(e)) {
     hint += " · HR-V e:HEV มีชุดแบตฯ ไฮบริดใต้พื้นท้าย ทำให้หลุมตื้นลง (นิยมถังโดนัท 42 ลิตร · ช่างตรวจหน้างาน)";
   } else if (b === "Honda" && m === "Stream") {
-    hint += " · ช่างไทยนิยมติดถังโดนัทวาล์วนอกใต้ท้อง 42 ลิตรเพื่อคงพื้นที่พับเบาะแถว 3";
+    hint += " · ช่างไทยนิยมติดถังโดนัทวาล์วนอกใต้ท้อง 42 ลิตรเพื่อคงพื้นที่พับเบาะแถว 3 (หรือวางแคปซูลท้ายรถ)";
   } else if (b === "Mitsubishi" && m === "Xpander / Xpander Cross" && isHybrid) {
-    hint += " · รุ่น Xpander HEV ตัดยางอะไหล่ออกเพื่อวางชุดไฮบริดใต้ท้อง ช่างต้องวัดระยะพ้นชุดแบตฯ/สายไฟแรงสูงหน้างานก่อนยืนยันขนาดถัง";
+    hint += " · รุ่น Xpander HEV ตัดยางอะไหล่ออกเพื่อวางชุดไฮบริดใต้ท้อง ช่างต้องวัดระยะพ้นชุดแบตฯ/สายไฟแรงสูงหน้างาน (หากไม่พ้นเลือกวางแคปซูลด้านบน)";
   } else if (b === "Mitsubishi" && m === "Pajero") {
     hint += " · Pajero V60/V70 ยางอะไหล่ห้อยประตูท้าย ไม่มีหลุมในพื้น เลือกวางแคปซูลท้ายรถหรือให้ช่างวัดระยะติดใต้ท้องหน้างาน";
-  } else if (b === "Toyota" && m === "Alphard / Vellfire" && isHybrid) {
-    hint += " · รุ่น Hybrid E-Four มีมอเตอร์ไฟฟ้าหลัง ช่างวัดระยะใต้ท้องหน้างานเพื่อเลือกขนาดถังโดนัทวาล์วนอก 42–54 ลิตรให้พ้นมอเตอร์หลัง";
-  } else if (b === "Toyota" && m === "Sienta") {
-    hint += " · Sienta ระยะคานหลังใต้ท้องค่อนข้างจำกัด ช่างวัดระยะจริงหน้างาน (นิยมโดนัท 33–42 ลิตร)";
   } else if (b === "Toyota" && m === "Innova" && /Zenix/i.test(e)) {
     hint += " · Innova Zenix สเปกไทยให้ชุดปะยาง แต่โครงสร้างใต้ท้องหลังว่างรองรับถังโดนัทใต้ท้องราว 48 ลิตร + การ์ดกันถัง";
-  } else if (b === "BMW" && m === "3 Series" && /E46 \/ E90/i.test(e)) {
-    hint += " · โฉม E46 มีหลุมยางอะไหล่ในรถใส่โดนัทได้ ส่วนโฉม E90 เป็นยาง Runflat ไม่มีหลุมยางอะไหล่";
-  } else if (b === "BMW" && m === "5 Series" && /E60 \/ F10/i.test(e)) {
-    hint += " · โฉม E60 มีหลุมยางอะไหล่ในรถ ส่วนโฉม F10 เป็นยาง Runflat ไม่มีหลุมยางอะไหล่";
-  } else if (b === "BMW" && m === "X5" && /E53 \/ E70/i.test(e)) {
-    hint += " · โฉม E53 มีหลุมยางอะไหล่ในรถใส่โดนัท 42–54 ลิตรได้ ส่วนโฉม E70 เป็นยาง Runflat (รุ่น 5 ที่นั่งมีช่องตื้น รุ่น 7 ที่นั่งไม่มีหลุม) ช่างตรวจหน้างาน";
-  } else if (b === "MINI" && m === "Cooper / One" && /R50/i.test(e)) {
-    hint += " · โฉม R50 รุ่นธรรมดา (ไม่ใช่ Cooper S) มียางอะไหล่แขวนใต้ท้องหลัง ส่วนรุ่น R52/โฉมอื่นใช้ยาง Runflat ไม่มีหลุม ช่างตรวจหน้างาน";
   } else if (b === "Lexus" && /^(IS300h|GS300h)$/.test(m)) {
     hint += " · แบตฯ ไฮบริดวางตั้งหลังพนักพิงเบาะหลัง แนะนำถังโดนัทวาล์วในหลุมยางอะไหล่แทนแคปซูล";
-  } else if (b === "Lexus" && /^(LM300h|LM350h)$/.test(m)) {
-    hint += " · รุ่น E-Four มีมอเตอร์ไฟฟ้าหลัง ช่างวัดระยะใต้ท้องหน้างานเพื่อเลือกขนาดถังโดนัทวาล์วนอก 42–54 ลิตรให้พ้นมอเตอร์หลัง";
   }
 
   const tanks = profile.tanks.map(function (t) {
     return { id: t.id, label: t.label, underbody: Boolean(t.underbody) };
   });
-  if (b === "Honda" && m === "CR-V" && start === 2017) {
-    tanks.push({
-      id: "donut_out_54",
-      label: "ถังโดนัทวาล์วนอก 54 ลิตร (ติดตั้งใต้ท้อง · สำหรับรุ่น 7 ที่นั่ง)",
-      underbody: true
-    });
-  } else if (profileId === "SUV_WELL" || (b === "Mitsubishi" && m === "Pajero")) {
+  if (
+    (b === "Honda" && m === "CR-V" && /7 ที่นั่ง/i.test(e)) ||
+    (b === "Mitsubishi" && m === "Pajero")
+  ) {
     tanks.push({
       id: "custom_underbody",
       label: "ติดถังใต้ท้องรถ (โดนัทวาล์วนอก · เช็กระยะห่างหน้างาน)",

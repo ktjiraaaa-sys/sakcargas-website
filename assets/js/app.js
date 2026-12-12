@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sakcargas Autoservice — Frontend Application Logic
    1. Live Bangkok Open/Closed Status Pill
-   2. Instant Car Search (Thai & English aliases) + 416-Car LPG Kit Finder
+   2. Instant Car Search (Thai & English aliases) + 422-Car LPG Kit Finder
    3. Interactive LPG Fuel Savings Estimator
    4. Portfolio Gallery Category Filter & Prev/Next Lightbox Modal
    5. Mobile Menu & Scroll-Spy Active Nav Highlighting
@@ -73,7 +73,7 @@
   updateShopStatus();
 
   /* ------------------------------------------------------------------------
-     2. Interactive Car LPG Kit Finder (416 Models + Thai/English Quick Search)
+     2. Interactive Car LPG Kit Finder (422 Models + Thai/English Quick Search)
      ------------------------------------------------------------------------ */
   const brandSel = $("car-brand");
   const modelSel = $("car-model");
@@ -192,7 +192,7 @@
     "LX470": "แอลเอ็กซ์470"
   };
 
-  // Build flat search index across all 416 entries
+  // Build flat search index across all 422 entries
   const flatCarIndex = [];
   Object.entries(ALL_CARS).forEach(([brand, list]) => {
     list.forEach((car, idx) => {
@@ -905,8 +905,8 @@
     function syncTankUiForSelectedKit() {
       const isAebMp48 = selectedKitCode === "AEB-MP48-STD";
       if (tankSelectorLabelEl) {
-        if (tankInfo.underbodyRequired) {
-          tankSelectorLabelEl.textContent = "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (รุ่นนี้ติดตั้งถังใต้ท้อง · บังคับการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · รวมใบวิศวกรรับรอง):";
+        if (selectedTankIsUnderbody) {
+          tankSelectorLabelEl.textContent = "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ติดตั้งถังใต้ท้อง · บังคับการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · รวมใบวิศวกรรับรอง):";
         } else {
           tankSelectorLabelEl.textContent = isAebMp48
             ? "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว · รวมใบวิศวกรรับรอง):"
@@ -924,7 +924,7 @@
         const badgeEl = btn.querySelector(".choice-badge");
         if (titleEl) titleEl.textContent = parsed.title;
         if (badgeEl) {
-          if (isAebMp48 && /42 ลิตร/.test(parsed.title)) {
+          if (isAebMp48 && /42 ลิตร/.test(parsed.title) && btn.dataset.underbody !== "1") {
             badgeEl.textContent = /แนะนำ/.test(formatted) ? "รวมในโปร · แนะนำ" : "รวมในโปร";
           } else {
             badgeEl.textContent = parsed.badge || "มาตรฐาน";
@@ -937,8 +937,8 @@
       refreshLineMessage();
     }
 
-    if (tankInfo.underbodyRequired) {
-      notes.push("การติดตั้งถังใต้ท้อง (บังคับ +2,000 บาท): รุ่นนี้ติดตั้งถังใต้ท้องรถ จำเป็นต้องใส่การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท · ระบบล็อกเลือกบังคับให้แล้ว) เพื่อความปลอดภัยและผ่านเกณฑ์ขนส่ง");
+    if (tanks.some((t) => t.underbody)) {
+      notes.push("หมายเหตุการติดตั้งถังใต้ท้อง (+2,000 บาท): หากเลือกติดตั้งถังใต้ท้องรถ จำเป็นต้องใส่การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส (+2,000 บาท · ระบบเลือกให้อัตโนมัติเมื่อเลือกถังใต้ท้อง และยกเลิกให้อัตโนมัติหากเลือกวางถังด้านบนรถ)");
     }
     if (!tiers.length && tankInfo.hint) {
       notes.push("แนวทางถังแก๊สเบื้องต้น: " + tankInfo.hint);
@@ -1206,7 +1206,7 @@
               selectedTankLabel = btn.dataset.fullLabel || t.label;
               selectedTankIsUnderbody = Boolean(t.underbody);
               syncUnderbodyGuardAddon();
-              refreshLineMessage();
+              syncTankUiForSelectedKit();
             }
           },
           createEl("span", { className: "choice-num", textContent: String(idx + 1) }),
