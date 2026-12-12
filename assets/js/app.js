@@ -863,7 +863,7 @@
     let selectedKitLabel = "";
     let selectedKitCode = "";
     const tankInfo = typeof window.getCarTankOptions === "function"
-      ? window.getCarTankOptions(brand, model, engine, flags)
+      ? window.getCarTankOptions(brand, model, engine, flags, years)
       : { underbodyRequired: false, hint: "", tanks: CFG.tanks || [{ id: "capsule58", label: "ถังแคปซูล 58 ลิตร (มาตรฐานเริ่มต้น)", underbody: false }] };
     const tanks = tankInfo.tanks;
     let selectedTankLabel = tanks[0].label;
