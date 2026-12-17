@@ -1,13 +1,11 @@
 /* ==========================================================================
-   Sakcargas Autoservice — Car, EuropeGAS, KME NEVO-SKY & AEB Database (422 Models)
-   จับคู่ตามสเปก EuropeGas Thailand (2025–2026), KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ AEB Italy (MP48)
+   Sakcargas Autoservice — Car, KME NEVO-SKY & EuropeGAS Database (422 Models)
+   จับคู่ตามสเปก KME NEVO-SKY (ศูนย์ DTC + ฐานข้อมูล KME Poland) และ EuropeGas Thailand (2025–2026)
    เงื่อนไขที่เจ้าของกำหนด:
-   - แสดงครบทั้ง 3 ยี่ห้อหลักของร้าน: EuropeGAS, KME NEVO-SKY และ AEB (MP48)
+   - แสดงครบทั้ง 2 ยี่ห้อหลักของร้าน: KME NEVO-SKY และ EuropeGAS
    - ตัดรุ่น EG Basico 24 และกลุ่มฉีดตรง EG INJECTO ออก (EuropeGAS เฉพาะเครื่องหัวฉีดท่อไอดี MPI / Dualjet / Hybrid MPI)
-   - AEB คงเฉพาะรุ่นมาตรฐาน AEB MP48 ชุดเริ่มต้นราคาประหยัดสำหรับเบนซิน 3–4 สูบ MPI <=170 แรงม้า รถปีไม่เกิน 2015 (ไม่ใส่ OBD / MP6C / Boxer / Dualjet / Hybrid)
    - รุ่น EG Superior 48 แสดงเฉพาะเครื่องยนต์ไม่เกิน 4 สูบเท่านั้น (ไม่ใส่ใน 6–8 สูบ)
    - เครื่องฉีดตรง GDI / หัวฉีดคู่ D-4S ใช้ชุด KME NEVO-SKY DIRECT / DUAL เท่านั้น
-   - EuropeGAS & KME ยังไม่แสดงตัวเลขราคาชุดติดตั้ง (ยกเว้นโปรเริ่มต้น AEB MP48 19,000.-)
    ========================================================================== */
 
 window.SAKCARGAS_CONFIG = {
@@ -33,7 +31,7 @@ window.SAKCARGAS_CONFIG = {
 
 // [รุ่น, เครื่องยนต์, ปี ค.ศ., กลุ่มชุด, รหัสเครื่อง, แรงม้า, ธงหมายเหตุ]
 // กลุ่มชุด:
-//   M4   = เบนซินหัวฉีดท่อไอดี (MPI) 3–4 สูบ <=170 แรงม้า -> EG Avance 32 / EG Avance 48 / EG Superior 48 / KME JET ECO / KME JET EXPERT (+ AEB MP48 เมื่อเข้าเกณฑ์)
+//   M4   = เบนซินหัวฉีดท่อไอดี (MPI) 3–4 สูบ <=170 แรงม้า -> EG Avance 32 / EG Avance 48 / EG Superior 48 / KME JET ECO / KME JET OBD / KME JET EXPERT
 //   M4H  = เบนซินหัวฉีดท่อไอดี (MPI) 4 สูบ กำลังสูง (>170 แรงม้า / รถหนัก 2.3–2.5) -> EG Avance 48 / EG Superior 48 / EG Avance 32 (อัปเกรดหม้อต้ม) / KME หม้อต้มใหญ่
 //   M4J  = เบนซิน 4 สูบ หัวฉีดคู่ 8 หัวท่อไอดี (Dualjet / Dual Injector) -> EG Avance 48 DUAL JET / EG Superior 48 (+ชุดตัดหัวฉีดรอง) / KME JET EXPERT เท่านั้น
 //   M4T  = เบนซินหัวฉีดท่อไอดี (MPI) 3–4 สูบ เทอร์โบ -> EG Avance 48 / EG Superior 48 / KME JET EXPERT (เทอร์โบ)
@@ -3897,28 +3895,7 @@ window.parseCarYearRange = function (yearsStr) {
   return { start, end };
 };
 
-window.getAebEligibility = function (group, flags, yearsStr) {
-  const f = flags || "";
-  if (group === "M6") {
-    return { eligible: true, model: "MP6C", reason: "m6_all", spanning: false };
-  }
-  if (group !== "M4" || f.includes("j") || f.includes("f")) {
-    return { eligible: false, model: null, reason: "spec", spanning: false };
-  }
-  const { start, end } = window.parseCarYearRange(yearsStr);
-  if (start > 2015 || end === 0 || end > 2015) {
-    return { eligible: false, model: null, reason: "year_gt_2015", spanning: false };
-  }
-  return {
-    eligible: true,
-    model: "MP48",
-    reason: "le_2015",
-    spanning: false
-  };
-};
-
 window.buildCarKitTiers = function (group, hp, flags, years) {
-  const aeb = window.getAebEligibility(group, flags, years);
   switch (group) {
     case "M4": {
       const tiers = [
@@ -4037,23 +4014,6 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
           ]
         }
       ];
-      if (aeb.eligible) {
-        tiers.push({
-          brand: "AEB",
-          name: "AEB MP48 (ชุดเริ่มต้นราคาประหยัด · 3–4 สูบ)",
-          badge: "โปร 19,000.- · ประกันกล่อง 2 ปี",
-          img: "assets/img/aeb-ecu-mp48-upright.png?v=43",
-          sub: "กล่องแท้ AEB อิตาลี 48 พิน ตัวเริ่มต้นสำหรับเครื่องหัวฉีดท่อไอดี 3–4 สูบ ไม่เกิน 170 แรงม้า จับคู่อุปกรณ์ตัวเริ่มต้นเน้นคุ้มค่าดูแลง่าย",
-          list: [
-            {
-              code: "AEB-MP48-STD",
-              priceTag: "โปรเริ่มต้น 19,000.-",
-              reducer: "Tomasetto AT09 NORDIC (อิตาลี · รองรับ 170 แรงม้า)",
-              injector: "รางหัวฉีด Rail IG1 (3–4 สูบ มาตรฐานอิตาลี ดูแลง่าย)"
-            }
-          ]
-        });
-      }
       return tiers;
     }
 
@@ -4325,22 +4285,6 @@ window.buildCarKitTiers = function (group, hp, flags, years) {
               code: "KME-EXP6-AT13",
               reducer: "Tomasetto AT13 XP (370 แรงม้า ออก 2 ทาง)",
               injector: "ราง Valtek Type 30 BFC (2 ราง) / หัวฉีดเดี่ยว Dawon"
-            }
-          ]
-        },
-        {
-          brand: "AEB",
-          name: "AEB MP6C (5–6 สูบ · อิตาลี)",
-          badge: "สำหรับเครื่อง 6 สูบ · ประกันกล่อง ECU 2 ปี",
-          img: "assets/img/aeb-ecu-mp6c-upright.png?v=50",
-          sub: "กล่องแท้ AEB อิตาลี 60 พิน สำหรับเครื่องยนต์ 5–6 สูบ หัวฉีดท่อไอดี จับคู่หม้อต้ม Tomasetto AT09 NORDIC XP และรางหัวฉีด Rail / Valtek ดูแลง่ายอะไหล่หาง่าย",
-          list: [
-            {
-              code: "AEB-MP6C-XP",
-              reducer: hp > 245
-                ? "Tomasetto AT09 NORDIC XP (245 แรงม้า · เกิน 245 ม้าช่างเช็กอัปเกรดหม้อต้มหน้างาน)"
-                : "Tomasetto AT09 NORDIC XP (245 แรงม้า)",
-              injector: "รางหัวฉีด Rail IG1 / Valtek Type 30 (ครบชุด 6 สูบ)"
             }
           ]
         }

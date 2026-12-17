@@ -2418,146 +2418,27 @@ input[type="range"] {
   width: 20%;
 }
 
-/* AEB MP48 Budget Showcase & Promo Poster Sections */
-.brand-band-head.aeb-band {
-  margin-top: 44px;
-  border-bottom-color: #d97706;
-}
-
-.aeb-showcase-grid {
+/* Flagship 2-Brand Showcase Grid (index.html #promo) */
+.promo-dual-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   align-items: stretch;
 }
 
-.aeb-showcase-grid .hardware-stage img {
-  max-height: 260px;
+.promo-brand-card .hardware-stage-duo img {
+  max-height: 150px;
+  width: auto;
+  object-fit: contain;
 }
 
-.promo-poster-card {
-  background: var(--black);
-  color: #ffffff;
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid #f59e0b;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-sm);
+.promo-brand-card .promo-price-pill {
+  margin: 4px 0 8px;
 }
 
-.promo-poster-media {
-  background: #0b0d11;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px;
-}
-
-.promo-poster-media img {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-  display: block;
-  border-radius: var(--radius);
-}
-
-.promo-poster-foot {
-  padding: 18px 20px;
-  background: #14171f;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-}
-
-.promo-poster-foot strong {
-  display: block;
-  color: #fbbf24;
-  font-size: 1.02rem;
-}
-
-.promo-poster-foot span {
-  display: block;
-  color: #e5e7eb;
-  font-size: 0.9rem;
-}
-
-.promo-poster-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.promo-poster-actions .btn-outline {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.3);
-  background: transparent;
-}
-
-.promo-poster-actions .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.promo-spotlight {
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  gap: clamp(24px, 3.8vw, 44px);
-  align-items: center;
-  background: var(--bg-silver);
-  border: 1px solid var(--border);
-  border-left: 4px solid #f59e0b;
-  border-radius: var(--radius-md);
-  padding: clamp(20px, 3vw, 32px);
-}
-
-.promo-spotlight-poster {
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: #0b0d11;
-  box-shadow: var(--shadow-sm);
-}
-
-.promo-spotlight-poster img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.promo-spotlight-body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.promo-spotlight-badge {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  padding: 4px 11px;
-  border-radius: var(--radius);
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fcd34d;
-}
-
-.promo-spotlight-body h2 {
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
-  line-height: 1.25;
-}
-
-.promo-spotlight-lead {
-  margin: 0;
-  color: var(--slate);
-  font-size: 1rem;
+.promo-brand-card .lineup-foot {
+  justify-content: flex-start;
+  gap: 10px;
 }
 
 .promo-price-pill {
@@ -3206,8 +3087,7 @@ input[type="range"] {
 @media (max-width: 960px) {
   .pillar-grid,
   .repair-parts-grid,
-  .aeb-showcase-grid,
-  .promo-spotlight,
+  .promo-dual-grid,
   .about-founder-split,
   .about-info-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -3672,7 +3552,7 @@ input[type="range"] {
 /* 3-Brand Compatibility Summary Cards (picker.html) */
 .brand-compat-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 16px;
 }
@@ -4041,37 +3921,6 @@ input[type="range"] {
   color: #78350f;
   font-size: 0.92rem;
   font-weight: 500;
-}
-
-.aeb-mp6c-card {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  align-items: stretch;
-}
-
-.aeb-mp6c-card .hardware-stage {
-  aspect-ratio: auto;
-  min-height: 240px;
-  padding: 42px 20px 18px;
-  border-bottom: 0;
-  border-right: 1px solid var(--border);
-}
-
-.aeb-mp6c-card .hardware-stage img {
-  max-height: 230px;
-}
-
-@media (max-width: 780px) {
-  .aeb-mp6c-card {
-    grid-template-columns: 1fr;
-  }
-
-  .aeb-mp6c-card .hardware-stage {
-    min-height: 220px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
 }
 
 /* Numbered Visual Tank & Add-on Option Rows (picker.html) */
@@ -4569,24 +4418,6 @@ input[type="range"] {
 
 .tier-brand-section.is-kme .tier-brand-title {
   color: #991b1b;
-}
-
-.tier-brand-section.is-aeb {
-  border-color: #fcd34d;
-  border-top-color: #d97706;
-}
-
-.tier-brand-section.is-aeb .tier-brand-head {
-  background: #fffbeb;
-  border-bottom-color: #fcd34d;
-}
-
-.tier-brand-section.is-aeb .tier-brand-index {
-  background: #b45309;
-}
-
-.tier-brand-section.is-aeb .tier-brand-title {
-  color: #92400e;
 }
 
 @media (max-width: 640px) {

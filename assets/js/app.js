@@ -457,23 +457,6 @@
     };
   }
 
-  function formatTankLabelForKit(label, isAebMp48) {
-    if (!isAebMp48 || !label) return label;
-    return label
-      .replace(" (+1,000 บาท · แนะนำ)", " (แนะนำ)")
-      .replace(" (+1,000 บาท)", "");
-  }
-
-  function formatTankHintForKit(hint, isAebMp48) {
-    if (!isAebMp48 || !hint) return hint;
-    return hint
-      .replace(" หรืออัปเกรดโดนัท 42 ลิตร (+1,000 บาท) จากชุดเริ่มต้นแคปซูล 58 ลิตร", " หรือเลือกโดนัท 42 ลิตร (รวมในชุดโปร AEB MP48 แล้ว)")
-      .replace("มาตรฐานเริ่มต้นถังแคปซูล 58 ลิตร · เลือกอัปเกรดถังโดนัท 42 ลิตร (+1,000 บาท)", "ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว")
-      .replace("มาตรฐานเริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัท 42 ลิตร (+1,000 บาท)", "ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว")
-      .replace("เริ่มต้นถังแคปซูล 58 ลิตร · อัปเกรดถังโดนัท 42 ลิตร (+1,000 บาท)", "ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว")
-      .replace(" (+1,000 บาท)", "");
-  }
-
   /* Popup Alert Modal for "สอบถามราคา" & Quoted Kit Prices */
   let priceModalEl = null;
   let priceModalLastTrigger = null;
@@ -629,11 +612,10 @@
     closeTopBtn.focus();
   }
 
-  function buildBrandCompatibilityCards(group, flags, aebInfo, tiers) {
+  function buildBrandCompatibilityCards(group, flags, tiers) {
     const f = flags || "";
     const egTiers = tiers.filter((t) => t.brand === "EuropeGAS");
     const kmeTiers = tiers.filter((t) => t.brand === "KME");
-    const aebTiers = tiers.filter((t) => t.brand === "AEB");
 
     let egCard;
     if (egTiers.length) {
@@ -676,58 +658,10 @@
       kmeCard = { cls: "is-check", brand: "KME NEVO-SKY", badge: "⏳ เช็กหน้างาน", desc: kmeCheck };
     }
 
-    let aebCard;
-    if (aebTiers.length) {
-      if (aebInfo && aebInfo.model === "MP6C") {
-        aebCard = {
-          cls: "is-yes",
-          brand: "AEB MP6C (6 สูบ)",
-          badge: "✅ รองรับ (6 สูบ)",
-          desc: "กล่อง AEB MP6C + หม้อต้ม Tomasetto NORDIC XP + ราง Rail / Valtek"
-        };
-      } else {
-        aebCard = {
-          cls: "is-yes",
-          brand: "AEB MP48 (ชุดเริ่มต้น)",
-          badge: "✅ รองรับ · 19,000.-",
-          desc: "ชุดเริ่มต้น MP48 + หม้อต้ม AT09 NORDIC + ราง IG1"
-        };
-      }
-    } else {
-      let badge = "❌ ไม่รองรับ";
-      let desc = "";
-      let cls = "is-no";
-      if (group === "DI4" || group === "DI6") {
-        desc = "เครื่องฉีดตรง GDI — ใช้ KME DIRECT เท่านั้น";
-      } else if (group === "DUO") {
-        desc = "หัวฉีดคู่ D-4S — ใช้ KME DUAL เท่านั้น";
-      } else if (group === "M4J" || f.includes("j")) {
-        desc = "หัวฉีดคู่ 8 หัวท่อไอดี — แนะนำ EG DUAL JET หรือ KME";
-      } else if (group === "M4T") {
-        desc = "เครื่องเทอร์โบ — แนะนำ EuropeGAS หรือ KME";
-      } else if (group === "M4HY") {
-        desc = "ระบบไฮบริด — แนะนำ EG 48 หรือ KME ไฮบริด";
-      } else if (group === "M8") {
-        desc = "รองรับเฉพาะเบนซิน 3–4 สูบ (MP48) และ 6 สูบ (MP6C)";
-      } else if (group === "M4H") {
-        desc = "เครื่องกำลังสูง — แนะนำ EuropeGAS หรือ KME";
-      } else if (f.includes("f")) {
-        desc = "เครื่องสูบนอน Boxer — แนะนำ EuropeGAS หรือ KME";
-      } else if (group === "?") {
-        cls = "is-check";
-        badge = "⏳ เช็กหน้างาน";
-        desc = "ส่งรุ่น–รหัสเครื่องให้ช่างประเมินก่อน";
-      } else {
-        badge = "แนะนำ EG / KME";
-        desc = "แนะนำชุด EuropeGAS หรือ KME NEVO-SKY";
-      }
-      aebCard = { cls, brand: "AEB Italy (MP48 / MP6C)", badge, desc };
-    }
-
     return createEl(
       "div",
-      { className: "brand-compat-grid", role: "region", "aria-label": "สรุปการรองรับ 3 ยี่ห้อแก๊ส" },
-      ...[egCard, kmeCard, aebCard].map((c) =>
+      { className: "brand-compat-grid", role: "region", "aria-label": "สรุปการรองรับ 2 ยี่ห้อแก๊ส" },
+      ...[egCard, kmeCard].map((c) =>
         createEl(
           "div",
           { className: `compat-card ${c.cls}` },
@@ -757,24 +691,18 @@
     const [model, engine, years, group, engineCode, hp, flags] = car;
     const brand = brandSel.value;
     const carLabel = `${brand} ${model} ${engine} (ปี ${years})`;
-    const aebInfo = typeof window.getAebEligibility === "function"
-      ? window.getAebEligibility(group, flags, years)
-      : { eligible: false, reason: "spec", spanning: false };
-    const isAebEligible = aebInfo.eligible;
     const tiers = (group !== "?" && typeof window.buildCarKitTiers === "function")
       ? window.buildCarKitTiers(group, hp, flags, years)
       : [];
 
     // 1. Summary Header
     const groupLabels = {
-      M4: isAebEligible
-        ? "เครื่องหัวฉีดธรรมดา 3–4 สูบ · รองรับ EuropeGAS, KME & AEB"
-        : "เครื่องหัวฉีดธรรมดา 4 สูบ · รองรับ EuropeGAS & KME",
+      M4: "เครื่องหัวฉีดธรรมดา 3–4 สูบ · รองรับ EuropeGAS & KME",
       M4H: "เครื่อง 4 สูบกำลังสูง · รองรับ EuropeGAS & KME",
       M4J: "เครื่อง 4 สูบ หัวฉีดคู่ 8 หัวท่อไอดี (Dualjet) · รองรับ EuropeGAS & KME",
       M4T: "เครื่องเทอร์โบหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME",
       M4HY: "เครื่องไฮบริดหัวฉีดท่อไอดี · รองรับ EuropeGAS & KME (โหมดไฮบริด)",
-      M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS, KME & AEB MP6C",
+      M6: "เครื่องยนต์ 6 สูบ · รองรับ EuropeGAS & KME",
       M8: "เครื่องยนต์ 8 สูบ · รองรับ EuropeGAS & KME",
       DI4: "เครื่องฉีดตรง GDI · รองรับ KME NEVO-SKY DIRECT",
       DUO: "เครื่องหัวฉีดคู่ D-4S · รองรับ KME NEVO-SKY DUAL",
@@ -800,7 +728,7 @@
       )
     );
     resultBox.appendChild(summary);
-    resultBox.appendChild(buildBrandCompatibilityCards(group, flags, aebInfo, tiers));
+    resultBox.appendChild(buildBrandCompatibilityCards(group, flags, tiers));
 
     // 2. Engineering Notes
     const notes = [];
@@ -815,10 +743,7 @@
     if (flags.includes("c")) notes.push("ช่างจะตรวจเทียบรหัสเครื่องยนต์จริงที่ตัวรถอีกครั้งก่อนยืนยันชุดอุปกรณ์");
     if (flags.includes("t")) notes.push("เครื่องยนต์มีเทอร์โบ ช่างต้องตรวจความสมบูรณ์ของระบบบูสต์และวิ่งปรับจูนละเอียดหลังติดตั้ง");
     if (flags.includes("f")) {
-      const boxerExtra = group === "M4"
-        ? " (เครื่องสูบนอนแยก 2 ฝั่ง ไม่เหมาะกับรางหัวฉีด 4 สูบชุดเดียวของชุดเริ่มต้น AEB MP48 แนะนำ EuropeGAS หรือ KME)"
-        : "";
-      notes.push("เครื่องยนต์สูบนอน (Boxer) ช่างต้องตรวจพื้นที่จัดวางอุปกรณ์ในห้องเครื่องก่อนติดตั้ง" + boxerExtra);
+      notes.push("เครื่องยนต์สูบนอน (Boxer) ช่างต้องตรวจพื้นที่จัดวางอุปกรณ์ในห้องเครื่องก่อนติดตั้ง");
     }
     if (flags.includes("n")) notes.push("รถติด CNG จากโรงงาน เปลี่ยนเป็น LPG ต้องถอดชุดถังและอุปกรณ์ CNG เดิมออก พร้อมแจ้งแก้เล่มทะเบียน ช่างดูรถจริงก่อนประเมิน");
     if (flags.includes("h")) {
@@ -840,22 +765,12 @@
           : "ตัวรีเซ็ตเกจวัดน้ำมัน (โดยทั่วไปไม่ต้องติด): ";
       notes.push(resetPrefix + fuelResetInfo.note);
     }
-    if (isAebEligible && aebInfo.model === "MP48") {
-      notes.push("รุ่นนี้รองรับโปรชุดเริ่มต้นราคาประหยัด AEB MP48 พร้อมติดตั้ง 19,000.- (คู่หม้อต้ม Tomasetto AT09 NORDIC + รางหัวฉีด Rail IG1 + ถังโดนัท 42 ลิตร มอก. รวมใบวิศวกร · ติดตั้งใต้ท้อง + การ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท สอบถามช่างได้ครับ)");
-      if (/2\.[2-9]|2\.4|2\.7/.test(engine) || hp >= 150) {
-        notes.push("เครื่องยนต์ 2.2–2.7 ลิตร (ใกล้เพดานหม้อต้ม AT09 NORDIC 170 แรงม้า) ชุดเริ่มต้น AEB MP48 ใช้ขับใช้งานทั่วไปได้ หากบรรทุกหนักหรือวิ่งทางไกลความเร็วสูง แนะนำเลือก EuropeGAS หรือ KME เพื่อจ่ายแก๊สเผื่อรอบสูงครับ");
-      }
-    } else if (isAebEligible && aebInfo.model === "MP6C") {
-      notes.push("รุ่นนี้รองรับกล่อง AEB MP6C (5–6 สูบ แท้อิตาลี) จับคู่หม้อต้ม Tomasetto AT09 NORDIC XP + รางหัวฉีด Rail / Valtek รับประกันกล่อง ECU 2 ปี" + (hp > 245 ? " (รถรุ่นนี้กำลังเกิน 245 แรงม้า ช่างจะช่วยประเมินขนาดหม้อต้มที่เหมาะสมที่สุดหน้างานครับ)" : ""));
-    }
     if (group !== "?") {
       const isDirectGroup = group === "DI4" || group === "DUO" || group === "DI6";
       notes.push(
         isDirectGroup
           ? "ข้อมูลจับคู่ตามสเปกชุด KME NEVO-SKY (อ้างอิงฐานข้อมูล KME Poland) ช่างจะตรวจสภาพรถและรหัสเครื่องจริงก่อนเริ่มงานทุกคัน"
-          : isAebEligible
-            ? "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand, KME NEVO-SKY และ AEB Italy ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
-            : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
+          : "ข้อมูลจับคู่ตามสเปกชุด EuropeGAS Thailand และ KME NEVO-SKY ช่างจะตรวจสภาพรถจริงและแจ้งราคาที่แน่นอนก่อนเริ่มงานทุกคัน"
       );
     }
 
@@ -903,32 +818,25 @@
     }
 
     function syncTankUiForSelectedKit() {
-      const isAebMp48 = selectedKitCode === "AEB-MP48-STD";
       if (tankSelectorLabelEl) {
         if (selectedTankIsUnderbody) {
           tankSelectorLabelEl.textContent = "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ติดตั้งถังใต้ท้อง · บังคับการ์ดกันถังแก๊ส–แกนยึดถังแก๊ส +2,000 บาท · รวมใบวิศวกรรับรอง):";
         } else {
-          tankSelectorLabelEl.textContent = isAebMp48
-            ? "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (ชุดโปร AEB MP48 รวมถังโดนัท 42 ลิตรแล้ว · รวมใบวิศวกรรับรอง):"
-            : "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):";
+          tankSelectorLabelEl.textContent = "เลือกรูปแบบถังแก๊สที่เหมาะกับรุ่นนี้ (เริ่มต้นถังแคปซูล 58 ลิตร · รวมใบวิศวกรรับรอง):";
         }
       }
       if (tankHintEl && tankInfo.hint) {
-        tankHintEl.textContent = formatTankHintForKit(tankInfo.hint, isAebMp48);
+        tankHintEl.textContent = tankInfo.hint;
       }
       tankPillBtns.forEach((btn) => {
-        const formatted = formatTankLabelForKit(btn.dataset.baseLabel, isAebMp48);
+        const formatted = btn.dataset.baseLabel || "";
         btn.dataset.fullLabel = formatted;
         const parsed = parseOptionTitleAndBadge(formatted);
         const titleEl = btn.querySelector(".choice-title");
         const badgeEl = btn.querySelector(".choice-badge");
         if (titleEl) titleEl.textContent = parsed.title;
         if (badgeEl) {
-          if (isAebMp48 && /42 ลิตร/.test(parsed.title) && btn.dataset.underbody !== "1") {
-            badgeEl.textContent = /แนะนำ/.test(formatted) ? "รวมในโปร · แนะนำ" : "รวมในโปร";
-          } else {
-            badgeEl.textContent = parsed.badge || "มาตรฐาน";
-          }
+          badgeEl.textContent = parsed.badge || "มาตรฐาน";
         }
         if (btn.classList.contains("active")) {
           selectedTankLabel = formatted;
@@ -976,11 +884,9 @@
 
       const hasEg = tiers.some((t) => t.brand === "EuropeGAS");
       const hasKme = tiers.some((t) => t.brand === "KME");
-      const hasAeb = tiers.some((t) => t.brand === "AEB");
       const activeBrands = [
         hasEg ? "EuropeGAS" : null,
-        hasKme ? "KME" : null,
-        hasAeb ? "AEB" : null
+        hasKme ? "KME" : null
       ].filter(Boolean);
 
       const brandBar = createEl("div", { className: "brand-filter-bar", role: "group", "aria-label": "กรองตามยี่ห้ออุปกรณ์แก๊ส" });
@@ -989,7 +895,6 @@
       ];
       if (hasEg) brandChoices.push({ id: "EuropeGAS", label: "เฉพาะ EuropeGAS" });
       if (hasKme) brandChoices.push({ id: "KME", label: "เฉพาะ KME NEVO-SKY" });
-      if (hasAeb) brandChoices.push({ id: "AEB", label: aebInfo.model === "MP6C" ? "เฉพาะ AEB MP6C (6 สูบ)" : "เฉพาะ AEB MP48 (ชุดประหยัด 19,000.-)" });
 
       const brandMetaMap = {
         EuropeGAS: {
@@ -1001,11 +906,6 @@
           slug: "kme",
           title: "ค่าย KME NEVO-SKY (โปแลนด์)",
           sub: "ครบทั้งหัวฉีดท่อไอดี เทอร์โบ V6–V8 และฉีดตรง GDI/D-4S · ประกันอุปกรณ์ทุกชิ้น 2 ปี / ติดตั้ง 1 ปี"
-        },
-        AEB: {
-          slug: "aeb",
-          title: aebInfo.model === "MP6C" ? "ค่าย AEB Italy (รุ่น MP6C · 5–6 สูบ)" : "ค่าย AEB Italy (ชุดเริ่มต้น MP48 · โปร 19,000.-)",
-          sub: "กล่องแท้อิตาลีคุ้มค่า อะไหล่หาง่าย · ประกันกล่อง ECU 2 ปี / ติดตั้ง 1 ปี"
         }
       };
 
@@ -1016,7 +916,7 @@
         groupedTiers.get(key).push(tier);
       });
 
-      const canonicalBrandOrder = ["EuropeGAS", "KME", "AEB"];
+      const canonicalBrandOrder = ["EuropeGAS", "KME"];
       const extraBrands = [...groupedTiers.keys()].filter((k) => !canonicalBrandOrder.includes(k));
       const orderedBrands = [...canonicalBrandOrder, ...extraBrands].filter((k) => groupedTiers.has(k));
 
@@ -1120,7 +1020,7 @@
 
           const tierBox = createEl(
             "div",
-            { className: "tier-box" + (tierBrand === "AEB" && aebInfo.model === "MP48" ? " tier-box-promo" : ""), "data-brand": tierBrand },
+            { className: "tier-box", "data-brand": tierBrand },
             createEl(
               "div",
               { className: "tier-head" },
